@@ -1,3 +1,4 @@
+import { openingHoursSpecification } from "@/lib/openingHours";
 import { Suspense, lazy } from "react";
 import { Helmet } from "react-helmet-async";
 import { MapPin, Gamepad2, Trophy, Clock } from "lucide-react";
@@ -24,7 +25,7 @@ const FAQS = [
   },
   {
     q: "Where is the arcade in Bournemouth?",
-    a: "LuxPlay is at Unit 7, Sovereign Centre, Boscombe, Bournemouth, BH1 4SX — indoors and air conditioned, open 10am–8pm Sunday to Thursday and 10am–9pm on Friday and Saturday.",
+    a: "LuxPlay is at Unit 7, Sovereign Centre, Boscombe, Bournemouth, BH1 4SX — indoors and air conditioned, open 9:30am–7:30pm Sunday to Thursday and 9:30am–9pm on Friday and Saturday.",
   },
 ];
 
@@ -77,20 +78,7 @@ const ArcadeBournemouth = () => {
     ],
     priceRange: "££",
     currenciesAccepted: "GBP",
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
-        opens: "10:00",
-        closes: "20:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Friday", "Saturday"],
-        opens: "10:00",
-        closes: "21:00",
-      },
-    ],
+    openingHoursSpecification,
     amenityFeature: [
       { "@type": "LocationFeatureSpecification", name: "Air conditioning", value: true },
       { "@type": "LocationFeatureSpecification", name: "On-site café", value: true },
@@ -190,7 +178,7 @@ const ArcadeBournemouth = () => {
             {[
               { Icon: Gamepad2, label: "60+ MACHINES", sub: "Arcade + redemption" },
               { Icon: Trophy, label: "WIN PRIZES", sub: "Ticket prize counter" },
-              { Icon: Clock, label: "OPEN 7 DAYS", sub: "From 10am" },
+              { Icon: Clock, label: "OPEN 7 DAYS", sub: "From 9:30am" },
               { Icon: MapPin, label: "SOVEREIGN CENTRE", sub: "Boscombe, BH1 4SX" },
             ].map(({ Icon, label, sub }) => (
               <div

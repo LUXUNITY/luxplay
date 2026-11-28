@@ -1,3 +1,4 @@
+import { VENUE_OPENING_HOURS } from "@/lib/openingHours";
 import { MapPin, Clock } from "lucide-react";
 
 const FooterSection = () => {
@@ -25,7 +26,11 @@ const FooterSection = () => {
               OPENING HOURS
             </p>
             <p className="font-body text-foreground/70 text-sm">
-              Sun–Thu 10:00–20:00 · Fri–Sat 10:00–21:00
+              {VENUE_OPENING_HOURS.map((hours) => (
+                <span key={hours.label} className="block">
+                  {hours.label} {hours.display}
+                </span>
+              ))}
             </p>
           </div>
         </div>

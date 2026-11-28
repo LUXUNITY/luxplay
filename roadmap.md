@@ -26,3 +26,4 @@
 - [x] Build and verify a removable Arcade Hire page and homepage link; leave unpublished.
 - [x] Brighten Arcade Machine Hire and add realistic illustrative party and venue photos; verify phone and desktop without publishing.
 - [x] Add garden, living-room, wedding and hired-hall hire examples and verify all four on phone and desktop; leave unpublished.
+- [x] Update venue opening hours across website, app and search information; verify without changing booked sessions.

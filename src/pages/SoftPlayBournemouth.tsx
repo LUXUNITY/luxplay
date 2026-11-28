@@ -1,3 +1,4 @@
+import { openingHoursSpecification } from "@/lib/openingHours";
 import { Suspense, lazy } from "react";
 import { Helmet } from "react-helmet-async";
 import { MapPin, Clock, Baby, PoundSterling } from "lucide-react";
@@ -82,20 +83,7 @@ const SoftPlayBournemouth = () => {
     ],
     priceRange: "££",
     currenciesAccepted: "GBP",
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
-        opens: "10:00",
-        closes: "20:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Friday", "Saturday"],
-        opens: "10:00",
-        closes: "21:00",
-      },
-    ],
+    openingHoursSpecification,
     amenityFeature: [
       { "@type": "LocationFeatureSpecification", name: "Air conditioning", value: true },
       { "@type": "LocationFeatureSpecification", name: "On-site café", value: true },

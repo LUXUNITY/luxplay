@@ -1,3 +1,4 @@
+import { VENUE_OPENING_HOURS } from "@/lib/openingHours";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { CalendarDays, Coins, Gift, PartyPopper, Clock, MapPin } from "lucide-react";
@@ -93,7 +94,11 @@ const AppHome = () => {
             <Clock className="w-4 h-4" /> OPENING HOURS
           </p>
           <p className="font-body text-sm text-white/70">
-            Sun – Thu 10:00 – 20:00<br />Fri &amp; Sat 10:00 – 21:00
+            {VENUE_OPENING_HOURS.map((hours) => (
+                <span key={hours.label} className="block">
+                  {hours.label} {hours.display}
+                </span>
+              ))}
           </p>
         </div>
         <a
