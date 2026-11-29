@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import PhotoSlideshow from "@/components/PhotoSlideshow";
 import MembershipPromotion from "@/components/MembershipPromotion";
 import logoAsset from "@/assets/logo-luxplay.png";
-import santaHat from "@/assets/christmas-velvet-hat.png";
+import santaHat from "@/assets/christmas-soft-hat.png";
 import "@/pages/ArcadeHire.css";
 
 const tiles = [
