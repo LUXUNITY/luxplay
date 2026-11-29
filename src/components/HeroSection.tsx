@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import PhotoSlideshow from "@/components/PhotoSlideshow";
 import MembershipPromotion from "@/components/MembershipPromotion";
 import logoAsset from "@/assets/logo-luxplay.png";
+import santaHat from "@/assets/christmas-velvet-hat.png";
 import "@/pages/ArcadeHire.css";
 
 const tiles = [
@@ -21,6 +22,7 @@ export default function HeroSection() {
         <PhotoSlideshow />
         <div className="relative mx-auto -mt-12 flex h-24 w-24 items-center justify-center rounded-full border-4 border-background bg-background">
           <img src={logoAsset} alt="LuxPlay logo" className="h-full w-full object-contain" />
+          <img src={santaHat} alt="" aria-hidden="true" width={992} height={672} className="christmas-logo-hat" />
         </div>
         <div className="home-logo-wrap relative mx-auto mt-3 inline-block"><span className="home-sparkle home-sparkle-a" aria-hidden="true">✨</span><span className="home-sparkle home-sparkle-b" aria-hidden="true">⭐</span><span className="home-sparkle home-sparkle-c" aria-hidden="true">💖</span>
         <h1 className="home-cute-logo font-logo" aria-label="LUXPLAY">{"LUXPLAY".split("").map((letter, i) => <span key={i} aria-hidden="true" className={letters[i]} style={{ animationDelay: `${i * 0.12}s` }}>{letter}</span>)}</h1></div>

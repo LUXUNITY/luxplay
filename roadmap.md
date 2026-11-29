@@ -27,3 +27,4 @@
 - [x] Brighten Arcade Machine Hire and add realistic illustrative party and venue photos; verify phone and desktop without publishing.
 - [x] Add garden, living-room, wedding and hired-hall hire examples and verify all four on phone and desktop; leave unpublished.
 - [x] Update venue opening hours across website, app and search information; verify without changing booked sessions.
+- [x] Replace the Santa hat with a realistic cutout and add flashing lights below Steve’s tribute; keep snow and verify without publishing.

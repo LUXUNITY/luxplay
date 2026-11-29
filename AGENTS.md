@@ -1,4 +1,5 @@
 ## Presentation
+- Keep Christmas lights in one removable decorative component below the homepage memorial (and below the support banner on other public pages), with CSS-only slow flashing and reduced-motion support, so seasonal decoration cannot alter memorials or practical screens.
 - Keep Arcade Hire isolated in its own page with one homepage link and email enquiry links, so removing the trial offer leaves bookings, payments and the native app untouched.
 - Keep hire-specific styling in its dedicated public-scoped stylesheet and label generated placement photos as illustrative, so trial visuals stay removable and do not imply completed hires or exact inventory.
 - Calculate promotional daily membership equivalents in the shared client pricing helper using 30 days for monthly and 365 for yearly; label them approximate and keep the actual billed price visible to avoid implying daily billing.
