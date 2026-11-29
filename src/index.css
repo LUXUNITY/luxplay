@@ -1362,20 +1362,3 @@
 @keyframes unlimited-pop { 0%,100% { scale: 1; } 50% { scale: 1.07; } }
 @media (prefers-reduced-motion: reduce) { .promo-unlimited, .promo-unlimited-hearts, .promo-unlimited-word, .promo-unlimited-tag, .promo-unlimited-letter, .promo-unlimited-star { animation: none; } }
 
-
-/* Christmas layer (remove .xmas-theme in FamilyWebsiteStyle to switch off). Never touches memorial, closure banner or booking/payment controls. */
-.xmas-strip { height: 6px; background: repeating-linear-gradient(135deg, hsl(var(--neon-pink)) 0 12px, hsl(var(--foreground)) 12px 24px, hsl(var(--neon-green)) 24px 36px, hsl(var(--foreground)) 36px 48px, hsl(var(--neon-cyan)) 48px 60px, hsl(var(--foreground)) 60px 72px, hsl(var(--neon-purple)) 72px 84px, hsl(var(--foreground)) 84px 96px); }
-.xmas-stars span { position: absolute; font-size: 12px; animation: xmas-twinkle 3s ease-in-out infinite; }
-.xmas-stars span:nth-child(4n+1) { color: hsl(var(--neon-pink)); text-shadow: 0 0 8px hsl(var(--neon-pink)); }
-.xmas-stars span:nth-child(4n+2) { color: hsl(var(--neon-cyan)); text-shadow: 0 0 8px hsl(var(--neon-cyan)); }
-.xmas-stars span:nth-child(4n+3) { color: hsl(var(--neon-green)); text-shadow: 0 0 8px hsl(var(--neon-green)); }
-.xmas-stars span:nth-child(4n) { color: hsl(var(--neon-purple)); text-shadow: 0 0 8px hsl(var(--neon-purple)); font-size: 16px; }
-@keyframes xmas-twinkle { 0%,100% { opacity: .2; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.15); } }
-.xmas-theme .home-offer-button { outline: 3px dashed hsl(var(--neon-green) / .85); outline-offset: 3px; }
-.xmas-theme h2:not(.steve-memorial *, .funeral-closure-banner *, .membership-benefits *, .membership-notice *)::after { content: " 🎄" / ""; text-shadow: none; -webkit-text-stroke: 0; }
-.xmas-theme section:nth-of-type(3n+2) h2:not(.steve-memorial *, .funeral-closure-banner *, .membership-benefits *, .membership-notice *)::after { content: " ⭐" / ""; }
-.xmas-theme section:nth-of-type(3n) h2:not(.steve-memorial *, .funeral-closure-banner *, .membership-benefits *, .membership-notice *)::after { content: " 🎁" / ""; }
-.xmas-theme .home-hub h1.home-cute-logo > span:first-child::before { content: ""; position: absolute; width: 34px; height: 30px; top: -22px; left: -4px; rotate: -18deg; -webkit-text-stroke: 0;
-  background: radial-gradient(circle at 92% 12%, hsl(var(--foreground)) 0 5px, transparent 5.5px), linear-gradient(to top, hsl(var(--foreground)) 0 7px, hsl(var(--neon-pink)) 7px);
-  clip-path: polygon(0 100%, 100% 100%, 100% 70%, 100% 0, 85% 0, 0 76%); filter: drop-shadow(0 0 6px hsl(var(--neon-pink))); }
-@media (prefers-reduced-motion: reduce) { .xmas-stars span { animation: none !important; opacity: .7; } }
