@@ -1362,3 +1362,8 @@
 @keyframes unlimited-pop { 0%,100% { scale: 1; } 50% { scale: 1.07; } }
 @media (prefers-reduced-motion: reduce) { .promo-unlimited, .promo-unlimited-hearts, .promo-unlimited-word, .promo-unlimited-tag, .promo-unlimited-letter, .promo-unlimited-star { animation: none; } }
 
+
+/* Christmas: one classy touch — a single twinkling star on the homepage logo. Delete this block to remove. */
+.family-website .home-hub h1.home-cute-logo > span:last-child::after { content: "✦"; position: absolute; top: -14px; right: -16px; font-size: 22px; color: hsl(var(--foreground)); -webkit-text-stroke: 0; text-shadow: 0 0 8px hsl(var(--foreground)), 0 0 18px hsl(var(--neon-cyan)); animation: xmas-star-twinkle 2.6s ease-in-out infinite; }
+@keyframes xmas-star-twinkle { 0%,100% { opacity: .55; transform: scale(.8) rotate(0deg); } 50% { opacity: 1; transform: scale(1.1) rotate(20deg); } }
+@media (prefers-reduced-motion: reduce) { .family-website .home-hub h1.home-cute-logo > span:last-child::after { animation: none; opacity: 1; } }
