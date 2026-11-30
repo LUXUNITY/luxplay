@@ -8,10 +8,10 @@ const WinterWonderland = () => (
   <article id="winter-wonderland" aria-labelledby="winter-title" className="winter-deal">
     <header className="winter-deal-hero">
       <img src={christmasScene} alt="" aria-hidden="true" width={1024} height={1536} className="winter-deal-backdrop" />
-      <p className="winter-deal-brand font-logo">LUXPLAY 🎄</p>
-      <h1 id="winter-title" aria-label="Winter Wonderland"><span>WINTER</span><span>WONDER<span className="winter-land">LAND</span></span></h1>
+      <p className="winter-deal-brand font-logo">LUXPLAY <span aria-hidden="true">🎄</span></p>
+      <h1 id="winter-title" aria-label="Winter Wonderland"><span className="winter-title-line">Winter</span><span className="winter-title-line">Wonder</span><span className="winter-title-line">land! <span className="winter-title-gift" aria-hidden="true">🎁</span></span></h1>
       <p className="winter-deal-date">{winterDatesLabel()}</p>
-      <p className="winter-deal-time">{winterTimesLabel()} · {deal.dates.length} nights of festive fun!</p>
+      <p className="winter-deal-time"><strong>{winterTimesLabel()} every evening</strong><span>{deal.dates.length} nights. BIG Christmas smiles! ✨</span></p>
       <div className="winter-deal-price">
         <strong>{winterTicketPrice()}</strong>
         <span>per child · for one evening</span>
