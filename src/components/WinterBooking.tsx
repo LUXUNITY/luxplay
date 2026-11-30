@@ -78,8 +78,11 @@ const WinterBooking = () => {
               <span className="winter-book-night-day">{n.day}</span>
               <span className="winter-book-night-num">{n.num}</span>
               <span className="winter-book-night-left">
-                {gone ? "Finished" : booked === null ? "…" : sold ? "SOLD OUT" : l <= 15 ? `🔥 Only ${l} left!` : `${l} left`}
+                {gone ? "Finished" : booked === null ? "…" : sold ? "SOLD OUT" : l <= 15 ? `🔥 Only ${l} left!` : `${l} of ${deal.capacityPerNight} left`}
               </span>
+              {!gone && booked !== null && (
+                <span className="winter-book-bar" aria-hidden="true"><span style={{ width: `${Math.max(4, Math.round((l / deal.capacityPerNight) * 100))}%` }} /></span>
+              )}
             </button>
           );
         })}

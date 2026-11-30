@@ -192,3 +192,11 @@
 .family-website .winter-magic-wonder { margin-top: .4em; padding: .14em .3em .1em; border-radius: .3em; background: linear-gradient(180deg, hsl(0 80% 42%), hsl(0 75% 30%)); border: .06em solid hsl(45 100% 62%); box-shadow: 0 0 0 .04em hsl(140 70% 28%), 0 .1em 0 hsl(140 70% 22%), 0 0 30px hsl(45 100% 60% / .6); width: fit-content; margin-inline: auto; rotate: -2deg; font-size: clamp(30px, 9.4vw, 92px); }
 .family-website .winter-magic-wonder > span, .family-website .winter-magic-wonder > span:nth-child(even) { color: transparent; -webkit-text-fill-color: transparent; background: linear-gradient(180deg, hsl(50 100% 88%) 0 25%, hsl(45 100% 60%) 55%, hsl(35 95% 45%)); -webkit-background-clip: text; background-clip: text; text-shadow: none; filter: drop-shadow(0 2px 0 hsl(25 80% 20%)) drop-shadow(0 0 10px hsl(45 100% 60% / .8)); }
 .family-website .winter-magic-wonder > span::before { display: none; }
+
+.family-website .winter-book-bar { display: block; margin-top: 6px; width: 86%; height: 6px; border-radius: 999px; background: hsl(var(--foreground) / 0.15); overflow: hidden; }
+.family-website .winter-book-bar > span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #39FF14, #00E5FF); }
+.home-xmas-feature { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 22px 16px; border-radius: 20px; border: 4px solid #f5c542; background: linear-gradient(160deg, #b3001b, #6d0012 55%, #0d5c2e); color: #fff; text-decoration: none; box-shadow: 0 6px 0 #0d5c2e, 0 0 32px rgba(245,197,66,.45); animation: home-xmas-pulse 2.6s ease-in-out infinite; }
+.home-xmas-feature .home-xmas-title { font-family: Montserrat, sans-serif; font-weight: 900; font-size: clamp(1.9rem, 8vw, 2.8rem); line-height: .95; color: #fff; text-shadow: 0 3px 0 #0d5c2e, 0 0 14px rgba(255,255,255,.6); }
+.home-xmas-feature .home-xmas-cta { margin-top: 6px; padding: 10px 22px; border-radius: 999px; background: #f5c542; color: #1a0a00; font-weight: 900; font-size: 1.05rem; }
+@keyframes home-xmas-pulse { 50% { box-shadow: 0 6px 0 #0d5c2e, 0 0 44px rgba(245,197,66,.75); } }
+@media (prefers-reduced-motion: reduce) { .home-xmas-feature { animation: none; } }
