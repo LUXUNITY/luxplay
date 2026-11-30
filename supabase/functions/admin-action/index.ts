@@ -334,7 +334,7 @@ Deno.serve(async (req) => {
     if (!row) return json(404, { error: "not found" });
     const { data: rows } = await supabase.from("soft_play_bookings").select("*").eq("stripe_session_id", row.stripe_session_id);
     const all = rows ?? [row];
-    const labels: Record<string, string> = { "10:00": "10:00 AM", "12:00": "12:00 PM", "14:00": "2:00 PM", "16:00": "4:00 PM", "18:00": "6:00 PM", "HALLOWEEN": "4PM–9PM 🎃 Halloween Spooktacular" };
+    const labels: Record<string, string> = { "10:00": "10:00 AM", "12:00": "12:00 PM", "14:00": "2:00 PM", "16:00": "4:00 PM", "18:00": "6:00 PM", "HALLOWEEN": "4PM–9PM 🎃 Halloween Spooktacular", "WINTER": "4PM–8PM 🎄 Winter Wonderland" };
     const sessionDate = new Date(`${row.session_date}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
     const { data, error } = await supabase.functions.invoke("send-transactional-email", {
       body: {

@@ -29,6 +29,13 @@
       "when": 1795372269393,
       "tag": "0003_membership_billing_period",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796059311741,
+      "tag": "0004_winter_wonderland_capacity",
+      "breakpoints": true
     }
   ]
 }

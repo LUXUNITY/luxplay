@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { winterDatesLabel, winterTimesLabel, winterTicketPrice, winterWonderlandDeal as deal } from "./winterWonderland";
+import { winterDatesLabel, winterTimesLabel, winterTicketPrice, winterWonderlandDeal as deal, winterSpacesLeft } from "./winterWonderland";
 
 describe("Winter Wonderland draft offer", () => {
   it("prices a child ticket at £29.99", () => {
@@ -27,7 +27,10 @@ describe("Winter Wonderland draft offer", () => {
   it("retains members’ usual food and drink discounts", () => {
     expect(deal.memberFoodDrinkDiscounts).toBe("usual-discounts");
   });
-  it("does not enable ticket sales", () => {
-    expect(deal.ticketSalesEnabled).toBe(false);
+  it("sells 75 tickets per night", () => {
+    expect(deal.capacityPerNight).toBe(75);
+    expect(winterSpacesLeft(0)).toBe(75);
+    expect(winterSpacesLeft(70)).toBe(5);
+    expect(winterSpacesLeft(80)).toBe(0);
   });
 });

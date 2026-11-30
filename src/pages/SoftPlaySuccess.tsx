@@ -23,6 +23,7 @@ const SESSION_LABELS: Record<string, string> = {
   "16:00": "4:00 PM",
   "18:00": "6:00 PM",
   "HALLOWEEN": "4PM–9PM 🎃 Halloween Spooktacular",
+  "WINTER": "4PM–8PM 🎄 Winter Wonderland",
   "20:00": "8:00 PM",
 };
 

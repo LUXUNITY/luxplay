@@ -1,4 +1,4 @@
-// Presentation-only proposal: this catalog must not create tickets or affect bookings.
+// Winter Wonderland event catalog — mirrored in supabase/functions/create-winter-checkout.
 export const winterWonderlandDeal = {
   year: 2026,
   dates: ["2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23"],
@@ -9,7 +9,8 @@ export const winterWonderlandDeal = {
   welcomeGiftsPerChild: 1,
   arcadePolicy: "selected-games-excluding-prize-and-ticket-machines",
   memberFoodDrinkDiscounts: "usual-discounts",
-  ticketSalesEnabled: false,
+  capacityPerNight: 75,
+  ticketSalesEnabled: true,
 } as const;
 
 export function winterTicketPrice() {
@@ -30,4 +31,11 @@ export function winterTimesLabel() {
     return `${hour % 12 || 12}${hour >= 12 ? "pm" : "am"}`;
   };
   return `${display(winterWonderlandDeal.startsAt)}–${display(winterWonderlandDeal.endsAt)}`;
+}
+
+export const WINTER_SESSION = "WINTER";
+export const WINTER_MAX_PER_BOOKING = 8;
+
+export function winterSpacesLeft(booked: number) {
+  return Math.max(0, winterWonderlandDeal.capacityPerNight - booked);
 }

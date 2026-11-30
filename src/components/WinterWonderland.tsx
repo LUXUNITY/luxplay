@@ -5,6 +5,7 @@ import craftsPhoto from "@/assets/winter-crafts.jpg";
 import presentsPhoto from "@/assets/winter-presents.jpg";
 import outfitsPhoto from "@/assets/winter-outfits.jpg";
 import { winterDatesLabel, winterTimesLabel, winterTicketPrice, winterWonderlandDeal as deal } from "@/lib/winterWonderland";
+import WinterBooking from "./WinterBooking";
 import "./WinterWonderland.css";
 
 const quickWins = [
@@ -69,18 +70,14 @@ const WinterWonderland = () => (
       <p className="winter-deal-perchild">per child · one magical evening</p>
       <div className="winter-deal-adults-tag"><p className="winter-deal-adults"><span className="winter-deal-adults-num">{deal.freeAdultsPerChild}</span> ADULTS<br />GO FREE! <span aria-hidden="true">💚</span></p>
         <p className="winter-deal-adults-note">With every child ticket 🎟️</p></div>
-      <button type="button" className="winter-deal-cta" disabled={!deal.ticketSalesEnabled}>🎄 Book your Christmas adventure</button>
-      {!deal.ticketSalesEnabled && <p className="winter-deal-cta-note">Tickets go on sale soon—keep an eye on this page! 🎅</p>}
-      <ul className="winter-deal-nights" aria-label="Event nights">
-        {deal.dates.map((iso) => { const n = nightLabel(iso); return <li key={iso}><strong>{n.day}</strong>{n.date}</li>; })}
-      </ul>
+      <WinterBooking />
       <p className="winter-deal-cta-note">{deal.dates.length} nights only · {winterTimesLabel()} each evening</p>
     </section>
 
     <div className="winter-deal-smallprint">
       <p><strong>Already a LuxPlay member?</strong> Keep your usual membership discounts on food & drinks.</p>
       <p>One child ticket covers one chosen evening, {winterTimesLabel()}, with up to {deal.freeAdultsPerChild} accompanying adults free. Unlimited play applies during that evening only; prize-winning and ticket-dispensing arcade machines are excluded.</p>
-      <p>Extra adult pricing and the best-dressed prize will be confirmed before tickets go on sale.</p>
+      <p>Up to 8 child tickets per booking. Tickets are for your chosen evening only.</p>
     </div>
   </article>
 );

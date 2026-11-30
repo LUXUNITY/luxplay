@@ -74,3 +74,17 @@ describe("25 November evening closure", () => {
     });
   }
 });
+
+describe("Winter Wonderland evenings", () => {
+  test("blocks normal and baby soft play 4–8pm on 19–23 December only", () => {
+    for (const d of ["2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23"]) {
+      for (const t of ["16:00", "18:00"]) {
+        expect(isSoftPlaySlotBlocked(d, t)).toBe(true);
+        expect(isBabySlotBlocked(d, t)).toBe(true);
+      }
+      expect(isSoftPlaySlotBlocked(d, "14:00")).toBe(false);
+      expect(isBabySlotBlocked(d, "10:00")).toBe(false);
+    }
+    expect(isSoftPlaySlotBlocked("2026-12-24", "16:00")).toBe(false);
+  });
+});

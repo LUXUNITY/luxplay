@@ -114,3 +114,23 @@
 @keyframes winter-tile-glow { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.18); } }
 @keyframes winter-icon-bounce { 0%,100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -4px; rotate: 12deg; } }
 @media (prefers-reduced-motion: reduce) { .family-website .winter-deal *, .family-website .winter-deal *::before { animation: none !important; } }
+.family-website .winter-book-box { position: relative; max-width: 460px; margin: 22px auto 0; padding: 18px 14px; border-radius: 24px; background: hsl(var(--ink) / .9); border: 3px solid hsl(var(--neon-cyan)); box-shadow: 0 0 30px hsl(var(--neon-cyan) / .4); text-align: center; }
+.family-website .winter-book-step { margin: 0 0 10px; font-weight: 900; font-size: 16px; text-transform: uppercase; color: hsl(var(--neon-green)); }
+.family-website .winter-book-nights { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.family-website .winter-book-night { display: flex; flex-direction: column; align-items: center; padding: 10px 2px; border-radius: 16px; border: 3px solid hsl(var(--neon-pink)); background: hsl(var(--card)); color: hsl(var(--foreground)); font-weight: 900; box-shadow: 0 4px 0 hsl(var(--neon-purple)); }
+.family-website .winter-book-night.is-selected { background: hsl(var(--neon-pink)); color: hsl(var(--ink)); border-color: hsl(var(--foreground)); transform: translateY(-2px) scale(1.04); }
+.family-website .winter-book-night:disabled { opacity: .4; box-shadow: none; }
+.family-website .winter-book-night-day { font-size: 12px; text-transform: uppercase; }
+.family-website .winter-book-night-num { font-size: 30px; line-height: 1; }
+.family-website .winter-book-night-left { margin-top: 4px; font-size: 10px; line-height: 1.15; }
+.family-website .winter-book-hint { margin: 10px 0 0; font-size: 13px; font-weight: 800; color: hsl(var(--foreground)); }
+.family-website .winter-book-details { margin-top: 18px; padding-top: 16px; border-top: 2px dashed hsl(var(--neon-cyan) / .6); }
+.family-website .winter-book-count { display: flex; align-items: center; justify-content: space-between; padding: 6px; border-radius: 18px; background: hsl(var(--card)); }
+.family-website .winter-book-count button { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 14px; background: hsl(var(--neon-cyan)); color: hsl(var(--ink)); }
+.family-website .winter-book-count button:disabled { opacity: .3; }
+.family-website .winter-book-count span { display: flex; flex-direction: column; font-weight: 800; font-size: 13px; color: hsl(var(--foreground)); }
+.family-website .winter-book-count strong { font-size: 32px; line-height: 1; }
+.family-website .winter-book-adults { margin: 8px 0 14px; font-weight: 900; color: hsl(var(--neon-green)); }
+.family-website .winter-book-label { display: block; margin-bottom: 12px; text-align: left; font-weight: 900; font-size: 13px; text-transform: uppercase; color: hsl(var(--neon-cyan)); }
+.family-website .winter-book-label input { display: block; width: 100%; margin-top: 4px; padding: 13px 14px; border-radius: 14px; border: 2px solid hsl(var(--neon-cyan) / .5); background: hsl(var(--card)); color: hsl(var(--foreground)); font-size: 16px; font-weight: 700; text-transform: none; }
+.family-website .winter-book-spin { margin: auto; animation: spin 1s linear infinite; }
