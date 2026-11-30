@@ -8,8 +8,8 @@ const WinterWonderland = () => (
   <article id="winter-wonderland" aria-labelledby="winter-title" className="winter-deal">
     <header className="winter-deal-hero">
       <img src={christmasScene} alt="" aria-hidden="true" width={1024} height={1536} className="winter-deal-backdrop" />
-      <p className="winter-deal-brand font-logo">LUXPLAY <span aria-hidden="true">🎄</span></p>
-      <h1 id="winter-title" aria-label="Winter Wonderland"><span className="winter-title-line winter-title-small" aria-hidden="true"><span className="winter-title-flake">❄️</span> Winter <span className="winter-title-flake">❄️</span></span><span className="winter-title-line winter-title-candy" aria-hidden="true">Wonder</span><span className="winter-title-line winter-title-candy" aria-hidden="true">land!</span></h1>
+      <p className="winter-deal-brand font-logo" aria-label="LUXPLAY"><span aria-hidden="true">{"LUXPLAY".split("").map((letter, i) => <span key={i} className="winter-brand-letter">{letter}</span>)}</span> <span className="winter-brand-tree" aria-hidden="true">🎄</span></p>
+      <h1 id="winter-title" aria-label="Winter Wonderland"><span className="winter-title-line winter-title-small" aria-hidden="true"><span className="winter-title-flake">❄️</span> <span className="winter-title-ice">Winter</span> <span className="winter-title-flake">❄️</span></span><span className="winter-title-line winter-title-candy" aria-hidden="true">Wonder</span><span className="winter-title-line winter-title-candy" aria-hidden="true">land!</span></h1>
       <p className="winter-deal-date">{winterDatesLabel()}</p>
       <p className="winter-deal-time"><strong>{winterTimesLabel()} every evening</strong><span>{deal.dates.length} nights. BIG Christmas smiles! ✨</span></p>
       <div className="winter-deal-price">
