@@ -2,7 +2,9 @@ import christmasScene from "@/assets/winter-christmas-scene.jpg";
 import arcadeFestive from "@/assets/winter-arcade-festive.jpg";
 import softPlayFestive from "@/assets/winter-softplay-festive.jpg";
 import presentsPhoto from "@/assets/winter-presents.jpg";
-import outfitsPhoto from "@/assets/winter-outfits.jpg";
+import bestDressedPhoto from "@/assets/winter-best-dressed.jpg";
+import familyPhoto from "@/assets/winter-family-adults.jpg";
+import hotFoodPhoto from "@/assets/winter-hot-food.jpg";
 import { winterDatesLabel, winterTimesLabel, winterTicketPrice, winterWonderlandDeal as deal } from "@/lib/winterWonderland";
 import { Link } from "react-router-dom";
 import WinterBooking from "./WinterBooking";
@@ -12,7 +14,9 @@ const quickWins = [
   { icon: "🕹️", big: "Unlimited", label: "arcade games", photo: arcadeFestive },
   { icon: "🛝", big: "Unlimited", label: "soft play", photo: softPlayFestive },
   { icon: "🎁", big: "Free gift", label: "for every child", photo: presentsPhoto },
-  { icon: "👨‍👩‍👧", big: `${deal.freeAdultsPerChild} adults`, label: "go FREE!", photo: outfitsPhoto },
+  { icon: "👨‍👩‍👧", big: `${deal.freeAdultsPerChild} adults`, label: "go FREE!", photo: familyPhoto },
+  { icon: "🏆", big: "Best dressed", label: "prize every night!", photo: bestDressedPhoto },
+  { icon: "☕", big: "Hot food", label: "& hot chocolate", photo: hotFoodPhoto },
 ];
 
 const WinterWonderland = () => (
@@ -20,12 +24,13 @@ const WinterWonderland = () => (
     <header className="winter-deal-hero">
       <img src={christmasScene} alt="" aria-hidden="true" width={1024} height={1536} className="winter-deal-backdrop" />
       <p className="winter-deal-brand font-logo" aria-label="LUXPLAY"><span aria-hidden="true">{"LUXPLAY".split("").map((letter, i) => <span key={i} className="winter-brand-letter">{letter}</span>)}</span> <span className="winter-brand-tree" aria-hidden="true">🎄</span></p>
-      <h1 id="winter-title" className="winter-new-title" aria-label="Winter Wonderland">
-        <span className="winter-new-top" aria-hidden="true">❄️ Winter ❄️</span>
-        <span className="winter-new-big" aria-hidden="true">{"WONDERLAND".split("").map((l, i) => <span key={i} className="winter-new-letter">{l}</span>)}</span>
+      <h1 id="winter-title" className="winter-magic-title" aria-label="Winter Wonderland">
+        <span className="winter-magic-sparkles" aria-hidden="true"><i>✨</i><i>⭐</i><i>✨</i><i>❄️</i><i>⭐</i><i>✨</i></span>
+        <span className="winter-magic-line winter-magic-winter" aria-hidden="true">{"WINTER".split("").map((l, i) => <span key={i}>{l}</span>)}</span>
+        <span className="winter-magic-line winter-magic-wonder" aria-hidden="true">{"WONDERLAND".split("").map((l, i) => <span key={i}>{l}</span>)}</span>
       </h1>
-      <p className="winter-new-sub">🎄 5 magical Christmas nights at LuxPlay! 🎅</p>
-      <ul className="winter-deal-chips" aria-label="Included with every ticket">
+      <p className="winter-magic-ribbon"><span>🎅 Where Christmas magic comes alive! 🎄</span></p>
+      <ul className="winter-deal-chips" aria-label="Your Winter Wonderland evening">
         {quickWins.map((item) => <li key={item.label}><img src={item.photo} alt="" aria-hidden="true" width={1024} height={768} /><span className="winter-chip-icon" aria-hidden="true">{item.icon}</span><strong>{item.big}</strong><span className="winter-chip-label">{item.label}</span></li>)}
       </ul>
       <p className="winter-deal-when"><span>📅 {winterDatesLabel()}</span><span>⏰ {winterTimesLabel()} · {deal.dates.length} nights only!</span></p>
@@ -40,8 +45,7 @@ const WinterWonderland = () => (
       <WinterBooking />
       <ul className="winter-deal-extras" aria-label="Also included">
         <li>🎨 Christmas arts & crafts</li>
-        <li>🎄 Best dressed prize every night</li>
-        <li>🎮 No arcade credits needed</li>
+                <li>🎮 No arcade credits needed</li>
       </ul>
     </section>
 
