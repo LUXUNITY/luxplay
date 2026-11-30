@@ -37,7 +37,7 @@ describe("approved membership tiers", () => {
     });
   }
 });
-import { decideStatus, canEnter, canBookMore, canBookOnDay, creditsLeft, MEMBERSHIP_PLANS, membershipPricePence, membershipPlanKey, membershipBilling, isMembershipBillingPeriod, MEMBERSHIP_YEARLY_DISCOUNT_PERCENT } from "../../supabase/functions/_shared/membership-rules";
+import { decideStatus, canEnter, canBookMore, canBookOnDay, creditsLeft, MEMBERSHIP_PLANS, membershipPricePence, membershipPlanKey, membershipBilling, isMembershipBillingPeriod, MEMBERSHIP_YEARLY_DISCOUNT_PERCENT, isTicketOnlyEventSession } from "../../supabase/functions/_shared/membership-rules";
 
 describe("live membership rules", () => {
   const now = new Date("2026-12-10T12:00:00Z");
@@ -99,4 +99,15 @@ describe("yearly memberships paid upfront", () => {
   });
   it("releases VIP credits monthly rather than all 7200 for the year", () => expect(creditsLeft("lux-vip", null, 0)).toBe(600));
   it("keeps a cancelled annual pass active for its paid year", () => expect(decideStatus({ subscriptionStatus: "CANCELED", paidUntil: "2027-11-22", now: new Date("2027-06-01") })).toBe("active"));
+});
+
+describe("Winter Wonderland nights are ticket-only for members", () => {
+  it("blocks pass check-in 4–8pm on event nights", () => {
+    expect(isTicketOnlyEventSession("2026-12-19", "16:00")).toBe(true);
+    expect(isTicketOnlyEventSession("2026-12-23", "18:00")).toBe(true);
+  });
+  it("allows daytime sessions and other dates", () => {
+    expect(isTicketOnlyEventSession("2026-12-19", "14:00")).toBe(false);
+    expect(isTicketOnlyEventSession("2026-12-24", "16:00")).toBe(false);
+  });
 });

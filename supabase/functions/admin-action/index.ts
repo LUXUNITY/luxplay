@@ -2,7 +2,7 @@
 // Gated by ADMIN_PASSWORD secret sent in the `x-admin-password` header.
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 import { syncMembership } from "../_shared/membership-sync.ts";
-import { MEMBERSHIP_PLANS, decideStatus, canEnter, creditsLeft } from "../_shared/membership-rules.ts";
+import { MEMBERSHIP_PLANS, decideStatus, canEnter, creditsLeft, isTicketOnlyEventSession } from "../_shared/membership-rules.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -131,6 +131,7 @@ Deno.serve(async (req) => {
     if (!v.can_enter) return json(403, { error: `Pass is ${v.status.toUpperCase()} — payment needed before entry.` });
     if (!v.current_session) return json(400, { error: "No soft play session is running right now." });
     const now = ukNow();
+    if (isTicketOnlyEventSession(now.date, v.current_session)) return json(403, { error: "Winter Wonderland is on tonight — a Winter Wonderland ticket is needed for entry." });
     const { error } = await supabase.from("membership_checkins").insert({ membership_id: m.id, session_date: now.date, session_time: v.current_session });
     if (error) return json(409, { error: `${m.child_name} is already checked in for this session.` });
     await supabase.from("soft_play_bookings").update({ checked_in: true, checked_in_at: new Date().toISOString() })

@@ -51,3 +51,8 @@ export const creditsLeft = (tier: string, monthGiven: string | null, given: numb
   const total = MEMBERSHIP_PLANS[tier]?.credits ?? 0;
   return monthGiven === month ? Math.max(total - given, 0) : total;
 };
+
+// Winter Wonderland nights (4–8pm) are ticket-only; membership passes don't cover them.
+export const WINTER_EVENT_DATES = ["2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23"];
+export const isTicketOnlyEventSession = (date: string, session: string | null) =>
+  !!session && WINTER_EVENT_DATES.includes(date) && (session === "16:00" || session === "18:00");
