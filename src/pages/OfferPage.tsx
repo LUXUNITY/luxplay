@@ -23,7 +23,7 @@ export default function OfferPage({ offer }: { offer: "softplay" | "credits" | "
       </nav>
       {offer === "softplay" && <><SoftPlaySection /><BabySoftPlaySection /></>}
       {offer === "credits" && <PreSaleSection />}
-      {offer === "christmas" && <div className="mx-auto max-w-xl"><WinterWonderland /></div>}
+      {offer === "christmas" && <div className="mx-auto max-w-6xl"><WinterWonderland /></div>}
       {offer === "about" && <><VenueSection /><FeaturesSection /></>}
       <FooterSection />
     </main>

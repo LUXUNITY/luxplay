@@ -1,0 +1,33 @@
+import { describe, expect, it } from "vitest";
+import { winterDatesLabel, winterTimesLabel, winterTicketPrice, winterWonderlandDeal as deal } from "./winterWonderland";
+
+describe("Winter Wonderland draft offer", () => {
+  it("prices a child ticket at £29.99", () => {
+    expect(deal.childPricePence).toBe(2999);
+    expect(winterTicketPrice()).toBe("£29.99");
+  });
+  it("includes two adults per child ticket", () => {
+    expect(deal.freeAdultsPerChild).toBe(2);
+  });
+  it("runs on 20–23 December 2026", () => {
+    expect(deal.dates).toEqual(["2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23"]);
+    expect(winterDatesLabel()).toBe("20–23 December 2026");
+  });
+  it("runs from 4pm to 9pm", () => {
+    expect(deal.startsAt).toBe("16:00");
+    expect(deal.endsAt).toBe("21:00");
+    expect(winterTimesLabel()).toBe("4pm–9pm");
+  });
+  it("includes one welcome gift per child", () => {
+    expect(deal.welcomeGiftsPerChild).toBe(1);
+  });
+  it("excludes prize-winning and ticket-dispensing machines from unlimited play", () => {
+    expect(deal.arcadePolicy).toBe("selected-games-excluding-prize-and-ticket-machines");
+  });
+  it("retains members’ usual food and drink discounts", () => {
+    expect(deal.memberFoodDrinkDiscounts).toBe("usual-discounts");
+  });
+  it("does not enable ticket sales", () => {
+    expect(deal.ticketSalesEnabled).toBe(false);
+  });
+});

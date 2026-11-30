@@ -1,4 +1,5 @@
 ## Presentation
+- Keep the Winter Wonderland deal in its isolated public component and presentation-only catalog, with ticket sales disabled until explicitly requested; this keeps draft offers removable without touching bookings or paid records.
 - Keep Christmas lights in one removable decorative component below the homepage memorial (and below the support banner on other public pages), with CSS-only slow flashing and reduced-motion support, so seasonal decoration cannot alter memorials or practical screens.
 - Keep Arcade Hire isolated in its own page with one homepage link and email enquiry links, so removing the trial offer leaves bookings, payments and the native app untouched.
 - Keep hire-specific styling in its dedicated public-scoped stylesheet and label generated placement photos as illustrative, so trial visuals stay removable and do not imply completed hires or exact inventory.

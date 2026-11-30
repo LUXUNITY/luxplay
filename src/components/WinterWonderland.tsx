@@ -1,31 +1,53 @@
+import softPlayPhoto from "@/assets/gallery-softplay-slide.jpg.asset.json";
+import arcadePhoto from "@/assets/gallery-arcade-floor.jpg.asset.json";
+import { winterDatesLabel, winterTimesLabel, winterTicketPrice, winterWonderlandDeal as deal } from "@/lib/winterWonderland";
+import "./WinterWonderland.css";
+
 const WinterWonderland = () => (
-  <section id="winter-wonderland" aria-labelledby="winter-title" className="winter-wonderland relative isolate mb-8 overflow-hidden px-4 pb-0 pt-14 text-center">
-    <div className="winter-lights" aria-hidden="true">
-      {Array.from({ length: 11 }, (_, i) => <span key={i} />)}
-    </div>
-    <div className="winter-snow" aria-hidden="true">
-      {Array.from({ length: 16 }, (_, i) => <span key={i}>❄</span>)}
-    </div>
-    <div className="winter-baubles" aria-hidden="true"><span>❄</span><span>✦</span></div>
-    <div className="relative z-10">
-      <p className="winter-eyebrow mb-5 text-xs font-extrabold uppercase text-neon-green">A little sparkle. A LOT of magic.</p>
-      <p className="mb-3 font-logo text-3xl text-neon-pink">LUXPLAY</p>
-      <h2 id="winter-title" className="winter-title font-display">
-        <span className="winter-word block">WINTER</span>
-        <span className="wonder-word block">WONDER</span>
-        <span className="land-word block">LAND<span className="winter-title-star" aria-hidden="true">✦</span></span>
-      </h2>
-      <p className="winter-coming mx-auto mb-5 mt-5 w-fit px-6 py-2 font-display text-4xl text-ink">COMING SOON</p>
-      <p className="mx-auto max-w-xs text-base font-extrabold leading-relaxed text-foreground">Something magical is on its way…</p>
-      <p className="mx-auto mt-2 max-w-xs text-sm font-semibold leading-relaxed text-neon-cyan">Stay tuned for more information!</p>
-      <div className="winter-scene" aria-hidden="true">
-        <div className="winter-tree"><span>★</span><i /><i /><i /><b>● ✦ ●</b></div>
-        <div className="winter-icons flex items-end justify-center gap-2"><span className="text-4xl">🎁</span><span className="text-7xl">🎅</span><span className="text-4xl">🎁</span></div>
-        <div className="winter-tree"><span>★</span><i /><i /><i /><b>● ✦ ●</b></div>
+  <article id="winter-wonderland" aria-labelledby="winter-title" className="winter-deal">
+    <header className="winter-deal-hero">
+      <img src={softPlayPhoto.url} alt="" aria-hidden="true" className="winter-deal-backdrop" />
+      <p className="winter-deal-brand font-logo">LUXPLAY 🎄</p>
+      <h1 id="winter-title"><span>WINTER</span><span>WONDERLAND</span></h1>
+      <p className="winter-deal-date">{winterDatesLabel()}</p>
+      <p className="winter-deal-time">{winterTimesLabel()} · Four nights of festive fun!</p>
+      <div className="winter-deal-price">
+        <strong>{winterTicketPrice()}</strong>
+        <span>per child · for one evening</span>
       </div>
+      <p className="winter-deal-adults">{deal.freeAdultsPerChild} ADULTS GO FREE! 💚</p>
+      <p className="winter-deal-adults-note">With every child ticket</p>
+      {!deal.ticketSalesEnabled && <p className="winter-deal-status">Proposed Christmas offer · Tickets not yet on sale</p>}
+    </header>
+
+    <section className="winter-deal-included" aria-labelledby="winter-included">
+      <h2 id="winter-included">One ticket. So much Christmas fun! ✨</h2>
+      <div className="winter-deal-perks">
+        <div><span className="winter-deal-perk-icon" aria-hidden="true">🧸</span><h3>Unlimited soft play</h3><p>Climb, slide & explore throughout your Christmas evening.</p></div>
+        <div><span className="winter-deal-perk-icon" aria-hidden="true">🎮</span><h3>Unlimited arcade play</h3><p>Play selected games all evening. Prize-winning and ticket-dispensing machines excluded.</p></div>
+        <div><span className="winter-deal-perk-icon" aria-hidden="true">🎨</span><h3>Christmas crafts</h3><p>A festive arts & crafts area for little Christmas creations.</p></div>
+        <div><span className="winter-deal-perk-icon" aria-hidden="true">🎁</span><h3>A little present</h3><p>One small welcome gift for each ticketed child when they arrive.</p></div>
+      </div>
+    </section>
+
+    <div className="winter-deal-photos">
+      <figure><img src={softPlayPhoto.url} alt="LuxPlay’s colourful soft-play frame and red tube slide" loading="lazy" /><figcaption>Big slides. Little adventurers. 🧸</figcaption></figure>
+      <figure><img src={arcadePhoto.url} alt="The arcade floor at LuxPlay" loading="lazy" /><figcaption>All the excitement of LuxPlay 🎮</figcaption></figure>
     </div>
-    <div className="winter-ticker -mx-4 overflow-hidden py-2" aria-hidden="true"><div className="flex w-max font-display text-xl">{Array.from({ length: 4 }, (_, i) => <span className="px-4" key={i}>✦ BIG MAGIC · LITTLE MOMENTS · LUXPLAY CHRISTMAS ✦</span>)}</div></div>
-  </section>
+
+    <section className="winter-deal-outfit" aria-labelledby="winter-outfit">
+      <span aria-hidden="true">🏆🎄</span>
+      <h2 id="winter-outfit">Best Christmas outfit!</h2>
+      <p>Christmas jumpers, festive fancy dress & little elves—bring your Christmas sparkle for a chance to win each night!</p>
+      <p className="mt-3 text-neon-cyan">Dressing up is optional. Everyone’s welcome 💚</p>
+    </section>
+
+    <div className="winter-deal-smallprint">
+      <p><strong>Already a LuxPlay member?</strong><br />Keep your usual membership discounts on food & drinks.</p>
+      <p>One child ticket covers one chosen evening, {winterTimesLabel()}, with up to {deal.freeAdultsPerChild} accompanying adults free. Unlimited play applies during that evening only; prize-winning and ticket-dispensing arcade machines are excluded.</p>
+      <p className="text-muted-foreground">Extra adult pricing and the best-dressed prize will be confirmed before tickets go on sale.</p>
+    </div>
+  </article>
 );
 
 export default WinterWonderland;

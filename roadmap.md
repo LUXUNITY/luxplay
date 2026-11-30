@@ -28,3 +28,5 @@
 - [x] Add garden, living-room, wedding and hired-hall hire examples and verify all four on phone and desktop; leave unpublished.
 - [x] Update venue opening hours across website, app and search information; verify without changing booked sessions.
 - [x] Replace the Santa hat with a realistic cutout and add flashing lights below Steve’s tribute; keep snow and verify without publishing.
+- [x] Design and verify an unpublished Winter Wonderland offer for 20–23 December, 4–9pm, £29.99 per child with two adults free; no ticket sales. Prize-winning and ticket-dispensing machines excluded, as confirmed.
+- Restore point for this Christmas offer: `a827dcd` (before the offer design); restore only the Christmas-offer changes to keep unrelated future work.
