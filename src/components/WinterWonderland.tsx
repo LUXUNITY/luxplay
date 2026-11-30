@@ -5,6 +5,7 @@ import craftsPhoto from "@/assets/winter-crafts.jpg";
 import presentsPhoto from "@/assets/winter-presents.jpg";
 import outfitsPhoto from "@/assets/winter-outfits.jpg";
 import { winterDatesLabel, winterTimesLabel, winterTicketPrice, winterWonderlandDeal as deal } from "@/lib/winterWonderland";
+import { Link } from "react-router-dom";
 import WinterBooking from "./WinterBooking";
 import "./WinterWonderland.css";
 
@@ -63,6 +64,14 @@ const WinterWonderland = () => (
 
     <p className="winter-deal-nocredits">🎮 No arcade credits needed for included games! 🎮<small>Kids play as much as they like all evening.</small></p>
 
+    <aside className="winter-members" aria-labelledby="winter-members-title">
+      <p className="winter-members-kicker">👑 LuxPlay members save more!</p>
+      <h2 id="winter-members-title" className="winter-members-title">Up to <span>20% OFF</span> food & drinks</h2>
+      <p className="winter-members-tiers"><strong>Lux Plus</strong> 10% off · <strong>Lux VIP</strong> 20% off</p>
+      <p className="winter-members-text">Members keep their usual discount at Winter Wonderland: hot chocolates, snacks and treats all evening. 🍫</p>
+      <Link to="/memberships" className="winter-members-link">Not a member yet? Join from 70p a day 💖</Link>
+    </aside>
+
     <section id="winter-book" className="winter-deal-book" aria-labelledby="winter-price">
       <img src={christmasScene} alt="" aria-hidden="true" width={1024} height={1536} className="winter-deal-backdrop" loading="lazy" />
       <h2 id="winter-price" className="winter-deal-allthis">All this for just</h2>
@@ -75,7 +84,6 @@ const WinterWonderland = () => (
     </section>
 
     <div className="winter-deal-smallprint">
-      <p><strong>Already a LuxPlay member?</strong> Keep your usual membership discounts on food & drinks.</p>
       <p>One child ticket covers one chosen evening, {winterTimesLabel()}, with up to {deal.freeAdultsPerChild} accompanying adults free. Unlimited play applies during that evening only; prize-winning and ticket-dispensing arcade machines are excluded.</p>
       <p>Up to 8 child tickets per booking. Tickets are for your chosen evening only.</p>
     </div>
