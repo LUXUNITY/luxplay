@@ -13,10 +13,10 @@ describe("Winter Wonderland draft offer", () => {
     expect(deal.dates).toEqual(["2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23"]);
     expect(winterDatesLabel()).toBe("19–23 December 2026");
   });
-  it("runs from 4pm to 9pm", () => {
+  it("runs from 4pm to 8pm", () => {
     expect(deal.startsAt).toBe("16:00");
-    expect(deal.endsAt).toBe("21:00");
-    expect(winterTimesLabel()).toBe("4pm–9pm");
+    expect(deal.endsAt).toBe("20:00");
+    expect(winterTimesLabel()).toBe("4pm–8pm");
   });
   it("includes one welcome gift per child", () => {
     expect(deal.welcomeGiftsPerChild).toBe(1);

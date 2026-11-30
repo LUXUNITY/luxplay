@@ -3,7 +3,7 @@ export const winterWonderlandDeal = {
   year: 2026,
   dates: ["2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23"],
   startsAt: "16:00",
-  endsAt: "21:00",
+  endsAt: "20:00",
   childPricePence: 2999,
   freeAdultsPerChild: 2,
   welcomeGiftsPerChild: 1,
