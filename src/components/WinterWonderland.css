@@ -184,3 +184,11 @@
 .family-website .winter-deal-chips li:nth-child(6) strong { color: hsl(var(--foreground)); }
 .family-website .winter-deal-chips li:nth-child(5) .winter-chip-icon { background: hsl(45 100% 60%); }
 .family-website .winter-deal-chips li:nth-child(6) .winter-chip-icon { background: hsl(0 85% 58%); }
+
+/* Magical title v2: frosted ice WINTER + gold WONDERLAND */
+.family-website .winter-magic-title::before { content: ''; position: absolute; inset: 8% -4%; border-radius: 50%; background: radial-gradient(ellipse at center, hsl(45 100% 60% / .28), hsl(var(--neon-cyan) / .16) 45%, transparent 72%); filter: blur(24px); z-index: -1; animation: winter-twinkle 3.4s ease-in-out infinite; }
+.family-website .winter-magic-winter > span { color: transparent; -webkit-text-fill-color: transparent; background: linear-gradient(180deg, hsl(0 0% 100%) 0 30%, hsl(190 100% 85%) 50%, hsl(var(--neon-cyan)) 80%, hsl(200 100% 45%)); -webkit-background-clip: text; background-clip: text; text-shadow: none; filter: drop-shadow(0 3px 0 hsl(210 80% 30%)) drop-shadow(0 5px 0 hsl(var(--neon-purple))) drop-shadow(0 0 14px hsl(var(--neon-cyan) / .9)); }
+.family-website .winter-magic-winter > span::after { content: ''; position: absolute; left: 12%; right: 12%; top: 96%; height: .2em; background: conic-gradient(from -20deg at 50% 100%, hsl(190 100% 88%) 40deg, transparent 0) 0 0 / .18em .2em repeat-x; filter: drop-shadow(0 0 4px hsl(var(--neon-cyan))); }
+.family-website .winter-magic-wonder { margin-top: .4em; padding: .14em .3em .1em; border-radius: .3em; background: linear-gradient(180deg, hsl(0 80% 42%), hsl(0 75% 30%)); border: .06em solid hsl(45 100% 62%); box-shadow: 0 0 0 .04em hsl(140 70% 28%), 0 .1em 0 hsl(140 70% 22%), 0 0 30px hsl(45 100% 60% / .6); width: fit-content; margin-inline: auto; rotate: -2deg; font-size: clamp(30px, 9.4vw, 92px); }
+.family-website .winter-magic-wonder > span, .family-website .winter-magic-wonder > span:nth-child(even) { color: transparent; -webkit-text-fill-color: transparent; background: linear-gradient(180deg, hsl(50 100% 88%) 0 25%, hsl(45 100% 60%) 55%, hsl(35 95% 45%)); -webkit-background-clip: text; background-clip: text; text-shadow: none; filter: drop-shadow(0 2px 0 hsl(25 80% 20%)) drop-shadow(0 0 10px hsl(45 100% 60% / .8)); }
+.family-website .winter-magic-wonder > span::before { display: none; }
