@@ -4,6 +4,7 @@ import SteveMemorial from "@/components/SteveMemorial";
 import FooterSection from "@/components/FooterSection";
 import FuneralClosureBanner from "@/components/FuneralClosureBanner";
 import ChristmasLights from "@/components/ChristmasLights";
+import WinterStrip from "@/components/WinterStrip";
 
 const legacyDestinations: Record<string, string> = {
   softplay: "/softplay", "baby-softplay": "/softplay#baby-softplay", presale: "/arcade-credits",
@@ -20,6 +21,7 @@ export default function Index() {
       <SteveMemorial />
       <FuneralClosureBanner />
       <ChristmasLights />
+      <WinterStrip />
       <HeroSection />
       <FooterSection />
     </main>

@@ -215,3 +215,9 @@
 .home-xmas-cta small { font-weight: 800; font-size: 12px; }
 @keyframes home-xmas-pulse { 50% { box-shadow: 0 7px 0 hsl(140 70% 22%), 0 0 48px hsl(45 100% 60% / .85); } }
 @media (prefers-reduced-motion: reduce) { .home-xmas-feature, .home-xmas-tag, .home-xmas-cta { animation: none; } }
+.winter-strip { position: relative; display: flex; align-items: center; overflow: hidden; height: 44px; background: repeating-linear-gradient(135deg, hsl(0 80% 42%) 0 18px, hsl(0 75% 34%) 18px 36px); border-block: 3px solid hsl(45 100% 60%); box-shadow: 0 0 22px hsl(45 100% 60% / .5); text-decoration: none; }
+.winter-strip-track { display: flex; flex: 1; white-space: nowrap; animation: winter-strip-scroll 28s linear infinite; }
+.winter-strip-track > span { padding-right: 0; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 14px; letter-spacing: .04em; color: hsl(var(--foreground)); text-shadow: 0 2px 0 hsl(140 70% 22%); }
+.winter-strip-cta { position: absolute; right: 0; top: 0; bottom: 0; display: flex; align-items: center; padding: 0 14px; background: linear-gradient(180deg, hsl(50 100% 70%), hsl(40 100% 50%)); color: hsl(var(--ink)); font-weight: 900; font-size: 14px; box-shadow: -8px 0 16px hsl(0 80% 25% / .9); }
+@keyframes winter-strip-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .winter-strip-track { animation: none; } }
