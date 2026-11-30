@@ -9,9 +9,9 @@ describe("Winter Wonderland draft offer", () => {
   it("includes two adults per child ticket", () => {
     expect(deal.freeAdultsPerChild).toBe(2);
   });
-  it("runs on 20–23 December 2026", () => {
-    expect(deal.dates).toEqual(["2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23"]);
-    expect(winterDatesLabel()).toBe("20–23 December 2026");
+  it("runs on all five nights from 19–23 December 2026", () => {
+    expect(deal.dates).toEqual(["2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23"]);
+    expect(winterDatesLabel()).toBe("19–23 December 2026");
   });
   it("runs from 4pm to 9pm", () => {
     expect(deal.startsAt).toBe("16:00");

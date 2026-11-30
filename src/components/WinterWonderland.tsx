@@ -10,7 +10,7 @@ const WinterWonderland = () => (
       <p className="winter-deal-brand font-logo">LUXPLAY 🎄</p>
       <h1 id="winter-title"><span>WINTER</span><span>WONDERLAND</span></h1>
       <p className="winter-deal-date">{winterDatesLabel()}</p>
-      <p className="winter-deal-time">{winterTimesLabel()} · Four nights of festive fun!</p>
+      <p className="winter-deal-time">{winterTimesLabel()} · {deal.dates.length} nights of festive fun!</p>
       <div className="winter-deal-price">
         <strong>{winterTicketPrice()}</strong>
         <span>per child · for one evening</span>

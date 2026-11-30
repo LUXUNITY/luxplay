@@ -1,7 +1,7 @@
 // Presentation-only proposal: this catalog must not create tickets or affect bookings.
 export const winterWonderlandDeal = {
   year: 2026,
-  dates: ["2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23"],
+  dates: ["2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23"],
   startsAt: "16:00",
   endsAt: "21:00",
   childPricePence: 2999,
