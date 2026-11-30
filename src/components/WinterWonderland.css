@@ -93,3 +93,19 @@
 @keyframes winter-flake-spin { to { rotate: 360deg; } }
 @keyframes winter-cta-pulse { 0%,100% { scale: 1; } 50% { scale: 1.03; } }
 @media (prefers-reduced-motion: reduce) { .family-website .winter-deal *, .family-website .winter-deal *::before, .family-website .winter-deal *::after { animation: none !important; } }
+/* Exciting hero tiles */
+.family-website .winter-deal-chips { gap: 14px 12px; }
+.family-website .winter-deal-chips li { min-height: 150px; transform: rotate(-2deg); animation: winter-tile-glow 2.6s ease-in-out infinite; }
+.family-website .winter-deal-chips li:nth-child(even) { transform: rotate(2deg); animation-delay: -1.3s; }
+.family-website .winter-deal-chips li::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(115deg, transparent 35%, hsl(var(--foreground) / .35) 50%, transparent 65%) -200% 0 / 200% 100% no-repeat; animation: winter-tile-shine 3.5s ease-in-out infinite; }
+.family-website .winter-deal-chips strong { font-size: 26px; text-shadow: 0 2px 0 hsl(var(--ink)), 0 4px 0 hsl(var(--neon-purple)), 0 0 14px currentColor; }
+.family-website .winter-chip-label { font-size: 16px; text-transform: uppercase; }
+.family-website .winter-chip-icon { top: -2px; right: -2px; display: grid; place-items: center; width: 50px; height: 50px; font-size: 26px; background: hsl(var(--neon-pink)); clip-path: polygon(50% 0, 61% 18%, 82% 10%, 80% 32%, 100% 40%, 85% 56%, 96% 76%, 74% 78%, 68% 100%, 50% 86%, 32% 100%, 26% 78%, 4% 76%, 15% 56%, 0 40%, 20% 32%, 18% 10%, 39% 18%); animation: winter-icon-bounce 1.8s ease-in-out infinite; }
+.family-website .winter-deal-chips li:nth-child(2) .winter-chip-icon { background: hsl(var(--neon-cyan)); animation-delay: -.45s; }
+.family-website .winter-deal-chips li:nth-child(3) .winter-chip-icon { background: hsl(var(--neon-green)); animation-delay: -.9s; }
+.family-website .winter-deal-chips li:nth-child(4) .winter-chip-icon { background: hsl(var(--neon-purple)); animation-delay: -1.35s; }
+@media (max-width: 359px) { .family-website .winter-deal-chips strong { font-size: 20px; } .family-website .winter-chip-label { font-size: 13px; } }
+@keyframes winter-tile-shine { 0%, 55% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes winter-tile-glow { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.18); } }
+@keyframes winter-icon-bounce { 0%,100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -4px; rotate: 12deg; } }
+@media (prefers-reduced-motion: reduce) { .family-website .winter-deal *, .family-website .winter-deal *::before { animation: none !important; } }
