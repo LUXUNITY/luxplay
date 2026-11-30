@@ -1,13 +1,15 @@
-import { Link } from "react-router-dom";
 import "./WinterWonderland.css";
 
-const msg = "🎄 WINTER WONDERLAND IS HERE ❄️ 19–23 DECEMBER ⭐ TAP TO BOOK YOUR NIGHT 🎅 ONLY 75 TICKETS A NIGHT 🎁 ";
-
 export default function WinterStrip() {
+  const go = () => document.getElementById("home-winter")?.scrollIntoView({ behavior: "smooth", block: "start" });
   return (
-    <Link to="/christmas" className="winter-strip" aria-label="Winter Wonderland 19–23 December – book now">
-      <span className="winter-strip-track" aria-hidden="true"><span>{msg}{msg}</span><span>{msg}{msg}</span></span>
-      <span className="winter-strip-cta" aria-hidden="true">BOOK NOW 🎟️</span>
-    </Link>
+    <button type="button" onClick={go} className="winter-strip" aria-label="Winter Wonderland – see below">
+      <span className="winter-strip-arrow" aria-hidden="true">👇</span>
+      <span className="winter-strip-text">
+        <span className="winter-strip-title">🎄 WINTER WONDERLAND 🎄</span>
+        <span className="winter-strip-sub">✨ IS HERE! SEE BELOW ✨</span>
+      </span>
+      <span className="winter-strip-arrow" aria-hidden="true" style={{ animationDelay: "-.4s" }}>👇</span>
+    </button>
   );
 }

@@ -56,7 +56,7 @@ export default function HeroSection() {
         <p className="mt-3 inline-flex items-center gap-1 font-body text-xs text-muted-foreground"><MapPin size={14} /> Sovereign Centre · Boscombe, Bournemouth</p>
       </header>
       <nav aria-label="Plan your LuxPlay visit" className="mx-auto mt-6 grid max-w-3xl grid-cols-2 gap-4 px-5">
-        <Link to="/christmas" className="home-xmas-feature winter-deal col-span-2" aria-label="Winter Wonderland – book tickets">
+        <Link id="home-winter" to="/christmas" className="home-xmas-feature scroll-mt-20 winter-deal col-span-2" aria-label="Winter Wonderland – book tickets">
           <img src={christmasScene} alt="" aria-hidden="true" className="home-xmas-bg" />
           <span className="home-xmas-tag">🎟️ TICKETS ON SALE NOW</span>
           <span className="winter-magic-title" aria-hidden="true">
