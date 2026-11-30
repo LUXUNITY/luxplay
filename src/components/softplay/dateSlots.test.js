@@ -76,14 +76,16 @@ describe("25 November evening closure", () => {
 });
 
 describe("Winter Wonderland evenings", () => {
-  test("blocks normal and baby soft play 4–8pm on 19–23 December only", () => {
+  test("only 10–12 and 12–2 run on 19–23 December; 2pm onwards blocked", () => {
     for (const d of ["2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23"]) {
-      for (const t of ["16:00", "18:00"]) {
+      for (const t of ["14:00", "16:00", "18:00"]) {
         expect(isSoftPlaySlotBlocked(d, t)).toBe(true);
         expect(isBabySlotBlocked(d, t)).toBe(true);
       }
-      expect(isSoftPlaySlotBlocked(d, "14:00")).toBe(false);
-      expect(isBabySlotBlocked(d, "10:00")).toBe(false);
+      for (const t of ["10:00", "12:00"]) {
+        expect(isSoftPlaySlotBlocked(d, t)).toBe(false);
+        expect(isBabySlotBlocked(d, t)).toBe(false);
+      }
     }
     expect(isSoftPlaySlotBlocked("2026-12-24", "16:00")).toBe(false);
   });

@@ -102,12 +102,13 @@ describe("yearly memberships paid upfront", () => {
 });
 
 describe("Winter Wonderland nights are ticket-only for members", () => {
-  it("blocks pass check-in 4–8pm on event nights", () => {
+  it("blocks pass check-in from 2pm on event days", () => {
+    expect(isTicketOnlyEventSession("2026-12-21", "14:00")).toBe(true);
     expect(isTicketOnlyEventSession("2026-12-19", "16:00")).toBe(true);
     expect(isTicketOnlyEventSession("2026-12-23", "18:00")).toBe(true);
   });
   it("allows daytime sessions and other dates", () => {
-    expect(isTicketOnlyEventSession("2026-12-19", "14:00")).toBe(false);
+    expect(isTicketOnlyEventSession("2026-12-19", "12:00")).toBe(false);
     expect(isTicketOnlyEventSession("2026-12-24", "16:00")).toBe(false);
   });
 });

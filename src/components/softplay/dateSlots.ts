@@ -39,7 +39,7 @@ export const getSessionClosureLabel = (dateISO: string, time: string) =>
 
 const WINTER_WONDERLAND_DATES = ["2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23"];
 export const isWinterWonderlandEvening = (dateISO: string, time: string) =>
-  WINTER_WONDERLAND_DATES.includes(dateISO) && ["16:00", "18:00"].includes(time);
+  WINTER_WONDERLAND_DATES.includes(dateISO) && ["14:00", "16:00", "18:00"].includes(time);
 
 export const getSlotsForDate = (_dateISO: string) => STANDARD_SLOTS;
 
@@ -49,11 +49,11 @@ export const isSlotForcedFull = (dateISO: string, time: string) =>
 // Private-party closures — big soft play only (incl. deal bundles that share capacity)
 const SOFT_PLAY_BLOCKED_SLOTS: Record<string, string[]> = {
   "2026-11-25": ["16:00", "18:00"], // One-off evening session closure
-  "2026-12-19": ["16:00", "18:00"], // Winter Wonderland evening — event tickets only
-  "2026-12-20": ["16:00", "18:00"], // Winter Wonderland evening — event tickets only
-  "2026-12-21": ["16:00", "18:00"], // Winter Wonderland evening — event tickets only
-  "2026-12-22": ["16:00", "18:00"], // Winter Wonderland evening — event tickets only
-  "2026-12-23": ["16:00", "18:00"], // Winter Wonderland evening — event tickets only
+  "2026-12-19": ["14:00", "16:00", "18:00"], // Winter Wonderland evening — event tickets only
+  "2026-12-20": ["14:00", "16:00", "18:00"], // Winter Wonderland evening — event tickets only
+  "2026-12-21": ["14:00", "16:00", "18:00"], // Winter Wonderland evening — event tickets only
+  "2026-12-22": ["14:00", "16:00", "18:00"], // Winter Wonderland evening — event tickets only
+  "2026-12-23": ["14:00", "16:00", "18:00"], // Winter Wonderland evening — event tickets only
   "2026-08-15": ["14:00"], // private party
   "2026-09-01": ["14:00"], // private party
   "2026-09-05": ["10:00"], // private party
@@ -79,11 +79,11 @@ export const isSoftPlaySlotBlocked = (dateISO: string, time: string) =>
 // Private-party closures — baby (under 3s) soft play
 const BABY_BLOCKED_SLOTS: Record<string, string[]> = {
   "2026-11-25": ["16:00", "18:00"], // One-off evening session closure
-  "2026-12-19": ["16:00", "18:00"], // Winter Wonderland evening — event tickets only
-  "2026-12-20": ["16:00", "18:00"], // Winter Wonderland evening — event tickets only
-  "2026-12-21": ["16:00", "18:00"], // Winter Wonderland evening — event tickets only
-  "2026-12-22": ["16:00", "18:00"], // Winter Wonderland evening — event tickets only
-  "2026-12-23": ["16:00", "18:00"], // Winter Wonderland evening — event tickets only
+  "2026-12-19": ["14:00", "16:00", "18:00"], // Winter Wonderland evening — event tickets only
+  "2026-12-20": ["14:00", "16:00", "18:00"], // Winter Wonderland evening — event tickets only
+  "2026-12-21": ["14:00", "16:00", "18:00"], // Winter Wonderland evening — event tickets only
+  "2026-12-22": ["14:00", "16:00", "18:00"], // Winter Wonderland evening — event tickets only
+  "2026-12-23": ["14:00", "16:00", "18:00"], // Winter Wonderland evening — event tickets only
   "2026-08-15": ["14:00"], // private party
   "2026-09-01": ["14:00"], // private party
   "2026-09-05": ["10:00"], // private party
