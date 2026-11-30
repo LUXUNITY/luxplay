@@ -141,3 +141,5 @@
 .family-website .winter-members-tiers { margin: 0 0 8px; font-weight: 900; font-size: 17px; color: hsl(var(--neon-green)); }
 .family-website .winter-members-text { margin: 0 0 14px; font-weight: 800; font-size: 14px; color: hsl(var(--foreground)); }
 .family-website .winter-members-link { display: inline-block; padding: 12px 18px; border-radius: 999px; background: hsl(var(--neon-green)); color: hsl(var(--ink)); font-weight: 900; font-size: 16px; text-decoration: none; box-shadow: 0 4px 0 hsl(var(--neon-purple)); }
+.family-website .winter-deal-extras { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 460px; margin: 16px auto 0; padding: 0; list-style: none; }
+.family-website .winter-deal-extras li { padding: 8px 12px; border-radius: 999px; background: hsl(var(--ink) / .88); border: 2px solid hsl(var(--neon-green)); color: hsl(var(--foreground)); font-weight: 900; font-size: 13px; }
