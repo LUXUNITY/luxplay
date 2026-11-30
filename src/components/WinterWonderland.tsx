@@ -16,8 +16,8 @@ const WinterWonderland = () => (
         <strong>{winterTicketPrice()}</strong>
         <span>per child · for one evening</span>
       </div>
-      <p className="winter-deal-adults">{deal.freeAdultsPerChild} ADULTS GO FREE! 💚</p>
-      <p className="winter-deal-adults-note">With every child ticket</p>
+      <div className="winter-deal-adults-tag"><p className="winter-deal-adults"><span className="winter-deal-adults-num">{deal.freeAdultsPerChild}</span> ADULTS<br />GO FREE! <span aria-hidden="true">💚</span></p>
+      <p className="winter-deal-adults-note">With every child ticket 🎟️</p></div>
       {!deal.ticketSalesEnabled && <p className="winter-deal-status">Proposed Christmas offer · Tickets not yet on sale</p>}
     </header>
 
