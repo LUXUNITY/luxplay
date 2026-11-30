@@ -42,7 +42,7 @@ const WinterWonderland = () => (
         {quickWins.map((item) => <li key={item.label}><img src={item.photo} alt="" aria-hidden="true" width={1024} height={768} /><span className="winter-chip-icon" aria-hidden="true">{item.icon}</span><strong>{item.big}</strong><span className="winter-chip-label">{item.label}</span></li>)}
       </ul>
       <p className="winter-deal-when"><span>📅 {winterDatesLabel()}</span><span>⏰ {winterTimesLabel()} · {deal.dates.length} nights only!</span></p>
-      <a href="#winter-book" className="winter-deal-jump">See the price & book ⬇️</a>
+      <a href="#winter-book" className="winter-deal-jump"><span className="winter-deal-jump-main">🎟️ BOOK NOW!</span><span className="winter-deal-jump-sub">See the price ⬇️</span></a>
     </header>
 
     <section className="winter-deal-section" aria-labelledby="winter-included">

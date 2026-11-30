@@ -44,7 +44,12 @@
 .family-website .winter-deal-chips li:nth-child(3) strong { color: hsl(var(--neon-pink)); }
 .family-website .winter-chip-label { font-weight: 900; font-size: 15px; line-height: 1.1; color: hsl(var(--foreground)); }
 .family-website .winter-deal-when { display: flex; flex-direction: column; gap: 2px; width: fit-content; max-width: 100%; margin: 18px auto 0; padding: 8px 16px; font-size: 18px !important; box-shadow: 0 4px 0 hsl(var(--neon-pink)); background: hsl(var(--neon-cyan)); color: hsl(var(--ink)); font-weight: 900; font-size: 16px; line-height: 1.3; transform: rotate(-2deg); }
-.family-website .winter-deal-jump { display: inline-block; margin-top: 16px; color: hsl(var(--neon-green)); font-weight: 900; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+.family-website .winter-deal-jump { display: flex; flex-direction: column; align-items: center; gap: 2px; width: min(100%, 360px); margin: 20px auto 0; padding: 16px 20px 14px; border-radius: 999px; border: 4px solid hsl(var(--foreground)); background: repeating-linear-gradient(135deg, hsl(var(--neon-pink)) 0 18px, hsl(var(--neon-pink) / 0.82) 18px 36px); color: hsl(var(--ink)); text-decoration: none; box-shadow: 0 7px 0 hsl(var(--neon-purple)), 0 0 28px hsl(var(--neon-pink) / 0.7), 0 0 48px hsl(var(--neon-green) / 0.35); animation: winter-book-pulse 1.6s ease-in-out infinite; transition: transform .15s; }
+.family-website .winter-deal-jump:active { transform: translateY(5px); box-shadow: 0 2px 0 hsl(var(--neon-purple)); }
+.family-website .winter-deal-jump-main { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(28px, 8.5vw, 40px); line-height: 1; letter-spacing: .02em; text-shadow: 2px 2px 0 hsl(var(--foreground)); }
+.family-website .winter-deal-jump-sub { font-weight: 900; font-size: 15px; text-transform: uppercase; letter-spacing: .06em; }
+@keyframes winter-book-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@media (prefers-reduced-motion: reduce) { .family-website .winter-deal-jump { animation: none; } }
 .family-website .winter-deal-section { padding: 30px 16px; }
 .family-website .winter-deal h2 { font-size: clamp(26px, 7vw, 42px); line-height: 1.08; color: hsl(var(--neon-cyan)); margin: 0 auto 6px; max-width: 760px; }
 .family-website .winter-deal-sub { margin: 0 auto 20px; max-width: 520px; font-size: 15px; font-weight: 800; color: hsl(var(--neon-pink)); }
