@@ -30,3 +30,4 @@
 - [x] Replace the Santa hat with a realistic cutout and add flashing lights below Steve’s tribute; keep snow and verify without publishing.
 - [x] Design and verify an unpublished Winter Wonderland offer for 19–23 December, 4–9pm, £29.99 per child with two adults free; no ticket sales. Prize-winning and ticket-dispensing machines excluded, as confirmed.
 - Restore point for this Christmas offer: `a827dcd` (before the offer design); restore only the Christmas-offer changes to keep unrelated future work.
+- [x] Make the Christmas promotion more festive and exciting with decorative Christmas artwork and brighter offer highlights; verify without publishing or changing the deal.

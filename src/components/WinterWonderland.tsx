@@ -1,14 +1,15 @@
 import softPlayPhoto from "@/assets/gallery-softplay-slide.jpg.asset.json";
 import arcadePhoto from "@/assets/gallery-arcade-floor.jpg.asset.json";
+import christmasScene from "@/assets/winter-christmas-scene.jpg";
 import { winterDatesLabel, winterTimesLabel, winterTicketPrice, winterWonderlandDeal as deal } from "@/lib/winterWonderland";
 import "./WinterWonderland.css";
 
 const WinterWonderland = () => (
   <article id="winter-wonderland" aria-labelledby="winter-title" className="winter-deal">
     <header className="winter-deal-hero">
-      <img src={softPlayPhoto.url} alt="" aria-hidden="true" className="winter-deal-backdrop" />
+      <img src={christmasScene} alt="" aria-hidden="true" width={1024} height={1536} className="winter-deal-backdrop" />
       <p className="winter-deal-brand font-logo">LUXPLAY 🎄</p>
-      <h1 id="winter-title"><span>WINTER</span><span>WONDERLAND</span></h1>
+      <h1 id="winter-title" aria-label="Winter Wonderland"><span>WINTER</span><span>WONDER<span className="winter-land">LAND</span></span></h1>
       <p className="winter-deal-date">{winterDatesLabel()}</p>
       <p className="winter-deal-time">{winterTimesLabel()} · {deal.dates.length} nights of festive fun!</p>
       <div className="winter-deal-price">
@@ -20,6 +21,7 @@ const WinterWonderland = () => (
       {!deal.ticketSalesEnabled && <p className="winter-deal-status">Proposed Christmas offer · Tickets not yet on sale</p>}
     </header>
 
+    <div className="winter-deal-ribbon" aria-hidden="true">🎁 PLAY · CREATE · CELEBRATE 🎄</div>
     <section className="winter-deal-included" aria-labelledby="winter-included">
       <h2 id="winter-included">One ticket. So much Christmas fun! ✨</h2>
       <div className="winter-deal-perks">
