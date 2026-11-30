@@ -1,6 +1,6 @@
-import softPlayPhoto from "@/assets/gallery-softplay-slide.jpg.asset.json";
-import arcadePhoto from "@/assets/gallery-arcade-floor.jpg.asset.json";
 import christmasScene from "@/assets/winter-christmas-scene.jpg";
+import arcadeFestive from "@/assets/winter-arcade-festive.jpg";
+import softPlayFestive from "@/assets/winter-softplay-festive.jpg";
 import craftsPhoto from "@/assets/winter-crafts.jpg";
 import presentsPhoto from "@/assets/winter-presents.jpg";
 import outfitsPhoto from "@/assets/winter-outfits.jpg";
@@ -8,15 +8,15 @@ import { winterDatesLabel, winterTimesLabel, winterTicketPrice, winterWonderland
 import "./WinterWonderland.css";
 
 const quickWins = [
-  { icon: "🕹️", big: "Unlimited", label: "arcade games", photo: arcadePhoto.url },
-  { icon: "🛝", big: "Unlimited", label: "soft play", photo: softPlayPhoto.url },
+  { icon: "🕹️", big: "Unlimited", label: "arcade games", photo: arcadeFestive },
+  { icon: "🛝", big: "Unlimited", label: "soft play", photo: softPlayFestive },
   { icon: "🎁", big: "Free gift", label: "for every child", photo: presentsPhoto },
   { icon: "👨‍👩‍👧", big: `${deal.freeAdultsPerChild} adults`, label: "go FREE!", photo: outfitsPhoto },
 ];
 
 const experiences = [
-  { photo: arcadePhoto.url, badge: "Unlimited", title: "🕹️ Unlimited arcade games", text: "Play included games again and again—no credits to buy!", alt: "The bright LuxPlay arcade floor" },
-  { photo: softPlayPhoto.url, badge: "Unlimited", title: "🛝 Unlimited soft play", text: "Climb, slide and explore all evening long.", alt: "LuxPlay’s colourful soft-play frame and red tube slide" },
+  { photo: arcadeFestive, badge: "Unlimited", title: "🕹️ Unlimited arcade games", text: "Play included games again and again—no credits to buy!", alt: "The LuxPlay arcade with Christmas decorations (decorations illustrative)" },
+  { photo: softPlayFestive, badge: "Unlimited", title: "🛝 Unlimited soft play", text: "Climb, slide and explore all evening long.", alt: "LuxPlay’s soft-play frame with Christmas decorations (decorations illustrative)" },
   { photo: presentsPhoto, badge: "Every child", title: "🎁 A Christmas present", text: "A little gift for every ticketed child as they arrive.", alt: "Colourful wrapped Christmas presents (illustration)" },
   { photo: craftsPhoto, badge: "Included", title: "🎨 Festive arts & crafts", text: "Make sparkly Christmas creations to take home.", alt: "Children making Christmas crafts (illustration)" },
   { photo: outfitsPhoto, badge: "Prizes", title: "🎄 Best dressed competition", text: "Jumpers, elves & fancy dress—win a prize each night!", alt: "Children in Christmas jumpers and an elf hat (illustration)", wide: true },
@@ -57,7 +57,7 @@ const WinterWonderland = () => (
           </figure>
         ))}
       </div>
-      <p className="winter-deal-note">Presents, crafts and outfit photos are illustrative.</p>
+      <p className="winter-deal-note">Christmas decorations, presents, crafts and outfit photos are illustrative.</p>
     </section>
 
     <p className="winter-deal-nocredits">🎮 No arcade credits needed for included games! 🎮<small>Kids play as much as they like all evening.</small></p>
