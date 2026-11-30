@@ -7,6 +7,18 @@ import christmasScene from "@/assets/winter-christmas-scene.jpg";
 import softPlayFestive from "@/assets/winter-softplay-festive.jpg";
 import arcadeFestive from "@/assets/winter-arcade-festive.jpg";
 import bestDressedPhoto from "@/assets/winter-best-dressed.jpg";
+import presentsPhoto from "@/assets/winter-presents.jpg";
+import familyPhoto from "@/assets/winter-family-adults.jpg";
+import hotFoodPhoto from "@/assets/winter-hot-food.jpg";
+
+const xmasShowcase = [
+  [softPlayFestive, "🏰", "UNLIMITED", "Soft play"],
+  [arcadeFestive, "🕹️", "UNLIMITED", "Arcade games"],
+  [presentsPhoto, "🎁", "FREE GIFT", "For every child"],
+  [bestDressedPhoto, "🏆", "BEST DRESSED", "Prize every night"],
+  [familyPhoto, "👨‍👩‍👧", "2 ADULTS", "Go free"],
+  [hotFoodPhoto, "☕", "HOT FOOD", "& hot chocolate"],
+];
 import logoAsset from "@/assets/logo-luxplay.png";
 import santaHat from "@/assets/christmas-soft-hat.png";
 import "@/pages/ArcadeHire.css";
@@ -49,11 +61,12 @@ export default function HeroSection() {
             <span className="winter-magic-line winter-magic-wonder">{"WONDERLAND".split("").map((l, i) => <span key={i}>{l}</span>)}</span>
           </span>
           <span className="winter-magic-ribbon"><span>🎅 Where Christmas magic comes alive! 🎄</span></span>
+          <span className="home-xmas-intro">5 magical Christmas nights at LuxPlay!</span>
           <span className="home-xmas-photos" aria-hidden="true">
-            {[[softPlayFestive, "Unlimited soft play"], [arcadeFestive, "Unlimited arcade"], [bestDressedPhoto, "Best dressed prize"]].map(([src, t]) => <span key={t}><img src={src} alt="" /><b>{t}</b></span>)}
+            {xmasShowcase.map(([src, icon, big, t]) => <span key={t}><img src={src} alt="" /><i>{icon}</i><b><strong>{big}</strong>{t}</b></span>)}
           </span>
-          <span className="home-xmas-when">📅 19–23 Dec · ⏰ 4–8pm · Only 75 a night!</span>
-          <span className="home-xmas-cta"><span>BOOK NOW 🎁</span><small>Just £29.99 per child</small></span>
+          <span className="home-xmas-when">🎨 Christmas arts & crafts · 🎄 19–23 December · 4–8pm</span>
+          <span className="home-xmas-cta"><span>BOOK YOUR NIGHT 🎟️</span><small>Only 75 tickets a night</small></span>
         </Link>
         {tiles.map(t => <Button key={t.href} asChild variant="secondary" className={`home-offer-button relative flex h-auto min-h-40 flex-col justify-center gap-2 whitespace-normal rounded-lg p-4 text-ink ${t.cls}`}>
           <Link to={t.href}>
