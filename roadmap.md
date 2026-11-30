@@ -31,3 +31,4 @@
 - [x] Design and verify an unpublished Winter Wonderland offer for 19–23 December, 4–9pm, £29.99 per child with two adults free; no ticket sales. Prize-winning and ticket-dispensing machines excluded, as confirmed.
 - Restore point for this Christmas offer: `a827dcd` (before the offer design); restore only the Christmas-offer changes to keep unrelated future work.
 - [x] Make the Christmas promotion more festive and exciting with decorative Christmas artwork and brighter offer highlights; verify without publishing or changing the deal.
+- [x] Temporarily hide Winter Wonderland’s homepage feature, strip and public offer page; preserve all designs, tickets and event rules for restoration, and verify without publishing.
