@@ -1,12 +1,19 @@
 /* Removable, public-only Christmas offer. All colours/shadows use global tokens. */
+@font-face {
+  font-family: 'LuxPlay Christmas';
+  src: url('/__l5e/assets-v1/60f311c7-fb42-42aa-beee-80ac2cbd95cb/winter-christmas-bold.ttf') format('truetype'), url('https://fonts.gstatic.com/s/mountainsofchristmas/v24/3y9z6a4zcCnn5X0FDyrKi2ZRUBIy8uxoUo7eBGqJFPs.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
 .family-website .winter-deal { overflow: hidden; text-align: center; }
 .family-website .winter-deal :is(p, span, strong, h1, h2, h3, li) { letter-spacing: 0; }
 .family-website .winter-deal-hero { position: relative; isolation: isolate; padding: 80px 20px 48px; }
 .family-website .winter-deal-backdrop { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
 .family-website .winter-deal-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: transparent; }
 .family-website .winter-deal-brand { color: hsl(var(--foreground)); font-size: 25px; text-shadow: var(--membership-brand-shadow); transform: rotate(-3deg); }
-.family-website .winter-deal h1 { margin: 12px auto 24px; max-width: 850px; font-size: 62px; line-height: 1.03; text-shadow: var(--membership-letter-shadow); }
-.family-website .winter-deal h1 > .winter-title-line { display: block; width: fit-content; max-width: 100%; margin-inline: auto; font-weight: 900; white-space: nowrap; animation: winter-title-sway 5s ease-in-out infinite; }
+.family-website .winter-deal h1 { margin: 12px auto 24px; max-width: 850px; font-size: 78px; line-height: 1.06; text-shadow: var(--membership-letter-shadow); }
+.family-website .winter-deal h1 > .winter-title-line { display: block; width: fit-content; max-width: 100%; margin-inline: auto; font-family: 'LuxPlay Christmas', serif !important; font-weight: 700 !important; -webkit-text-stroke: 0.7px currentColor; white-space: nowrap; animation: winter-title-sway 5s ease-in-out infinite; }
 .family-website .winter-deal h1 > .winter-title-line:nth-child(1) { color: hsl(var(--neon-cyan)); transform: rotate(-5deg); }
 .family-website .winter-deal h1 > .winter-title-line:nth-child(2) { color: hsl(var(--neon-pink)); transform: rotate(3deg); animation-delay: -1.6s; }
 .family-website .winter-deal h1 > .winter-title-line:nth-child(3) { color: hsl(var(--neon-green)); transform: rotate(-3deg); animation-delay: -3.2s; }
@@ -47,14 +54,14 @@
 @media (min-width: 768px) {
   .family-website .winter-deal-hero { padding-block: 100px; }
   .family-website .winter-deal-backdrop { object-fit: fill; }
-  .family-website .winter-deal h1 { font-size: 90px; }
+  .family-website .winter-deal h1 { font-size: 112px; }
   .family-website .winter-deal h1 .winter-title-gift { font-size: 48px; }
   .family-website .winter-deal h2 { font-size: 38px; }
   .family-website .winter-deal-perks { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .family-website .winter-deal-included { padding-block: 42px; }
 }
 @media (max-width: 359px) {
-  .family-website .winter-deal h1 { font-size: 50px; }
+  .family-website .winter-deal h1 { font-size: 64px; }
   .family-website .winter-deal-perks { grid-template-columns: 1fr; }
 }
 @keyframes winter-deal-gift { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(2deg); } }
