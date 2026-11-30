@@ -5,6 +5,8 @@ import presentsPhoto from "@/assets/winter-presents.jpg";
 import bestDressedPhoto from "@/assets/winter-best-dressed.jpg";
 import familyPhoto from "@/assets/winter-family-adults.jpg";
 import hotFoodPhoto from "@/assets/winter-hot-food.jpg";
+import craftsPhoto from "@/assets/winter-crafts.jpg";
+import photoSpotPhoto from "@/assets/winter-photo-spot.jpg";
 import { winterDatesLabel, winterTimesLabel, winterTicketPrice, winterWonderlandDeal as deal } from "@/lib/winterWonderland";
 import { Link } from "react-router-dom";
 import WinterBooking from "./WinterBooking";
@@ -17,6 +19,8 @@ const quickWins = [
   { icon: "👨‍👩‍👧", big: `${deal.freeAdultsPerChild} adults`, label: "go FREE!", photo: familyPhoto },
   { icon: "🏆", big: "Best dressed", label: "prize every night!", photo: bestDressedPhoto },
   { icon: "☕", big: "Hot food", label: "& hot chocolate", photo: hotFoodPhoto },
+  { icon: "🎨", big: "Arts & crafts", label: "Christmas zone", photo: craftsPhoto },
+  { icon: "📸", big: "Photo spot", label: "festive memories", photo: photoSpotPhoto },
 ];
 
 const WinterWonderland = () => (

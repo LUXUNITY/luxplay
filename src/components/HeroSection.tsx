@@ -10,6 +10,8 @@ import bestDressedPhoto from "@/assets/winter-best-dressed.jpg";
 import presentsPhoto from "@/assets/winter-presents.jpg";
 import familyPhoto from "@/assets/winter-family-adults.jpg";
 import hotFoodPhoto from "@/assets/winter-hot-food.jpg";
+import craftsPhoto from "@/assets/winter-crafts.jpg";
+import photoSpotPhoto from "@/assets/winter-photo-spot.jpg";
 
 const xmasShowcase = [
   [softPlayFestive, "🏰", "UNLIMITED", "Soft play"],
@@ -18,6 +20,8 @@ const xmasShowcase = [
   [bestDressedPhoto, "🏆", "BEST DRESSED", "Prize every night"],
   [familyPhoto, "👨‍👩‍👧", "2 ADULTS", "Go free"],
   [hotFoodPhoto, "☕", "HOT FOOD", "& hot chocolate"],
+  [craftsPhoto, "🎨", "ARTS & CRAFTS", "Christmas zone"],
+  [photoSpotPhoto, "📸", "PHOTO SPOT", "Festive memories"],
 ];
 import logoAsset from "@/assets/logo-luxplay.png";
 import santaHat from "@/assets/christmas-soft-hat.png";
@@ -65,7 +69,7 @@ export default function HeroSection() {
           <span className="home-xmas-photos" aria-hidden="true">
             {xmasShowcase.map(([src, icon, big, t]) => <span key={t}><img src={src} alt="" /><i>{icon}</i><b><strong>{big}</strong>{t}</b></span>)}
           </span>
-          <span className="home-xmas-when">🎨 Christmas arts & crafts · 🎄 19–23 December · 4–8pm</span>
+          <span className="home-xmas-when">🎄 19–23 December · 4–8pm</span>
           <span className="home-xmas-cta"><span>BOOK YOUR NIGHT 🎟️</span><small>Only 75 tickets a night</small></span>
         </Link>
         {tiles.map(t => <Button key={t.href} asChild variant="secondary" className={`home-offer-button relative flex h-auto min-h-40 flex-col justify-center gap-2 whitespace-normal rounded-lg p-4 text-ink ${t.cls}`}>
