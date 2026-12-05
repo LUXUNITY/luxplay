@@ -43,22 +43,27 @@ export default function WinterGiveawayTeaser() {
           <p className="gx-mega-wrap"><small>YOURS FOR</small><Bouncy text="FREE!" className="gx-mega gx-mega-free" /></p>
         </div>
       </div>
+      <p className="gx-shout" aria-hidden="true">🎉 ALL OF THIS — <Bouncy text="FREE!" className="gx-shout-free" /> 🎉</p>
       <div className="home-giveaway-photos">
         <figure className="home-giveaway-photo">
           <img src={softPlay.url} alt="Colourful soft-play slides and climbing frame at LuxPlay" loading="lazy" />
-          <figcaption><span>🎄 4 CHILDREN</span>+ 2 ADULTS</figcaption>
+          <b className="gx-free-tag">FREE!</b>
+          <figcaption><span>🎄 ENTRY</span>4 KIDS + 2 ADULTS</figcaption>
         </figure>
         <figure className="home-giveaway-photo">
           <img src={arcade.url} alt="Brightly lit arcade machines inside LuxPlay" loading="lazy" />
-          <figcaption><span>🎮 4 UNLIMITED</span>ARCADE CARDS<small>Selected machines</small></figcaption>
+          <b className="gx-free-tag">FREE!</b>
+          <figcaption><span>🎮 ARCADE</span>4 UNLIMITED CARDS<small>Selected machines</small></figcaption>
         </figure>
         <figure className="home-giveaway-photo">
           <img src={presents} alt="Illustration of Christmas gifts wrapped for children" loading="lazy" />
-          <figcaption><span>🎁 4 CHRISTMAS</span>GIFTS!</figcaption>
+          <b className="gx-free-tag">FREE!</b>
+          <figcaption><span>🎁 GIFTS</span>ONE FOR EVERY CHILD</figcaption>
         </figure>
         <figure className="home-giveaway-photo">
           <img src={meal.url} alt="Illustrative children's hot meal with a fruit drink" loading="lazy" />
-          <figcaption><span>🍟 4 MEALS</span>+ 4 DRINKS</figcaption>
+          <b className="gx-free-tag">FREE!</b>
+          <figcaption><span>🍟 FOOD</span>4 MEALS + 4 DRINKS</figcaption>
         </figure>
       </div>
       <p className="home-giveaway-perks">✨ PLUS ALL THE WINTER<br />WONDERLAND MAGIC! ✨</p>
@@ -70,17 +75,17 @@ export default function WinterGiveawayTeaser() {
       <p className="home-giveaway-photo-note">LuxPlay venue photos · Gifts & meals illustrative.</p>
       </div>
       <div className="home-giveaway-referral" aria-labelledby="home-referral-title">
-        <p className="home-referral-kicker">💝 MORE FRIENDS. MORE CHRISTMAS MAGIC.</p>
-        <h3 id="home-referral-title"><span className="gx-refer">REFER A FRIEND</span><Bouncy text="HALF PRICE!" className="gx-half" /></h3>
-        <p className="gx-mega-wrap gx-mega-wrap-off"><Bouncy text="50%" className="gx-mega gx-mega-off" /><Bouncy text="OFF!" className="gx-mega gx-mega-off" /><small>FOR YOUR FRIEND!</small></p>
+        <p className="home-referral-kicker">🏆 WINNER’S BONUS</p>
+        <h3 id="home-referral-title"><span className="gx-refer">WIN… THEN REFER A FRIEND</span><Bouncy text="THEY GET" className="gx-half" /></h3>
+        <p className="gx-mega-wrap gx-mega-wrap-off"><Bouncy text="50%" className="gx-mega gx-mega-off" /><Bouncy text="OFF!" className="gx-mega gx-mega-off" /></p>
         <ol className="home-referral-steps">
-          <li><b>1</b>Book or win your Winter Wonderland tickets.</li>
-          <li><b>2</b>Share your personal friend code.</li>
-          <li><b>3</b>Your friend gets HALF PRICE at checkout!</li>
+          <li><b>1</b>Win our Christmas giveaway.</li>
+          <li><b>2</b>We send you a winner’s friend code.</li>
+          <li><b>3</b>Your friend uses it and gets 50% OFF at checkout!</li>
         </ol>
         <Button asChild className="home-giveaway-link home-referral-link"><Link to="/christmas#winter-referral">SEE THE FRIEND OFFER <ArrowRight aria-hidden="true" /></Link></Button>
-        <p className="home-giveaway-status">Coming soon · Referral discounts are not active yet.</p>
-        <p className="home-referral-terms">One friend discount per booking. Not combined with other offers. No self-referrals.</p>
+        <p className="home-giveaway-status">Coming soon · Friend discounts are not active yet.</p>
+        <p className="home-referral-terms">For the giveaway winner only. One friend discount. Not combined with other offers. No self-referrals.</p>
       </div>
     </div>
     <Bulbs />
