@@ -15,6 +15,12 @@ export const winterFamilyBenefits = {
 } as const;
 
 export const winterFamilyPaymentsEnabled = false;
+export const winterGiveaway = {
+  closesAt: "2026-12-15T15:00:00Z",
+  closingLabel: "Tuesday 15 December 2026 at 3pm (UK time)",
+  winnerAnnouncedAt: "2026-12-16T15:00:00Z",
+  winnerAnnouncementLabel: "Wednesday 16 December 2026 at 3pm (UK time)",
+} as const;
 // Revised preview terms must not change the live per-ticket catalog or issued tickets.
 export const winterFamilyEvent = {
   startsAt: "2026-12-19T15:00:00Z",

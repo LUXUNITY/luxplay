@@ -39,5 +39,7 @@
 - [x] Keep family-package payments disabled: owner confirmed design preview only on 5 December 2026; existing live payments unchanged.
 - Restore point before the family-package redesign: `e747903`; restore only this request’s presentation/catalog changes to return to the prior Christmas preview.
 - [x] Apply uploaded Christmas updates to the existing design and verify fixed countdown, genuine availability, package selection and phone/desktop layout; 22 tests passed, payments and giveaway entry remain closed.
-- [ ] Enable revised 3–7pm ticket terms, family payments and referral discounts: awaiting owner approval to leave design-preview mode; preserve issued tickets.
-- [ ] Open verified giveaway entries and reserve four child places: awaiting closing/announcement dates and confirmation of giveaway reservation date policy.
+- [x] Keep revised 3–7pm terms, family payments, giveaway entries and referrals as design preview only, reconfirmed by owner; live ticket terms and capacity unchanged.
+- [x] Set giveaway deadline to 15 December 2026 at 3pm UK time and show its fixed countdown in preview.
+- [x] Add winner announcement date of 16 December 2026 at 3pm UK time to the giveaway preview.
+- Deferred until owner requests activation: verified giveaway entries, prize capacity reservation and referral payments.

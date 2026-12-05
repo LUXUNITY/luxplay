@@ -8,7 +8,7 @@ import hotFoodAsset from "@/assets/winter-child-meal.asset.json";
 import treasureAsset from "@/assets/winter-treasure-hunt.asset.json";
 import photoSpotPhoto from "@/assets/winter-photo-spot.jpg";
 import { winterWonderlandDeal as deal } from "@/lib/winterWonderland";
-import { winterFamilyPackages, winterFamilyEvent, winterMoney } from "@/lib/winterFamilyPackages";
+import { winterFamilyPackages, winterFamilyEvent, winterGiveaway, winterMoney } from "@/lib/winterFamilyPackages";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -93,8 +93,11 @@ const WinterWonderland = () => {
         <li>🍽️ Four hot meals + four fruit drinks</li>
         <li>✨ All Winter Wonderland activities & entertainment</li>
       </ul>
+      <p>Entries close {winterGiveaway.closingLabel}.</p>
+      <p>Winner announced {winterGiveaway.winnerAnnouncementLabel}.</p>
+      <WinterCountdown target={winterGiveaway.closesAt} label="Giveaway entries close in" />
       <Button disabled className="winter-deal-cta h-auto whitespace-normal">🎁 ENTER FOR FREE</Button>
-      <p className="winter-deal-cta-note">Entries open once the closing and winner announcement dates are confirmed.</p>
+      <p className="winter-deal-cta-note">Giveaway entries are not open yet.</p>
       <p className="winter-giveaway-terms">No purchase necessary. One entry per person. Email verification required. Future offers are optional.</p>
     </section>
 
