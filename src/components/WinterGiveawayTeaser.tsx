@@ -15,9 +15,12 @@ export default function WinterGiveawayTeaser() {
     <div className="home-giveaway-inner">
       <div className="home-giveaway-prize">
       <div className="home-giveaway-sparkles" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>🎁</span><span>✧</span><span>🎄</span></div>
-      <p className="home-giveaway-kicker">🎁 STOP SCROLLING! 🎁</p>
-      <h2 id="home-giveaway-title"><span className="home-giveaway-win">WIN THE ULTIMATE</span><span className="home-giveaway-christmas">CHRISTMAS</span><span className="home-giveaway-experience">EXPERIENCE!</span></h2>
-      <p className="home-giveaway-worth"><span>WORTH <strong>£119.96</strong> — YOURS FOR</span><b className="home-giveaway-free">FREE!</b></p>
+      <div className="home-giveaway-reveal">
+        <img className="home-giveaway-reveal-image" src={presents} alt="" aria-hidden="true" loading="lazy" />
+        <p className="home-giveaway-kicker">🎁 STOP SCROLLING! 🎁</p>
+        <h2 id="home-giveaway-title"><span className="home-giveaway-win">WIN THE ULTIMATE</span><span className="home-giveaway-christmas">CHRISTMAS</span><span className="home-giveaway-experience">EXPERIENCE!</span></h2>
+        <p className="home-giveaway-worth"><span className="home-giveaway-value-stamp">WORTH<strong>£119.96</strong></span><span className="home-giveaway-free-ribbon"><small>YOURS FOR</small><b className="home-giveaway-free">FREE!</b></span></p>
+      </div>
       <div className="home-giveaway-photos">
         <figure className="home-giveaway-photo">
           <img src={softPlay.url} alt="Colourful soft-play slides and climbing frame at LuxPlay" loading="lazy" />
