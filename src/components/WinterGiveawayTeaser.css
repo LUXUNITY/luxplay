@@ -37,4 +37,44 @@
 @keyframes giveaway-prize-glow { 0%,100% { text-shadow: var(--membership-letter-shadow); } 50% { text-shadow: var(--membership-letter-shadow), var(--membership-price-glow); } }
 @media (prefers-reduced-motion: reduce) { .family-website .home-giveaway-free { animation: none; } }
 @media (max-width: 767px) { .family-website .home-giveaway { padding-bottom: 72px; } }
-@media (min-width: 768px) { .family-website .home-giveaway { padding: 30px 24px; } .family-website .home-giveaway-free { font-size: 128px; } .family-website .home-giveaway-worth strong { font-size: 64px; } .family-website .home-giveaway #home-referral-title span { font-size: 58px; } .family-website .home-giveaway-photos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } .family-website .home-giveaway-photo { aspect-ratio: 1 / 1.2; } .family-website .home-giveaway-photo figcaption { font-size: 20px; } }
+@media (min-width: 768px) { .family-website .home-giveaway { padding: 30px 24px; } .family-website .home-giveaway #home-referral-title span { font-size: 58px; } }
+
+/* Competition-only treatment: referral and the rest of the site stay unchanged. */
+.family-website .home-giveaway-prize { position: relative; isolation: isolate; max-width: 740px; margin: auto; }
+.family-website .home-giveaway-prize .home-giveaway-kicker { font-size: 15px; padding: 7px 18px; box-shadow: var(--membership-ribbon-shadow); }
+.family-website .home-giveaway-prize #home-giveaway-title { margin: 18px auto 8px; }
+.family-website .home-giveaway-prize .home-giveaway-win { font-size: 21px; line-height: 1.15; }
+.family-website .home-giveaway-christmas { display: block; font-size: 38px; line-height: 1.14; color: hsl(var(--neon-pink)); transform: rotate(-3deg); }
+.family-website .home-giveaway-experience { display: block; font-size: 29px; line-height: 1.2; color: hsl(var(--neon-cyan)); }
+.family-website .home-giveaway-prize .home-giveaway-worth { display: block; margin: 8px auto; padding: 0; border: 0; background: none; font-size: 13px; color: hsl(var(--foreground)); }
+.family-website .home-giveaway-prize .home-giveaway-worth strong { display: inline; font-size: 23px; color: hsl(var(--neon-green)); }
+.family-website .home-giveaway-prize .home-giveaway-free { font-size: 72px; line-height: 1.05; transform: rotate(2deg); }
+.family-website .home-giveaway-prize .home-giveaway-photos { gap: 9px 12px; margin: 14px 5px 0; }
+.family-website .home-giveaway-prize .home-giveaway-photo { aspect-ratio: 1.4; transform: rotate(-2deg); }
+.family-website .home-giveaway-prize .home-giveaway-photo:nth-child(even) { transform: rotate(2deg); }
+.family-website .home-giveaway-prize .home-giveaway-photo figcaption { bottom: 8px; font-size: 15px; }
+.family-website .home-giveaway-prize .home-giveaway-photo figcaption span { font-size: 12px; margin-bottom: 2px; }
+.family-website .home-giveaway-prize .home-giveaway-perks { margin: 14px auto 8px; font-size: 16px; line-height: 1.25; color: hsl(var(--neon-cyan)); transform: rotate(-1deg); }
+.family-website .home-giveaway-prize .winter-countdown { margin: 10px auto; max-width: 340px; }
+.family-website .home-giveaway-prize .winter-countdown > p { font-size: 11px; }
+.family-website .home-giveaway-prize .winter-countdown-units { gap: 6px; margin-top: 5px; }
+.family-website .home-giveaway-prize .winter-countdown-units > span { padding: 4px; border-color: hsl(var(--neon-pink)); }
+.family-website .home-giveaway-prize .winter-countdown-units strong { font-size: 24px; }
+.family-website .home-giveaway-prize .winter-countdown-units small { font-size: 9px; }
+.family-website .home-giveaway-entry:disabled { opacity: 1; width: 100%; max-width: 370px; min-height: 54px; margin-top: 6px; font-size: 17px; border: 2px solid hsl(var(--neon-green)); background: hsl(var(--neon-green)); color: hsl(var(--ink)); }
+.family-website .home-giveaway-details { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 11px; font-weight: 800; text-decoration: underline; color: hsl(var(--neon-cyan)); }
+.family-website .home-giveaway-details svg { width: 12px; height: 12px; }
+.family-website .home-giveaway-prize .home-giveaway-deadline { margin-top: 4px; font-size: 10px; }
+.family-website .home-giveaway-prize .home-giveaway-photo-note { margin-top: 4px; font-size: 9px; }
+.family-website .home-giveaway-sparkles { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.family-website .home-giveaway-sparkles span { position: absolute; color: hsl(var(--neon-cyan)); font-size: 27px; animation: giveaway-sparkle 4s ease-in-out infinite; }
+.family-website .home-giveaway-sparkles span:nth-child(1) { top: 44px; left: 0; }
+.family-website .home-giveaway-sparkles span:nth-child(2) { top: 150px; right: 0; color: hsl(var(--neon-pink)); animation-delay: 1s; }
+.family-website .home-giveaway-sparkles span:nth-child(3) { top: 208px; left: 12px; color: hsl(var(--neon-green)); animation-delay: 2s; }
+.family-website .home-giveaway-sparkles span:nth-child(4) { top: 200px; right: 2px; transform: rotate(12deg); }
+.family-website .home-giveaway-sparkles span:nth-child(5) { top: 460px; right: 0; animation-delay: 3s; }
+.family-website .home-giveaway-sparkles span:nth-child(6) { top: 490px; left: 0; font-size: 20px; }
+@keyframes giveaway-sparkle { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+@media (min-width: 768px) { .family-website .home-giveaway-christmas { font-size: 68px; } .family-website .home-giveaway-experience { font-size: 42px; } .family-website .home-giveaway-prize .home-giveaway-win { font-size: 28px; } .family-website .home-giveaway-prize .home-giveaway-free { font-size: 88px; } .family-website .home-giveaway-prize .home-giveaway-photos { grid-template-columns: repeat(4, minmax(0, 1fr)); } .family-website .home-giveaway-prize .home-giveaway-photo { aspect-ratio: 1; } }
+@media (max-width: 359px) { .family-website .home-giveaway-christmas { font-size: 32px; } .family-website .home-giveaway-experience { font-size: 25px; } .family-website .home-giveaway-prize .home-giveaway-photo figcaption { font-size: 12px; } .family-website .home-giveaway-prize .home-giveaway-photo figcaption span { font-size: 10px; } .family-website .home-giveaway-entry:disabled { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .family-website .home-giveaway-sparkles span { animation: none; } }
