@@ -101,7 +101,7 @@ const WinterWonderland = () => {
       <p className="winter-giveaway-terms">No purchase necessary. One entry per person. Email verification required. Future offers are optional.</p>
     </section>
 
-    <section className="winter-referral winter-deal-section" aria-labelledby="winter-referral-title">
+    <section id="winter-referral" className="winter-referral winter-deal-section" aria-labelledby="winter-referral-title">
       <p className="winter-giveaway-kicker">💝 SHARE THE CHRISTMAS MAGIC</p>
       <h2 id="winter-referral-title">GIVE A FRIEND 50% OFF CHRISTMAS MAGIC!</h2>
       <p className="winter-giveaway-value">One child’s ticket: <del>£29.99</del> £15.00</p>

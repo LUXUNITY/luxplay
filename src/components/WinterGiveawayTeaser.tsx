@@ -13,8 +13,9 @@ export default function WinterGiveawayTeaser() {
   return <section className="home-giveaway" aria-labelledby="home-giveaway-title">
     <div className="home-giveaway-inner">
       <p className="home-giveaway-kicker">🎁 LUXPLAY CHRISTMAS GIVEAWAY 🎁</p>
-      <h2 id="home-giveaway-title">WIN A FAMILY <span>CHRISTMAS!</span></h2>
-      <p className="home-giveaway-party">4 children + 2 adults. All FREE! ✨</p>
+      <h2 id="home-giveaway-title"><span className="home-giveaway-win">WIN IT</span><span className="home-giveaway-free">FREE!</span></h2>
+      <p className="home-giveaway-worth"><span>A FAMILY PRIZE WORTH</span><strong>£119.96</strong><span>OF CHRISTMAS MAGIC! ✨</span></p>
+      <p className="home-giveaway-party">4 CHILDREN + 2 ADULTS<br /><span>One lucky family. Everything below FREE!</span></p>
       <div className="home-giveaway-photos">
         <figure className="home-giveaway-photo">
           <img src={softPlay.url} alt="Colourful soft-play slides and climbing frame at LuxPlay" loading="lazy" />
@@ -35,10 +36,18 @@ export default function WinterGiveawayTeaser() {
       </div>
       <p className="home-giveaway-photo-note">Our LuxPlay play & arcade photos · Gifts & meals pictured are illustrative.</p>
       <p className="home-giveaway-perks">✨ Plus a Christmas treasure hunt, best-dressed competition & festive photo spot!</p>
-      <p className="home-giveaway-worth">A £119.96 family experience — on us.</p>
-      <Button asChild className="home-giveaway-link"><Link to="/christmas#winter-giveaway"><Gift aria-hidden="true" /> VIEW FREE GIVEAWAY <ArrowRight aria-hidden="true" /></Link></Button>
+      <Button asChild className="home-giveaway-link"><Link to="/christmas#winter-giveaway"><Gift aria-hidden="true" /> SEE WHAT YOU COULD WIN <ArrowRight aria-hidden="true" /></Link></Button>
       <p className="home-giveaway-deadline">Closes {closingDate}, 3pm · No purchase necessary</p>
       <p className="home-giveaway-status">Entries not open yet.</p>
+      <div className="home-giveaway-referral" aria-labelledby="home-referral-title">
+        <p className="home-referral-kicker">💝 MORE FRIENDS. MORE CHRISTMAS MAGIC.</p>
+        <h3 id="home-referral-title">REFER A FRIEND<span>HALF PRICE!</span></h3>
+        <p className="home-referral-price"><del>£29.99</del><strong>£15</strong><span>FOR THEIR CHILD’S TICKET</span></p>
+        <p className="home-referral-copy">Book your family’s festive adventure, then give a friend a special-price child ticket!</p>
+        <Button asChild className="home-giveaway-link home-referral-link"><Link to="/christmas#winter-referral">SEE THE FRIEND OFFER <ArrowRight aria-hidden="true" /></Link></Button>
+        <p className="home-giveaway-status">Coming soon · Referral discounts are not active yet.</p>
+        <p className="home-referral-terms">One successful friend discount per paid booking. Individual child tickets only. Not combined with packages or other offers. No self-referrals.</p>
+      </div>
     </div>
   </section>;
 }
