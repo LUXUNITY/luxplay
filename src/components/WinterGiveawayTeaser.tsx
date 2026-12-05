@@ -76,19 +76,17 @@ export default function WinterGiveawayTeaser() {
         <p className="home-referral-kicker">💝 MORE FRIENDS. MORE CHRISTMAS MAGIC.</p>
         <h3 id="home-referral-title"><span className="gx-refer">REFER A FRIEND</span><Bouncy text="HALF PRICE!" className="gx-half" /></h3>
         <div className="home-referral-price">
-          <del>£29.99</del>
-          <span className="gx-price-burst"><span className="gx-burst" aria-hidden="true" /><strong>£15</strong></span>
-          <span className="gx-price-note">FOR THEIR CHILD’S TICKET</span>
+          <span className="gx-price-burst"><span className="gx-burst" aria-hidden="true" /><strong>50%<small>OFF</small></strong></span>
+          <span className="gx-price-note">FOR YOUR FRIEND!</span>
         </div>
-        <p className="home-referral-copy">Your friend pays HALF PRICE — just £15 for their child’s ticket!</p>
         <ol className="home-referral-steps">
-          <li><b>1</b>Book your family’s Winter Wonderland tickets.</li>
-          <li><b>2</b>Get your personal friend code with your booking.</li>
-          <li><b>3</b>Your friend enters your code at checkout — their child’s ticket drops from £29.99 to £15.</li>
+          <li><b>1</b>Book or win your Winter Wonderland tickets.</li>
+          <li><b>2</b>Share your personal friend code.</li>
+          <li><b>3</b>Your friend gets HALF PRICE at checkout!</li>
         </ol>
         <Button asChild className="home-giveaway-link home-referral-link"><Link to="/christmas#winter-referral">SEE THE FRIEND OFFER <ArrowRight aria-hidden="true" /></Link></Button>
         <p className="home-giveaway-status">Coming soon · Referral discounts are not active yet.</p>
-        <p className="home-referral-terms">One successful friend discount per paid booking. Individual child tickets only. Not combined with packages or other offers. No self-referrals.</p>
+        <p className="home-referral-terms">One friend discount per booking. Not combined with other offers. No self-referrals.</p>
       </div>
     </div>
     <Bulbs />
