@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import softPlay from "@/assets/real-softplay-v2.png.asset.json";
 import arcade from "@/assets/gallery-arcade-games.jpg.asset.json";
 import gifts from "@/assets/giveaway-gifts.jpg.asset.json";
-import meal from "@/assets/giveaway-meal.jpg.asset.json";
+import meal from "@/assets/giveaway-meal-nopeas.jpg.asset.json";
 import { winterGiveaway } from "@/lib/winterFamilyPackages";
 import WinterCountdown from "@/components/WinterCountdown";
 import "./WinterGiveawayTeaser.css";
@@ -41,7 +41,7 @@ export default function WinterGiveawayTeaser() {
             { src: softPlay.url, alt: "Colourful soft-play slides and climbing frame at LuxPlay", big: "UNLIMITED", small: "SOFT PLAY" },
             { src: arcade.url, alt: "Brightly lit arcade machines inside LuxPlay", big: "4 UNLIMITED", small: "ARCADE CARDS" },
             { src: gifts.url, alt: "Four wrapped Christmas presents with satin bows", big: "4 CHRISTMAS", small: "GIFTS" },
-            { src: meal.url, alt: "Children's hot meal of chicken nuggets, chips and peas with a fruit drink", big: "4 HOT MEALS", small: "+ 4 DRINKS" },
+            { src: meal.url, alt: "Children's hot meal of chicken nuggets and chips with a fruit drink", big: "4 HOT MEALS", small: "+ 4 DRINKS" },
           ].map((item) => <li key={item.small} className="gv-card">
             <div className="gv-photo"><img src={item.src} alt={item.alt} loading="lazy" /></div>
             <p className="gv-font"><strong>{item.big}</strong><span>{item.small}</span></p>
