@@ -26,7 +26,7 @@ export default function WinterGiveawayTeaser() {
       <h2 id="gxc-title" className="gxc-title">
         <span className="gxc-win">WIN</span>
         <span className="gxc-price">£119.96</span>
-        <span className="gxc-worth">WORTH OF CHRISTMAS FUN!</span>
+        <span className="gxc-worth">OF CHRISTMAS MAGIC AT LUXPLAY!</span>
         <span className="gxc-free">ABSOLUTELY FREE!</span>
       </h2>
     </div>

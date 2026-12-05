@@ -113,3 +113,5 @@
 @keyframes gxc-jump { 0%,100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-5px) scale(1.04); } 60% { transform: translateY(0) scale(.98); } }
 @keyframes gxc-sweep { 60%,100% { transform: translateX(120%); } }
 @media (prefers-reduced-motion: reduce) { .gxc-free, .gxc-free::before, .gxc-free::after, .gxc-prize i, .family-website .gxc .gxc-enter, .family-website .gxc .gxc-enter::after { animation: none; } }
+.gxc-worth { font-size: clamp(14px, 4.5vw, 26px) !important; letter-spacing: .02em !important; color: hsl(var(--gx-gold)) !important; }
+.family-website .winter-deal-chips li img { order: -1; }

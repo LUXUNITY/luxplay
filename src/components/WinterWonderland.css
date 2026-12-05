@@ -296,3 +296,17 @@
 .family-website .winter-package-intro { color: hsl(var(--xm-cream)) !important; }
 .family-website .winter-deal-hero .winter-countdown-units span { border-color: hsl(var(--xm-gold)) !important; box-shadow: 0 0 12px hsl(var(--xm-gold) / .35) !important; }
 .family-website .winter-deal-hero .winter-countdown-units strong { color: hsl(var(--xm-gold)) !important; }
+
+/* Tidy showcase grids: equal photos, captions underneath, one gold frame */
+.home-xmas-photos { gap: 12px; }
+.home-xmas-photos > span, .home-xmas-photos > span:nth-child(even) { display: flex; flex-direction: column; aspect-ratio: auto; border: 2px solid hsl(44 92% 60%); border-radius: 14px; background: hsl(228 62% 9%); box-shadow: 0 6px 16px hsl(0 0% 0% / .45); transform: none; }
+.home-xmas-photos img { aspect-ratio: 4 / 3; height: auto; }
+.home-xmas-photos i { display: none; }
+.home-xmas-photos b { position: static; padding: 8px 4px 9px; background: none; font-size: 12px; line-height: 1.2; }
+.home-xmas-photos strong { font-size: clamp(14px, 4.2vw, 19px); text-shadow: none; }
+.family-website .winter-deal-chips { gap: 12px !important; }
+.family-website .winter-deal-chips li { display: flex !important; flex-direction: column; transform: none !important; animation: none !important; border-width: 2px !important; border-radius: 14px !important; background: hsl(var(--xm-navy)) !important; overflow: hidden; padding: 0 0 9px !important; min-height: 0 !important; aspect-ratio: auto !important; }
+.family-website .winter-deal-chips li img { position: static !important; inset: auto !important; aspect-ratio: 4 / 3; width: 100%; height: auto !important; object-fit: cover; filter: none !important; opacity: 1 !important; margin-bottom: 8px; }
+.family-website .winter-deal-chips li::before, .family-website .winter-deal-chips li::after { content: none !important; }
+.family-website .winter-deal-chips .winter-chip-icon { display: none !important; }
+.family-website .winter-deal-chips li strong, .family-website .winter-deal-chips li .winter-chip-label { position: static !important; text-shadow: none !important; padding: 0 4px; text-align: center; }
