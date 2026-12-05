@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import campaignScene from "@/assets/giveaway-campaign-real.jpg";
+import campaignScene from "@/assets/giveaway-campaign-photo.jpg";
 import { winterGiveaway } from "@/lib/winterFamilyPackages";
 import WinterCountdown from "@/components/WinterCountdown";
 import "./WinterGiveawayAd.css";
@@ -42,7 +42,7 @@ export default function WinterGiveawayTeaser() {
       </div>
       <details className="gxc-tcs">
         <summary>T&amp;Cs</summary>
-        <p>Entries not open yet. No purchase necessary. One entry per person; email verification required. Closes {winterGiveaway.closingLabel}; winner announced {winterGiveaway.winnerAnnouncementLabel}. Arcade on selected machines. Friend 50% discount: giveaway winner only, one friend, not combined with other offers, no self-referrals — coming soon. Artwork based on real LuxPlay photos; presents, food and cards illustrative.</p>
+        <p>Entries not open yet. No purchase necessary. One entry per person; email verification required. Closes {winterGiveaway.closingLabel}; winner announced {winterGiveaway.winnerAnnouncementLabel}. Arcade on selected machines. Friend 50% discount: giveaway winner only, one friend, not combined with other offers, no self-referrals — coming soon. Artwork based on real LuxPlay photos; presents and food added for illustration.</p>
       </details>
     </div>
   </section>;
