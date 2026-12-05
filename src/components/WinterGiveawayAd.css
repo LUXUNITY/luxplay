@@ -59,3 +59,27 @@
 .family-website .gxc .gxc-free { font-size: clamp(26px, 8.4vw, 46px) !important; padding: 8px 20px 6px; }
 .gxc-art { padding-top: 150px; }
 .gxc-art::before { top: 130px; }
+/* v2 fun + selling energy */
+.gxc-lights { display: flex; justify-content: space-between; padding: 7px 10px; background: hsl(var(--gx-navy)); }
+.gxc-lights span { width: 10px; height: 10px; border-radius: 50%; background: hsl(var(--gx-gold)); box-shadow: 0 0 10px hsl(var(--gx-gold)); animation: gxc-twinkle 1.2s steps(1) infinite; }
+.gxc-lights span:nth-child(3n+1) { background: hsl(var(--gx-red)); box-shadow: 0 0 10px hsl(var(--gx-red)); animation-delay: .4s; }
+.gxc-lights span:nth-child(3n+2) { background: hsl(135 70% 50%); box-shadow: 0 0 10px hsl(135 70% 50%); animation-delay: .8s; }
+@keyframes gxc-twinkle { 50% { opacity: .25; } }
+.gxc-snow { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.gxc-snow span { position: absolute; top: -10px; width: 6px; height: 6px; border-radius: 50%; background: hsl(0 0% 100% / .9); box-shadow: 0 0 6px hsl(0 0% 100%); animation: gxc-snowfall 7s linear infinite; }
+.gxc-snow span:nth-child(odd) { width: 4px; height: 4px; animation-duration: 9s; }
+.gxc-snow span:nth-child(1){left:5%}.gxc-snow span:nth-child(2){left:12%;animation-delay:-2s}.gxc-snow span:nth-child(3){left:20%;animation-delay:-4s}.gxc-snow span:nth-child(4){left:28%;animation-delay:-1s}.gxc-snow span:nth-child(5){left:35%;animation-delay:-5s}.gxc-snow span:nth-child(6){left:43%;animation-delay:-3s}.gxc-snow span:nth-child(7){left:50%;animation-delay:-6s}.gxc-snow span:nth-child(8){left:58%;animation-delay:-2.5s}.gxc-snow span:nth-child(9){left:65%;animation-delay:-4.5s}.gxc-snow span:nth-child(10){left:72%;animation-delay:-.5s}.gxc-snow span:nth-child(11){left:80%;animation-delay:-3.5s}.gxc-snow span:nth-child(12){left:87%;animation-delay:-5.5s}.gxc-snow span:nth-child(13){left:93%;animation-delay:-1.5s}.gxc-snow span:nth-child(14){left:97%;animation-delay:-6.5s}
+@keyframes gxc-snowfall { to { transform: translate(14px, 1100px); } }
+.gxc-burst { position: absolute; z-index: 3; right: 8px; top: 34%; display: grid; place-items: center; width: 92px; height: 92px; font-weight: 900; font-size: 22px; line-height: .9; color: hsl(var(--gx-navy)); background: hsl(var(--gx-gold));
+  clip-path: polygon(50% 0%,61% 12%,77% 6%,80% 22%,96% 25%,90% 40%,100% 50%,90% 60%,96% 75%,80% 78%,77% 94%,61% 88%,50% 100%,39% 88%,23% 94%,20% 78%,4% 75%,10% 60%,0% 50%,10% 40%,4% 25%,20% 22%,23% 6%,39% 12%); animation: gxc-spin 6s linear infinite; }
+.gxc-burst b { display: block; font-size: 16px; }
+.family-website .gxc .gxc-burst, .family-website .gxc .gxc-burst b { font-family: Montserrat, sans-serif !important; font-weight: 900 !important; text-shadow: none !important; }
+@keyframes gxc-spin { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(180deg) scale(1.12); } 100% { transform: rotate(360deg) scale(1); } }
+.family-website .gxc .gxc-enter { position: relative; overflow: hidden; font-size: 24px; background: linear-gradient(180deg, hsl(135 75% 52%), hsl(140 80% 34%)); color: hsl(0 0% 100%); box-shadow: 0 5px 0 hsl(140 80% 18%), 0 0 34px hsl(135 75% 50% / .7); text-shadow: 0 2px 0 hsl(140 80% 18%); }
+.family-website .gxc .gxc-enter::after { content: ""; position: absolute; inset: 0 auto 0 -40%; width: 30%; background: linear-gradient(90deg, transparent, hsl(0 0% 100% / .6), transparent); transform: skewX(-20deg); animation: gxc-sweep 2.4s ease-in-out infinite; }
+@keyframes gxc-sweep { 60%,100% { left: 120%; } }
+.gxc-refer { animation: gxc-referglow 2s ease-in-out infinite; }
+@keyframes gxc-referglow { 50% { box-shadow: inset 0 0 0 2px hsl(var(--gx-gold)), 0 0 24px hsl(var(--gx-gold) / .6); } }
+.gxc-refer strong { animation: gxc-pulse 1.4s ease-in-out infinite; display: inline-block; }
+@media (prefers-reduced-motion: reduce) { .gxc-lights span, .gxc-snow span, .gxc-burst, .gxc-enter::after, .gxc-refer { animation: none !important; } }
+.gxc-burst { top: 10px; right: 10px; width: 78px; height: 78px; font-size: 18px; } .gxc-burst b { font-size: 13px; }
