@@ -28,8 +28,10 @@ export default function WinterGiveawayTeaser() {
     <Bulbs />
     <div className="home-giveaway-inner">
       <div className="gl">
+        <div className="gl-snow" aria-hidden="true">{["❄","✨","❄","🎁","❄","✨","❄","⭐","❄","✨"].map((c, i) => <span key={i}>{c}</span>)}</div>
+        <p className="gl-kicker">🎄 CHRISTMAS GIVEAWAY 🎄</p>
         <h2 id="home-giveaway-title" className="gl-title">
-          <span className="gl-win">WIN A FREE</span>
+          <span className="gl-win">WIN A <em className="gl-free-burst">FREE</em></span>
           <span className="gl-value">FAMILY CHRISTMAS</span>
           <span className="gl-free">AT LUXPLAY!</span>
         </h2>
