@@ -35,7 +35,7 @@ export default function WinterGiveawayTeaser() {
       <Button asChild className="gxc-enter"><Link to="/christmas/giveaway"><span>🎁 ENTER FOR FREE 🎁</span></Link></Button>
       <WinterCountdown target={winterGiveaway.closesAt} label="Closes in" />
       <div id="winter-referral" className="gxc-refer scroll-mt-20">
-        <p><span className="gxc-refer-tag">🏆 WINNER’S BONUS</span>THE WINNER CAN GIVE <strong>ONE FRIEND 50% OFF</strong> THEIR WINTER WONDERLAND TICKETS!<small>Only the winning family gets a friend code. Friend discount coming soon.</small></p>
+        <p><span className="gxc-refer-tag">🏆 WINNER’S BONUS</span>WIN, THEN REFER A FRIEND — <strong>YOUR FRIEND GETS 50% OFF</strong> THEIR WINTER WONDERLAND TICKETS!<small>Only the winner can refer, and only one friend. Coming soon.</small></p>
         <button type="button" className="gxc-share" onClick={share}><Share2 aria-hidden="true" />{shared ? "Copied" : "Share"}</button>
       </div>
       <details className="gxc-tcs">
