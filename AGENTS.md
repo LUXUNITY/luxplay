@@ -1,5 +1,6 @@
 ## Presentation
 - Keep the draft Winter family-package catalog separate from live per-ticket checkout until package payments are explicitly enabled; existing paid tickets retain their issued terms.
+- Keep revised Winter preview hours and fixed countdown targets in the draft catalog; giveaway entry stays closed until verified entry handling, deadlines and prize capacity are configured, so previews never collect undelivered entries or imply active discounts.
 - Use the shared public-promotion visibility switch for the Winter homepage feature, strip and offer route; hiding an offer must preserve its source, paid tickets, staff checks and event closures for safe restoration.
 - Winter Wonderland tickets sell through `create-winter-checkout` as soft-play bookings with session_time `WINTER` (75/night cap in the capacity trigger, mirrored in `src/lib/winterWonderland.ts`); ordinary sessions from 2pm on event dates are blocked (only 10–12 and 12–2 run) in every checkout/reward/membership map, so event and normal capacity never mix.
 - Keep Christmas lights in one removable decorative component below the homepage memorial (and below the support banner on other public pages), with CSS-only slow flashing and reduced-motion support, so seasonal decoration cannot alter memorials or practical screens.

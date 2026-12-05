@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { winterSpacesLeft, winterTimesLabel, winterWonderlandDeal as deal, WINTER_SESSION, WINTER_MAX_PER_BOOKING } from "@/lib/winterWonderland";
 import { Button } from "@/components/ui/button";
-import { winterFamilyPackages, winterMoney, winterFamilyPaymentsEnabled } from "@/lib/winterFamilyPackages";
+import { winterFamilyPackages, winterFamilyEvent, winterMoney, winterFamilyPaymentsEnabled } from "@/lib/winterFamilyPackages";
 
 const ukToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
 const label = (iso: string) => {
@@ -74,8 +74,8 @@ const WinterBooking = ({ familyChildren }: { familyChildren?: number }) => {
 
   return (
     <div className="winter-book-box">
-      <p className="winter-book-step">1 · Tap your night</p>
-      <div className="winter-book-nights" role="radiogroup" aria-label="Choose your night">
+      <p className="winter-book-step">1 · Choose your date</p>
+      <div className="winter-book-nights" role="radiogroup" aria-label="Choose your date">
         {deal.dates.map((iso) => {
           const l = left(iso);
           const gone = iso < today;
@@ -97,7 +97,7 @@ const WinterBooking = ({ familyChildren }: { familyChildren?: number }) => {
           );
         })}
       </div>
-      <p className="winter-book-hint">Dec · {winterTimesLabel()} · only {deal.capacityPerNight} tickets a night</p>
+      <p className="winter-book-hint">Dec · {familyPackage ? winterFamilyEvent.timesLabel : winterTimesLabel()} · only {deal.capacityPerNight} child tickets a day</p>
       {availabilityError && <p role="status" className="winter-book-hint">We couldn’t check remaining spaces. Please try again shortly.</p>}
 
       {night && (

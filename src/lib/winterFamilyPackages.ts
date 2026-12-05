@@ -15,5 +15,24 @@ export const winterFamilyBenefits = {
 } as const;
 
 export const winterFamilyPaymentsEnabled = false;
+// Revised preview terms must not change the live per-ticket catalog or issued tickets.
+export const winterFamilyEvent = {
+  startsAt: "2026-12-19T15:00:00Z",
+  endsAt: "2026-12-23T19:00:00Z",
+  timesLabel: "3–7pm",
+  bestDressedWinnerTime: "6pm",
+  durationHours: 4,
+  datesLabel: "Saturday 19th – Wednesday 23rd December 2026",
+} as const;
+
+export function winterCountdown(target: string, now: number) {
+  const seconds = Math.max(0, Math.floor((Date.parse(target) - now) / 1000));
+  return {
+    days: Math.floor(seconds / 86400),
+    hours: Math.floor(seconds / 3600) % 24,
+    minutes: Math.floor(seconds / 60) % 60,
+    seconds: seconds % 60,
+  };
+}
 export const winterMoney = (pence: number) => new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" }).format(pence / 100);
 export type WinterFamilyPackage = typeof winterFamilyPackages[number];

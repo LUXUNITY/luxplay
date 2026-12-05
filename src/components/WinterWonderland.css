@@ -226,6 +226,22 @@
 @media (prefers-reduced-motion: reduce) { .winter-strip::after, .winter-strip-sub, .winter-strip-arrow { animation: none; } }
 
 /* Family packages reuse the approved neon Christmas presentation. */
+.family-website .winter-countdown { max-width: 460px; margin: 24px auto; color: hsl(var(--foreground)); }
+.family-website .winter-countdown > p { font-size: 15px; font-weight: 900; text-transform: uppercase; }
+.family-website .winter-countdown-units { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.family-website .winter-countdown-units > span { display: flex; flex-direction: column; padding: 10px 4px; border: 2px solid hsl(var(--neon-cyan)); border-radius: 8px; background: hsl(var(--ink) / .94); }
+.family-website .winter-countdown-units strong { font-size: 30px; line-height: 1.2; font-variant-numeric: tabular-nums; color: hsl(var(--neon-green)); }
+.family-website .winter-countdown-units small { font-size: 11px; text-transform: uppercase; }
+.family-website .winter-urgency { max-width: 650px; margin: 20px auto; padding: 12px; border-block: 3px solid hsl(var(--neon-pink)); background: hsl(var(--ink) / .94); color: hsl(var(--foreground)); font-weight: 900; line-height: 1.5; }
+.family-website .winter-urgency strong { color: hsl(var(--neon-green)); font-size: 18px; }
+.family-website .winter-urgency p { color: hsl(var(--neon-cyan)); }
+.family-website .winter-event-exclusive { margin: 18px auto 0; max-width: 560px; color: hsl(var(--foreground)); font-size: 14px; font-weight: 800; }
+.family-website :is(.winter-giveaway, .winter-referral) { position: relative; padding: 32px 16px; border-block: 2px solid hsl(var(--neon-pink)); background: hsl(var(--ink)); }
+.family-website :is(.winter-giveaway, .winter-referral) > p { max-width: 650px; margin: 12px auto; line-height: 1.5; color: hsl(var(--foreground)); font-weight: 800; }
+.family-website :is(.winter-giveaway, .winter-referral) .winter-giveaway-kicker { color: hsl(var(--neon-pink)); font-size: 16px; font-weight: 900; }
+.family-website :is(.winter-giveaway, .winter-referral) .winter-giveaway-value { color: hsl(var(--neon-green)); font-size: 22px; font-weight: 900; }
+.family-website .winter-giveaway-includes { max-width: 500px; margin: 18px auto; padding: 0; list-style: none; display: grid; gap: 10px; color: hsl(var(--foreground)); font-size: 15px; font-weight: 800; }
+.family-website :is(.winter-giveaway, .winter-referral) .winter-giveaway-terms { font-size: 12px; color: hsl(var(--muted-foreground)); }
 .family-website .winter-every-child { max-width: 650px; margin: 22px auto 0; padding: 14px; background: hsl(var(--ink) / .9); border-block: 2px solid hsl(var(--neon-green)); color: hsl(var(--foreground)); font-size: 16px; font-weight: 800; line-height: 1.5; }
 .family-website .winter-every-child strong { color: hsl(var(--neon-green)); }
 .family-website .winter-package-intro { margin: 14px auto 24px; color: hsl(var(--neon-green)); font-weight: 900; font-size: 18px; }

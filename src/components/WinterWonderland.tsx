@@ -7,12 +7,13 @@ import familyPhoto from "@/assets/winter-family-adults.jpg";
 import hotFoodAsset from "@/assets/winter-child-meal.asset.json";
 import treasureAsset from "@/assets/winter-treasure-hunt.asset.json";
 import photoSpotPhoto from "@/assets/winter-photo-spot.jpg";
-import { winterDatesLabel, winterTimesLabel, winterWonderlandDeal as deal } from "@/lib/winterWonderland";
-import { winterFamilyPackages, winterMoney } from "@/lib/winterFamilyPackages";
+import { winterWonderlandDeal as deal } from "@/lib/winterWonderland";
+import { winterFamilyPackages, winterFamilyEvent, winterMoney } from "@/lib/winterFamilyPackages";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import WinterBooking from "./WinterBooking";
+import WinterCountdown from "./WinterCountdown";
 import "./WinterWonderland.css";
 
 const quickWins = [
@@ -20,7 +21,7 @@ const quickWins = [
   { icon: "🛝", big: "Unlimited", label: "soft play", photo: softPlayFestive },
   { icon: "🎁", big: "Free gift", label: "for every child", photo: presentsPhoto },
   { icon: "👨‍👩‍👧", big: "2 adults", label: "FREE per booking", photo: familyPhoto },
-  { icon: "🏆", big: "Best dressed", label: "prize every night!", photo: bestDressedPhoto },
+  { icon: "🏆", big: "Best dressed", label: "winner at 6pm daily!", photo: bestDressedPhoto },
   { icon: "🍽️", big: "Hot meal", label: "+ fruit drink included", photo: hotFoodAsset.url },
   { icon: "🗺️", big: "Treasure hunt", label: "Christmas adventure", photo: treasureAsset.url },
   { icon: "📸", big: "Photo spot", label: "festive memories", photo: photoSpotPhoto },
@@ -43,10 +44,17 @@ const WinterWonderland = () => {
         <span className="winter-magic-line winter-magic-wonder" aria-hidden="true">{"WONDERLAND".split("").map((l, i) => <span key={i}>{l}</span>)}</span>
       </h1>
       <p className="winter-magic-ribbon"><span>One ticket. Eight magical experiences. ✨</span></p>
+      <WinterCountdown />
+      <div className="winter-urgency">
+        <strong>ONLY 75 CHILDREN’S TICKETS AVAILABLE EACH DAY!</strong>
+        <p>FIVE MAGICAL DAYS ONLY!</p>
+        <span>Once they’re gone, they’re gone!</span>
+      </div>
       <ul className="winter-deal-chips" aria-label="Your Winter Wonderland evening">
         {quickWins.map((item) => <li key={item.label}><img src={item.photo} alt="" aria-hidden="true" width={1024} height={768} /><span className="winter-chip-icon" aria-hidden="true">{item.icon}</span><strong>{item.big}</strong><span className="winter-chip-label">{item.label}</span></li>)}
       </ul>
-      <p className="winter-deal-when"><span>📅 {winterDatesLabel()}</span><span>⏰ {winterTimesLabel()} · {deal.dates.length} nights only!</span></p>
+      <p className="winter-deal-when"><span>📅 {winterFamilyEvent.datesLabel}</span><span>⏰ {winterFamilyEvent.timesLabel} · Four hours of Christmas entertainment!</span></p>
+      <p className="winter-event-exclusive">Exclusive ticket-only event · Book now to avoid disappointment.</p>
       <p className="winter-every-child">Every paying child gets their own <strong>gift, arcade card, hot meal & fruit drink</strong> — whichever family package you choose! 🎁</p>
       <Button asChild className="winter-deal-jump h-auto whitespace-normal"><a href="#winter-book"><span className="winter-deal-jump-main">🎟️ BOOK NOW!</span><span className="winter-deal-jump-sub">Choose your family package ⬇️</span></a></Button>
     </header>
@@ -60,7 +68,7 @@ const WinterWonderland = () => {
           <p className="winter-package-saving">{pack.savingPence ? `SAVE ${winterMoney(pack.savingPence)}` : "ALL EIGHT EXPERIENCES"}</p>
           <h3>{pack.children} {pack.children === 1 ? "child" : "children"}</h3>
           <p className="winter-package-adults">+ 2 adults FREE</p>
-          <p className="winter-package-original">{pack.savingPence > 0 ? <del>{winterMoney(pack.originalPricePence)}</del> : "One magical family evening"}</p>
+          <p className="winter-package-original">{pack.savingPence > 0 ? <span>Was <del>{winterMoney(pack.originalPricePence)}</del></span> : "One magical family afternoon"}</p>
           <strong className="winter-package-price">{winterMoney(pack.pricePence)}</strong>
           <p className="winter-package-includes">{pack.children === 1 ? "A gift, arcade card, meal & drink" : `${pack.children} gifts, ${pack.children} arcade cards, ${pack.children} meals & ${pack.children} drinks`}</p>
           <Button className="winter-package-button" onClick={() => choosePackage(pack.children)} aria-label={`Book Now — ${pack.children} ${pack.children === 1 ? "child" : "children"}`} aria-pressed={selectedChildren === pack.children}>Book Now 🎟️</Button>
@@ -68,9 +76,35 @@ const WinterWonderland = () => {
       </div>
       <div id="winter-night-picker" className="winter-night-intro">
         <h2>Limited availability 🎟️</h2>
-        <p>Only {deal.capacityPerNight} child tickets each night. Book early for your favourite evening!</p>
+        <p>Only {deal.capacityPerNight} children’s tickets each day. Book early for your favourite date!</p>
       </div>
       <WinterBooking familyChildren={selectedChildren} />
+    </section>
+
+    <section className="winter-giveaway winter-deal-section" aria-labelledby="winter-giveaway-title">
+      <p className="winter-giveaway-kicker">🎁 CHRISTMAS GIVEAWAY 🎁</p>
+      <h2 id="winter-giveaway-title">WIN THE ULTIMATE FAMILY CHRISTMAS EXPERIENCE!</h2>
+      <p className="winter-giveaway-value">Worth £119.96 — Yours completely FREE!</p>
+      <p>One lucky family will win our biggest Winter Wonderland package!</p>
+      <ul className="winter-giveaway-includes">
+        <li>👨‍👩‍👧‍👦 Entry for four children + two adults</li>
+        <li>🕹️ Four unlimited selected-machine arcade cards</li>
+        <li>🎁 Four Christmas gifts</li>
+        <li>🍽️ Four hot meals + four fruit drinks</li>
+        <li>✨ All Winter Wonderland activities & entertainment</li>
+      </ul>
+      <Button disabled className="winter-deal-cta h-auto whitespace-normal">🎁 ENTER FOR FREE</Button>
+      <p className="winter-deal-cta-note">Entries open once the closing and winner announcement dates are confirmed.</p>
+      <p className="winter-giveaway-terms">No purchase necessary. One entry per person. Email verification required. Future offers are optional.</p>
+    </section>
+
+    <section className="winter-referral winter-deal-section" aria-labelledby="winter-referral-title">
+      <p className="winter-giveaway-kicker">💝 SHARE THE CHRISTMAS MAGIC</p>
+      <h2 id="winter-referral-title">GIVE A FRIEND 50% OFF CHRISTMAS MAGIC!</h2>
+      <p className="winter-giveaway-value">One child’s ticket: <del>£29.99</del> £15.00</p>
+      <p>After a paid booking, share your unique referral link with a friend.</p>
+      <p className="winter-giveaway-terms">One successful discounted referral per qualifying booking. Individual child tickets only; not combined with family packages, prizes or other discounts. No self-referrals or repeat use.</p>
+      <p className="winter-deal-cta-note">Referral offer coming soon — not yet available with bookings.</p>
     </section>
 
     <aside className="winter-members" aria-labelledby="winter-members-title">
@@ -84,7 +118,7 @@ const WinterWonderland = () => {
     <div className="winter-deal-smallprint">
       <p>Christmas pictures are illustrative; meals, gifts and decorations may vary.</p>
       <p>Each family package includes two accompanying adults free per booking. Every paying child receives all eight experiences, including their own gift, arcade card, hot children’s meal and fruit drink.</p>
-      <p>Tickets cover one chosen evening, {winterTimesLabel()}. Unlimited arcade play is on selected machines only; prize-winning and ticket-dispensing machines are excluded. Best-dressed competition entry is included; a prize is awarded to the winner, not every child.</p>
+      <p>Tickets cover one chosen date, {winterFamilyEvent.timesLabel}. Unlimited arcade play is on selected machines only; prize-winning and ticket-dispensing machines are excluded. Best-dressed competition winner announced at {winterFamilyEvent.bestDressedWinnerTime} each day; a prize is awarded to the winner, not every child.</p>
     </div>
   </article>
   );

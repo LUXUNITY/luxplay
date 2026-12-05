@@ -1,7 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { winterFamilyPackages, winterFamilyBenefits } from "./winterFamilyPackages";
+import { winterFamilyPackages, winterFamilyBenefits, winterFamilyEvent, winterCountdown } from "./winterFamilyPackages";
 
 describe("Christmas family offer", () => {
+  it("advertises 3–7pm across 19–23 December without altering issued terms", () => {
+    expect(winterFamilyEvent.startsAt).toBe("2026-12-19T15:00:00Z");
+    expect(winterFamilyEvent.endsAt).toBe("2026-12-23T19:00:00Z");
+    expect(winterFamilyEvent.timesLabel).toBe("3–7pm");
+  });
+  it("has four hours of entertainment", () => { expect(winterFamilyEvent.durationHours).toBe(4); });
+  it("announces the best-dressed winner at 6pm", () => { expect(winterFamilyEvent.bestDressedWinnerTime).toBe("6pm"); });
+  it("counts down to a fixed start rather than resetting", () => {
+    expect(winterCountdown(winterFamilyEvent.startsAt, Date.parse("2026-12-18T14:00:00Z"))).toEqual({ days: 1, hours: 1, minutes: 0, seconds: 0 });
+    expect(winterCountdown(winterFamilyEvent.startsAt, Date.parse("2026-12-19T14:59:59Z"))).toEqual({ days: 0, hours: 0, minutes: 0, seconds: 1 });
+  });
+  it("never displays negative remaining time", () => {
+    expect(winterCountdown(winterFamilyEvent.startsAt, Date.parse("2026-12-20T15:00:00Z"))).toEqual({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  });
   it.each([
     [1, 2999, 2999, 0], [2, 4999, 5998, 999],
     [3, 6999, 8997, 1998], [4, 8999, 11996, 2997],
