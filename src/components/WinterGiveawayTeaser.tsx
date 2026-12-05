@@ -32,10 +32,10 @@ export default function WinterGiveawayTeaser() {
     </div>
     <div className="gxc-foot">
       <ul className="gxc-prize" aria-label="The prize">
-        <li>4 Kids + 2 Adults</li>
-        <li>Unlimited Soft Play &amp; Arcade</li>
-        <li>4 Christmas Gifts</li>
-        <li>4 Meals + 4 Drinks</li>
+        <li><i aria-hidden="true">👨‍👩‍👧‍👦</i><span><b>4 KIDS</b> + 2 ADULTS</span></li>
+        <li><i aria-hidden="true">🕹️</i><span><b>UNLIMITED</b> SOFT PLAY &amp; ARCADE</span></li>
+        <li><i aria-hidden="true">🎁</i><span><b>4</b> CHRISTMAS GIFTS</span></li>
+        <li><i aria-hidden="true">🍟</i><span><b>4 MEALS</b> + 4 DRINKS</span></li>
       </ul>
       <Button disabled className="gxc-enter"><span>🎁 ENTER FOR FREE 🎁</span></Button>
       <WinterCountdown target={winterGiveaway.closesAt} label="Closes in" />

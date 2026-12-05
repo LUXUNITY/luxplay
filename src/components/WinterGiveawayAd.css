@@ -16,12 +16,16 @@
 .gxc-free { display: inline-block !important; margin-top: 12px; padding: 8px 18px 6px; border-radius: 999px; font-size: clamp(30px, 10vw, 54px); color: hsl(var(--gx-cream));
   background: linear-gradient(180deg, hsl(354 85% 56%), hsl(var(--gx-red))); box-shadow: 0 0 0 3px hsl(var(--gx-gold)), 0 6px 0 hsl(354 70% 26%), 0 0 30px hsl(var(--gx-red) / .7); text-shadow: 0 3px 0 hsl(354 70% 26%); transform: rotate(-3deg); animation: gxc-pulse 1.8s ease-in-out infinite; }
 .gxc-foot { position: relative; margin-top: -2px; padding: 0 16px 18px; }
-.gxc-prize { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; margin: 0; padding: 0; list-style: none; }
-.gxc-prize li { font-size: 15px; font-weight: 800; color: hsl(var(--gx-cream)); }
-.gxc-prize li + li::before { content: "✦"; margin: 0 10px; color: hsl(var(--gx-gold)); }
-.gxc-prize li:first-child { flex-basis: 100%; font-size: 20px; font-weight: 900; color: hsl(var(--gx-gold)); }
-.gxc-prize li:nth-child(2)::before { content: none; }
-.gxc-prize li:nth-child(2) { flex-basis: 100%; }
+.gxc-prize { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.gxc-prize li { --c: 48 100% 55%; position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px 10px; border-radius: 22px 22px 22px 6px; background: radial-gradient(circle at 30% 20%, hsl(var(--c) / .55), hsl(var(--c) / .18) 70%); border: 3px solid hsl(var(--c)); box-shadow: 0 4px 0 hsl(var(--c) / .6), 0 0 18px hsl(var(--c) / .55); transform: rotate(-2deg); animation: gxc-bob 2.4s ease-in-out infinite; }
+.gxc-prize li:nth-child(2) { --c: 190 100% 55%; transform: rotate(2deg); animation-delay: .3s; }
+.gxc-prize li:nth-child(3) { --c: 320 100% 62%; transform: rotate(2deg); animation-delay: .6s; }
+.gxc-prize li:nth-child(4) { --c: 110 90% 55%; animation-delay: .9s; }
+.gxc-prize i { font-style: normal; font-size: 34px; line-height: 1; filter: drop-shadow(0 2px 4px hsl(0 0% 0% / .5)); }
+.gxc-prize span { font-size: 13px; font-weight: 900; line-height: 1.1; color: hsl(var(--gx-cream)); text-shadow: 0 2px 0 hsl(0 0% 0% / .6); }
+.gxc-prize b { display: block; font-size: 22px; color: hsl(var(--c)); text-shadow: 0 2px 0 hsl(0 0% 0% / .7), 0 0 12px hsl(var(--c) / .7); }
+@keyframes gxc-bob { 50% { translate: 0 -4px; } }
+@media (prefers-reduced-motion: reduce) { .gxc-prize li { animation: none; } }
 .family-website .gxc .gxc-enter { width: 100%; height: auto; margin-top: 16px; padding: 16px 12px; border-radius: 999px; font-size: 26px; font-weight: 900; letter-spacing: .04em; color: hsl(var(--gx-navy));
   background: linear-gradient(180deg, hsl(48 100% 78%), hsl(var(--gx-gold)) 50%, hsl(var(--gx-gold-deep))); box-shadow: 0 5px 0 hsl(30 80% 22%), 0 0 30px hsl(var(--gx-gold) / .55); animation: gxc-pulse 1.8s ease-in-out infinite; }
 .family-website .gxc .gxc-enter:disabled { opacity: 1; }
