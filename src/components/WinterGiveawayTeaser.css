@@ -1,7 +1,14 @@
-.family-website .home-giveaway { position: relative; isolation: isolate; overflow: hidden; margin-top: 24px; padding: 26px 18px; border-block: 3px solid hsl(var(--neon-pink)); text-align: center; }
-.family-website .home-giveaway-backdrop { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-.family-website .home-giveaway::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, hsl(var(--ink) / .7), hsl(var(--ink) / .94)); }
-.family-website .home-giveaway-inner { max-width: 740px; margin: auto; }
+.family-website .home-giveaway { position: relative; isolation: isolate; overflow: hidden; margin-top: 24px; padding: 26px 12px; border-block: 3px solid hsl(var(--neon-pink)); text-align: center; background-color: hsl(var(--background)); }
+.family-website .home-giveaway-inner { max-width: 920px; margin: auto; }
+.family-website .home-giveaway-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.family-website .home-giveaway-photo { position: relative; isolation: isolate; margin: 0; aspect-ratio: 1 / 1.08; overflow: hidden; border-radius: 8px; border: 2px solid hsl(var(--neon-cyan)); box-shadow: var(--home-tile-shadow); }
+.family-website .home-giveaway-photo:nth-child(even) { border-color: hsl(var(--neon-pink)); }
+.family-website .home-giveaway-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.family-website .home-giveaway-photo::after { content: ''; position: absolute; inset: 0; background: var(--giveaway-photo-shade); pointer-events: none; }
+.family-website .home-giveaway-photo figcaption { position: absolute; z-index: 1; bottom: 10px; inset-inline: 6px; font-family: Montserrat, sans-serif; font-size: 17px; font-weight: 900; line-height: 1.15; color: hsl(var(--foreground)); }
+.family-website .home-giveaway-photo figcaption span { display: block; margin-bottom: 4px; font-size: 12px; color: hsl(var(--neon-green)); }
+.family-website .home-giveaway-photo figcaption small { display: block; margin-top: 4px; font-size: 10px; font-weight: 800; }
+.family-website .home-giveaway-photo-note { margin-top: 10px; font-size: 10px; line-height: 1.4; color: hsl(var(--muted-foreground)); }
 .family-website .home-giveaway-kicker { display: inline-block; padding: 5px 12px; background: hsl(var(--neon-green)); color: hsl(var(--ink)); font-size: 13px; font-weight: 900; border-radius: 4px; transform: rotate(-2deg); }
 .family-website .home-giveaway h2 { margin: 14px auto 10px; max-width: 620px; font-family: Montserrat, sans-serif; font-size: 32px; font-weight: 900; line-height: 1.08; text-transform: uppercase; color: hsl(var(--neon-cyan)); text-shadow: var(--membership-letter-shadow); }
 .family-website .home-giveaway h2 span { display: block; color: hsl(var(--neon-pink)); }
@@ -12,4 +19,5 @@
 .family-website .home-giveaway-link:hover { background: hsl(var(--neon-cyan)); color: hsl(var(--ink)); }
 .family-website .home-giveaway-deadline { margin-top: 12px; color: hsl(var(--foreground)); font-size: 12px; font-weight: 800; }
 .family-website .home-giveaway-status { margin-top: 4px; color: hsl(var(--foreground)); font-size: 11px; font-weight: 800; }
-@media (min-width: 768px) { .family-website .home-giveaway { padding-block: 30px; } .family-website .home-giveaway h2 { font-size: 44px; } }
+@media (max-width: 767px) { .family-website .home-giveaway { padding-bottom: 72px; } }
+@media (min-width: 768px) { .family-website .home-giveaway { padding: 30px 24px; } .family-website .home-giveaway h2 { font-size: 44px; } .family-website .home-giveaway-photos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } .family-website .home-giveaway-photo { aspect-ratio: 1 / 1.2; } .family-website .home-giveaway-photo figcaption { font-size: 20px; } }

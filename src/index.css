@@ -44,6 +44,7 @@
     --neon-purple: 277 100% 57%;
     --ink: 252 48% 5%;
     --winter-glow: 0 0 22px hsl(var(--neon-cyan) / .35);
+    --giveaway-photo-shade: linear-gradient(180deg, transparent 35%, hsl(var(--ink) / .35) 60%, hsl(var(--ink) / .96) 100%);
     --christmas-wire: 145 22% 23%;
     --christmas-bulb-glow: 0 0 8px currentColor, 0 0 18px currentColor;
     --christmas-hat-shadow: drop-shadow(0 3px 3px hsl(var(--ink) / .45));
