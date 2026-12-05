@@ -15,6 +15,7 @@ import { Link } from "react-router-dom";
 import WinterBooking from "./WinterBooking";
 import WinterCountdown from "./WinterCountdown";
 import "./WinterWonderland.css";
+import "./WinterGiveawayTeaser.css";
 
 const quickWins = [
   { icon: "🕹️", big: "Unlimited", label: "arcade games", photo: arcadeFestive },
@@ -81,24 +82,32 @@ const WinterWonderland = () => {
       <WinterBooking familyChildren={selectedChildren} />
     </section>
 
-    <section id="winter-giveaway" className="winter-giveaway winter-deal-section scroll-mt-20" aria-labelledby="winter-giveaway-title">
-      <p className="winter-giveaway-kicker">🎁 CHRISTMAS GIVEAWAY 🎁</p>
-      <h2 id="winter-giveaway-title">WIN THE ULTIMATE FAMILY CHRISTMAS EXPERIENCE!</h2>
-      <p className="winter-giveaway-value">Worth £119.96 — Yours completely FREE!</p>
-      <p>One lucky family will win our biggest Winter Wonderland package!</p>
-      <ul className="winter-giveaway-includes">
-        <li>👨‍👩‍👧‍👦 Entry for four children + two adults</li>
-        <li>🕹️ Four unlimited selected-machine arcade cards</li>
-        <li>🎁 Four Christmas gifts</li>
-        <li>🍽️ Four hot meals + four fruit drinks</li>
-        <li>✨ All Winter Wonderland activities & entertainment</li>
-      </ul>
-      <p>Entries close {winterGiveaway.closingLabel}.</p>
-      <p>Winner announced {winterGiveaway.winnerAnnouncementLabel}.</p>
-      <WinterCountdown target={winterGiveaway.closesAt} label="Giveaway entries close in" />
-      <Button disabled className="winter-deal-cta h-auto whitespace-normal">🎁 ENTER FOR FREE</Button>
-      <p className="winter-deal-cta-note">Giveaway entries are not open yet.</p>
-      <p className="winter-giveaway-terms">No purchase necessary. One entry per person. Email verification required. Future offers are optional.</p>
+    <section id="winter-giveaway" className="home-giveaway gl-section scroll-mt-20" aria-labelledby="winter-giveaway-title">
+      <div className="home-giveaway-inner"><div className="gl">
+        <div className="gl-hero" style={{ backgroundImage: `url(${christmasScene})` }}>
+          <p className="gl-kicker">🎄 CHRISTMAS GIVEAWAY 🎄</p>
+          <h2 id="winter-giveaway-title" className="gl-title">
+            <span className="gl-win">WIN A <em className="gl-free-burst">FREE</em></span>
+            <span className="gl-value">FAMILY CHRISTMAS</span>
+            <span className="gl-free">AT LUXPLAY!</span>
+          </h2>
+          <p className="gl-family">4 KIDS + 2 ADULTS</p>
+        </div>
+        <p className="gl-sub">Soft play · Arcade · Café · Gifts — prize worth £119.96</p>
+        <ul className="gl-grid" aria-label="What the winning family gets">
+          {[
+            { src: softPlayFestive, alt: "LuxPlay soft play decorated for Christmas", label: "Unlimited Soft Play" },
+            { src: arcadeFestive, alt: "LuxPlay arcade decorated for Christmas", label: "4 Unlimited Arcade Cards" },
+            { src: hotFoodAsset.url, alt: "Hot children's meal", label: "4 Hot Meals + 4 Drinks" },
+            { src: presentsPhoto, alt: "Wrapped Christmas presents", label: "4 Christmas Gifts" },
+          ].map((item) => <li key={item.label} className="gl-card"><img src={item.src} alt={item.alt} loading="lazy" /><p>{item.label}</p></li>)}
+        </ul>
+        <Button disabled className="gl-enter">ENTER FOR FREE!</Button>
+        <p className="gl-status">Entries open soon · No purchase necessary</p>
+        <WinterCountdown target={winterGiveaway.closesAt} label="Closes in" />
+        <p className="gl-status">Entries close {winterGiveaway.closingLabel}. Winner announced {winterGiveaway.winnerAnnouncementLabel}.</p>
+        <p className="gl-status">One entry per person. Email verification required. Future offers are optional. Gift and meal photos illustrative.</p>
+      </div></div>
     </section>
 
     <section id="winter-referral" className="winter-referral winter-deal-section" aria-labelledby="winter-referral-title">
