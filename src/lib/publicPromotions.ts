@@ -1,3 +1,3 @@
-// Restore this switch when the owner is ready to promote the edited offer.
+// Restored for owner review; publishing remains a separate, explicit action.
 // Presentation only: never use it to change paid tickets or event closures.
-export const WINTER_WONDERLAND_VISIBLE = false;
+export const WINTER_WONDERLAND_VISIBLE = true;

@@ -32,3 +32,5 @@
 - Restore point for this Christmas offer: `a827dcd` (before the offer design); restore only the Christmas-offer changes to keep unrelated future work.
 - [x] Make the Christmas promotion more festive and exciting with decorative Christmas artwork and brighter offer highlights; verify without publishing or changing the deal.
 - [x] Temporarily hide Winter Wonderland’s homepage feature, strip and public offer page; preserve all designs, tickets and event rules for restoration, and verify without publishing.
+- Restore point before restoring Christmas on 5 December 2026: `1aeacfa`; set `WINTER_WONDERLAND_VISIBLE` back to `false` to hide the promotion again without affecting bookings or unrelated changes.
+- [x] Restore Winter Wonderland’s homepage feature, strip and offer page for owner review only; do not publish or change ticket terms and booking rules.
