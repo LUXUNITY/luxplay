@@ -67,10 +67,8 @@ export default function HeroSection() {
             <span className="winter-magic-line winter-magic-winter">{"WINTER".split("").map((l, i) => <span key={i}>{l}</span>)}</span>
             <span className="winter-magic-line winter-magic-wonder">{"WONDERLAND".split("").map((l, i) => <span key={i}>{l}</span>)}</span>
           </span>
-          <span className="winter-magic-ribbon"><span>🎅 Where Christmas magic comes alive! 🎄</span></span>
-          <span className="home-xmas-intro">One ticket. Eight magical experiences.</span>
           <span className="home-xmas-photos" aria-hidden="true">
-            {xmasShowcase.map(([src, icon, big, t]) => <span key={t}><img src={src} alt="" /><i>{icon}</i><b><strong>{big}</strong>{t}</b></span>)}
+            {xmasShowcase.slice(0, 4).map(([src, icon, big, t]) => <span key={t}><img src={src} alt="" /><i>{icon}</i><b><strong>{big}</strong>{t}</b></span>)}
           </span>
           <span className="home-xmas-when">🎄 19–23 December · 4–8pm</span>
           <span className="home-xmas-cta"><span>BOOK YOUR NIGHT 🎟️</span><small>Only 75 tickets a night</small></span>

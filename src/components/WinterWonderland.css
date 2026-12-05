@@ -276,3 +276,23 @@
   .family-website .winter-package-price { font-size: 40px; }
   .family-website .winter-deal-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* Calmer, cohesive red/gold/cream palette for the Christmas page */
+.family-website .winter-deal { --xm-gold: 44 92% 60%; --xm-red: 354 78% 46%; --xm-cream: 40 60% 96%; --xm-navy: 228 62% 9%; }
+.family-website .winter-deal-chips li { border: 3px solid hsl(var(--xm-gold)) !important; box-shadow: 0 0 16px hsl(var(--xm-gold) / .35) !important; }
+.family-website .winter-deal-chips li strong { color: hsl(var(--xm-gold)) !important; }
+.family-website .winter-deal-chips li .winter-chip-label { color: hsl(var(--xm-cream)) !important; }
+.family-website .winter-package { border: 3px solid hsl(var(--xm-gold) / .7) !important; background: hsl(var(--xm-navy) / .92) !important; box-shadow: 0 10px 30px hsl(0 0% 0% / .4) !important; }
+.family-website .winter-package.is-selected { border-color: hsl(var(--xm-gold)) !important; box-shadow: 0 0 0 3px hsl(var(--xm-cream)), 0 0 30px hsl(var(--xm-gold) / .6) !important; }
+.family-website .winter-package h3, .family-website .winter-package-price { color: hsl(var(--xm-gold)) !important; text-shadow: 0 2px 0 hsl(30 80% 20%) !important; }
+.family-website .winter-package-adults { color: hsl(var(--xm-cream)) !important; }
+.family-website .winter-package-saving { background: hsl(var(--xm-red)) !important; color: hsl(var(--xm-cream)) !important; }
+.family-website .winter-package-button { background: linear-gradient(180deg, hsl(48 100% 75%), hsl(var(--xm-gold)) 55%, hsl(34 85% 42%)) !important; color: hsl(var(--xm-navy)) !important; border: 0 !important; }
+.family-website .winter-urgency { border-color: hsl(var(--xm-gold)); }
+.family-website .winter-urgency strong { color: hsl(var(--xm-gold)); }
+.family-website .winter-deal-jump { background: linear-gradient(180deg, hsl(354 85% 56%), hsl(var(--xm-red))) !important; color: hsl(var(--xm-cream)) !important; box-shadow: 0 0 0 3px hsl(var(--xm-gold)), 0 6px 0 3px hsl(354 70% 24%) !important; }
+.family-website .winter-deal-when { background: hsl(var(--xm-cream)) !important; color: hsl(var(--xm-navy)) !important; box-shadow: 0 0 0 3px hsl(var(--xm-gold)) !important; }
+.family-website .winter-deal-allthis { color: hsl(var(--xm-gold)) !important; text-shadow: 0 3px 0 hsl(354 70% 26%), 0 0 18px hsl(var(--xm-gold) / .5) !important; -webkit-text-stroke: 0 !important; }
+.family-website .winter-package-intro { color: hsl(var(--xm-cream)) !important; }
+.family-website .winter-deal-hero .winter-countdown-units span { border-color: hsl(var(--xm-gold)) !important; box-shadow: 0 0 12px hsl(var(--xm-gold) / .35) !important; }
+.family-website .winter-deal-hero .winter-countdown-units strong { color: hsl(var(--xm-gold)) !important; }

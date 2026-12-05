@@ -31,12 +31,6 @@ export default function WinterGiveawayTeaser() {
       </h2>
     </div>
     <div className="gxc-foot">
-      <ul className="gxc-prize" aria-label="The prize">
-        <li><i aria-hidden="true">👨‍👩‍👧‍👦</i><span><b>4 KIDS</b> + 2 ADULTS</span></li>
-        <li><i aria-hidden="true">🕹️</i><span><b>UNLIMITED</b> SOFT PLAY &amp; ARCADE</span></li>
-        <li><i aria-hidden="true">🎁</i><span><b>4</b> CHRISTMAS GIFTS</span></li>
-        <li><i aria-hidden="true">🍟</i><span><b>4 MEALS</b> + 4 DRINKS</span></li>
-      </ul>
       <Button disabled className="gxc-enter"><span>🎁 ENTER FOR FREE 🎁</span></Button>
       <WinterCountdown target={winterGiveaway.closesAt} label="Closes in" />
       <div id="winter-referral" className="gxc-refer scroll-mt-20">

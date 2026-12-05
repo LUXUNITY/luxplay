@@ -46,17 +46,11 @@ const WinterWonderland = () => {
       </h1>
       <p className="winter-magic-ribbon"><span>One ticket. Eight magical experiences. ✨</span></p>
       <WinterCountdown />
-      <div className="winter-urgency">
-        <strong>ONLY 75 CHILDREN’S TICKETS AVAILABLE EACH DAY!</strong>
-        <p>FIVE MAGICAL DAYS ONLY!</p>
-        <span>Once they’re gone, they’re gone!</span>
-      </div>
+      <p className="winter-urgency"><strong>ONLY 75 TICKETS A DAY · 5 DAYS ONLY!</strong></p>
       <ul className="winter-deal-chips" aria-label="Your Winter Wonderland evening">
         {quickWins.map((item) => <li key={item.label}><img src={item.photo} alt="" aria-hidden="true" width={1024} height={768} /><span className="winter-chip-icon" aria-hidden="true">{item.icon}</span><strong>{item.big}</strong><span className="winter-chip-label">{item.label}</span></li>)}
       </ul>
-      <p className="winter-deal-when"><span>📅 {winterFamilyEvent.datesLabel}</span><span>⏰ {winterFamilyEvent.timesLabel} · Four hours of Christmas entertainment!</span></p>
-      <p className="winter-event-exclusive">Exclusive ticket-only event · Book now to avoid disappointment.</p>
-      <p className="winter-every-child">Every paying child gets their own <strong>gift, arcade card, hot meal & fruit drink</strong> — whichever family package you choose! 🎁</p>
+      <p className="winter-deal-when"><span>📅 {winterFamilyEvent.datesLabel}</span><span>⏰ {winterFamilyEvent.timesLabel}</span></p>
       <Button asChild className="winter-deal-jump h-auto whitespace-normal"><a href="#winter-book"><span className="winter-deal-jump-main">🎟️ BOOK NOW!</span><span className="winter-deal-jump-sub">Choose your family package ⬇️</span></a></Button>
     </header>
 
