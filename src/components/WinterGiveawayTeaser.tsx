@@ -2,10 +2,11 @@ import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import softPlay from "@/assets/real-softplay-v2.png.asset.json";
-import arcade from "@/assets/gallery-arcade-games.jpg.asset.json";
-import gifts from "@/assets/giveaway-gifts.jpg.asset.json";
-import cafe from "@/assets/real-cafe.png.asset.json";
+import softPlayFestive from "@/assets/winter-softplay-festive.jpg";
+import arcadeFestive from "@/assets/winter-arcade-festive.jpg";
+import gifts from "@/assets/winter-presents.jpg";
+import festiveFrame from "@/assets/winter-christmas-scene.jpg";
+import cafe from "@/assets/gallery-cafe-hot-chocolate.jpg.asset.json";
 import { winterGiveaway } from "@/lib/winterFamilyPackages";
 import WinterCountdown from "@/components/WinterCountdown";
 import "./WinterGiveawayTeaser.css";
@@ -29,6 +30,7 @@ export default function WinterGiveawayTeaser() {
     <div className="home-giveaway-inner">
       <div className="gl">
         <div className="gl-snow" aria-hidden="true">{["❄","✨","❄","🎁","❄","✨","❄","⭐","❄","✨"].map((c, i) => <span key={i}>{c}</span>)}</div>
+        <div className="gl-hero" style={{ backgroundImage: `url(${festiveFrame})` }}>
         <p className="gl-kicker">🎄 CHRISTMAS GIVEAWAY 🎄</p>
         <h2 id="home-giveaway-title" className="gl-title">
           <span className="gl-win">WIN A <em className="gl-free-burst">FREE</em></span>
@@ -36,13 +38,14 @@ export default function WinterGiveawayTeaser() {
           <span className="gl-free">AT LUXPLAY!</span>
         </h2>
         <p className="gl-family">4 KIDS + 2 ADULTS</p>
+        </div>
         <p className="gl-sub">Soft play · Arcade · Café · Gifts — prize worth £119.96</p>
         <ul className="gl-grid" aria-label="What the winning family gets">
           {[
-            { src: softPlay.url, alt: "LuxPlay soft-play frame", label: "Unlimited Soft Play" },
-            { src: arcade.url, alt: "LuxPlay arcade machines", label: "4 Unlimited Arcade Cards" },
-            { src: cafe.url, alt: "LuxPlay café", label: "4 Hot Meals + 4 Drinks" },
-            { src: gifts.url, alt: "Wrapped Christmas presents", label: "4 Christmas Gifts" },
+            { src: softPlayFestive, alt: "LuxPlay soft play decorated for Christmas", label: "Unlimited Soft Play" },
+            { src: arcadeFestive, alt: "LuxPlay arcade decorated for Christmas", label: "4 Unlimited Arcade Cards" },
+            { src: cafe.url, alt: "Hot chocolate at the LuxPlay café", label: "4 Hot Meals + 4 Drinks" },
+            { src: gifts, alt: "Wrapped Christmas presents", label: "4 Christmas Gifts" },
           ].map((item) => <li key={item.label} className="gl-card">
             <img src={item.src} alt={item.alt} loading="lazy" />
             <p>{item.label}</p>

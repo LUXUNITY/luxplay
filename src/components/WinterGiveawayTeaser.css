@@ -411,3 +411,15 @@
 .family-website .home-giveaway .gl-enter { position: relative; overflow: hidden; }
 .family-website .home-giveaway .gl-enter::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, hsl(0 0% 100% / .7) 50%, transparent 70%); transform: translateX(-120%); animation: gx-shine 2.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .family-website .home-giveaway .gl-snow { display: none; } }
+
+/* ===== v11 festive frame hero: real decorations surround the headline, never covering prize photos ===== */
+.family-website .home-giveaway .gl-hero { position: relative; z-index: 1; margin: 0 -8px; padding: 30% 16% 28%; border-radius: 28px; background-color: hsl(var(--ink)); background-size: 100% 100%; background-repeat: no-repeat; box-shadow: 0 0 0 4px hsl(var(--gl-yellow)), 0 0 28px hsl(var(--neon-pink) / .6), 0 12px 30px hsl(var(--ink) / .5); animation: gl-frame-glow 2.4s ease-in-out infinite; }
+.family-website .home-giveaway .gl-hero .gl-kicker { font-size: 12px; padding: 6px 12px; }
+.family-website .home-giveaway .gl-hero .gl-win { font-size: 44px; }
+.family-website .home-giveaway .gl-hero .gl-value { font-size: 40px; }
+.family-website .home-giveaway .gl-hero .gl-free { font-size: 40px; }
+.family-website .home-giveaway .gl-hero .gl-family { font-size: 20px; padding: 8px 14px 5px; }
+.family-website .home-giveaway .gl-grid .gl-card img { aspect-ratio: 4 / 3; }
+@keyframes gl-frame-glow { 0%,100% { box-shadow: 0 0 0 4px hsl(var(--gl-yellow)), 0 0 22px hsl(var(--neon-pink) / .5), 0 12px 30px hsl(var(--ink) / .5); } 50% { box-shadow: 0 0 0 4px hsl(var(--neon-cyan)), 0 0 40px hsl(var(--neon-cyan) / .7), 0 12px 30px hsl(var(--ink) / .5); } }
+@media (min-width: 768px) { .family-website .home-giveaway .gl-hero { max-width: 620px; margin-inline: auto; padding: 26% 15% 24%; } .family-website .home-giveaway .gl-hero .gl-win { font-size: 72px; } .family-website .home-giveaway .gl-hero .gl-value { font-size: 68px; } .family-website .home-giveaway .gl-hero .gl-free { font-size: 64px; } }
+@media (prefers-reduced-motion: reduce) { .family-website .home-giveaway .gl-hero { animation: none; } }
