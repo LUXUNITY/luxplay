@@ -15,7 +15,7 @@ import { Link } from "react-router-dom";
 import WinterBooking from "./WinterBooking";
 import WinterCountdown from "./WinterCountdown";
 import "./WinterWonderland.css";
-import "./WinterGiveawayTeaser.css";
+import WinterGiveawayTeaser from "./WinterGiveawayTeaser";
 
 const quickWins = [
   { icon: "🕹️", big: "Unlimited", label: "arcade games", photo: arcadeFestive },
@@ -82,42 +82,7 @@ const WinterWonderland = () => {
       <WinterBooking familyChildren={selectedChildren} />
     </section>
 
-    <section id="winter-giveaway" className="home-giveaway gl-section scroll-mt-20" aria-labelledby="winter-giveaway-title">
-      <div className="home-giveaway-inner"><div className="gl">
-        <div className="gl-hero" style={{ backgroundImage: `url(${christmasScene})` }}>
-          <p className="gl-kicker">🎄 CHRISTMAS GIVEAWAY 🎄</p>
-          <h2 id="winter-giveaway-title" className="gl-title">
-            <span className="gl-win">WIN A <em className="gl-free-burst">FREE</em></span>
-            <span className="gl-value">FAMILY CHRISTMAS</span>
-            <span className="gl-free">AT LUXPLAY!</span>
-          </h2>
-          <p className="gl-family">4 KIDS + 2 ADULTS</p>
-        </div>
-        <p className="gl-sub">Soft play · Arcade · Café · Gifts — prize worth £119.96</p>
-        <ul className="gl-grid" aria-label="What the winning family gets">
-          {[
-            { src: softPlayFestive, alt: "LuxPlay soft play decorated for Christmas", label: "Unlimited Soft Play" },
-            { src: arcadeFestive, alt: "LuxPlay arcade decorated for Christmas", label: "4 Unlimited Arcade Cards" },
-            { src: hotFoodAsset.url, alt: "Hot children's meal", label: "4 Hot Meals + 4 Drinks" },
-            { src: presentsPhoto, alt: "Wrapped Christmas presents", label: "4 Christmas Gifts" },
-          ].map((item) => <li key={item.label} className="gl-card"><img src={item.src} alt={item.alt} loading="lazy" /><p>{item.label}</p></li>)}
-        </ul>
-        <Button disabled className="gl-enter">ENTER FOR FREE!</Button>
-        <p className="gl-status">Entries open soon · No purchase necessary</p>
-        <WinterCountdown target={winterGiveaway.closesAt} label="Closes in" />
-        <p className="gl-status">Entries close {winterGiveaway.closingLabel}. Winner announced {winterGiveaway.winnerAnnouncementLabel}.</p>
-        <p className="gl-status">One entry per person. Email verification required. Future offers are optional. Gift and meal photos illustrative.</p>
-      </div></div>
-    </section>
-
-    <section id="winter-referral" className="winter-referral winter-deal-section" aria-labelledby="winter-referral-title">
-      <p className="winter-giveaway-kicker">🏆 WINNER’S BONUS</p>
-      <h2 id="winter-referral-title">WIN… THEN REFER A FRIEND FOR 50% OFF!</h2>
-      <p className="winter-giveaway-value">Your friend gets 50% OFF at checkout!</p>
-      <p>Win our Christmas giveaway and we’ll send you a winner’s friend code to share.</p>
-      <p className="winter-giveaway-terms">For the giveaway winner only. One friend discount. Not combined with other offers. No self-referrals or repeat use.</p>
-      <p className="winter-deal-cta-note">Referral offer coming soon — not yet available with bookings.</p>
-    </section>
+    <WinterGiveawayTeaser />
 
     <aside className="winter-members" aria-labelledby="winter-members-title">
       <p className="winter-members-kicker">👑 LuxPlay members save more!</p>
