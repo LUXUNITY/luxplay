@@ -87,3 +87,29 @@
 .gxc-refer strong { animation: gxc-pulse 1.4s ease-in-out infinite; display: inline-block; }
 @media (prefers-reduced-motion: reduce) { .gxc-lights span, .gxc-snow span, .gxc-burst, .gxc-enter::after, .gxc-refer { animation: none !important; } }
 .gxc-burst { top: 10px; right: 10px; width: 78px; height: 78px; font-size: 18px; } .gxc-burst b { font-size: 13px; }
+
+/* v2: louder FREE, prize badges and entry button */
+.gxc-free { position: relative; padding: 10px 26px 8px; font-size: clamp(36px, 12vw, 64px); letter-spacing: .02em; color: hsl(var(--gx-cream));
+  background: repeating-linear-gradient(-45deg, hsl(354 90% 52%) 0 14px, hsl(354 80% 42%) 14px 28px); background-size: 200% 100%;
+  box-shadow: 0 0 0 4px hsl(var(--gx-cream)), 0 0 0 8px hsl(var(--gx-gold)), 0 8px 0 8px hsl(354 70% 22%), 0 0 50px hsl(var(--gx-gold) / .8);
+  text-shadow: 0 3px 0 hsl(354 70% 22%), 0 0 16px hsl(48 100% 70%); animation: gxc-wiggle 1.4s ease-in-out infinite, gxc-stripes 2s linear infinite; }
+.gxc-free::before, .gxc-free::after { content: "✨"; position: absolute; top: -18px; font-size: 30px; animation: gxc-twinkle 1s ease-in-out infinite alternate; }
+.gxc-free::before { left: -14px; } .gxc-free::after { right: -14px; top: auto; bottom: -16px; animation-delay: .5s; }
+@keyframes gxc-wiggle { 0%,100% { transform: rotate(-4deg) scale(1); } 50% { transform: rotate(3deg) scale(1.08); } }
+@keyframes gxc-stripes { to { background-position: 56px 0; } }
+@keyframes gxc-twinkle { from { opacity: .3; scale: .7; } to { opacity: 1; scale: 1.2; } }
+
+.gxc-prize { gap: 14px; margin-top: 8px; }
+.gxc-prize li { padding: 0 6px 12px; padding-top: 0; margin-top: 26px; border-width: 4px; border-radius: 26px; background: linear-gradient(180deg, hsl(var(--c) / .35), hsl(var(--gx-navy)) 85%); box-shadow: 0 6px 0 hsl(var(--c) / .7), 0 0 26px hsl(var(--c) / .7), inset 0 0 20px hsl(var(--c) / .35); }
+.gxc-prize i { display: grid; place-items: center; width: 62px; height: 62px; margin-top: -30px; border-radius: 50%; font-size: 36px; background: radial-gradient(circle at 35% 30%, hsl(0 0% 100%), hsl(var(--c))); box-shadow: 0 0 0 4px hsl(var(--gx-cream)), 0 0 22px hsl(var(--c)); animation: gxc-spin 3s ease-in-out infinite; }
+.gxc-prize span { font-size: 14px; letter-spacing: .02em; }
+.gxc-prize b { font-size: 26px; margin-bottom: 2px; }
+@keyframes gxc-spin { 0%,80%,100% { transform: rotate(0); } 88% { transform: rotate(-14deg) scale(1.1); } 94% { transform: rotate(12deg) scale(1.1); } }
+
+.family-website .gxc .gxc-enter { position: relative; overflow: hidden; margin-top: 22px; padding: 20px 12px; font-size: clamp(26px, 8vw, 36px); color: hsl(var(--gx-cream)); text-shadow: 0 3px 0 hsl(140 80% 16%);
+  background: linear-gradient(180deg, hsl(120 90% 60%), hsl(130 85% 40%) 55%, hsl(140 80% 28%)); border: 4px solid hsl(var(--gx-cream));
+  box-shadow: 0 0 0 4px hsl(var(--gx-gold)), 0 9px 0 4px hsl(140 80% 16%), 0 0 44px hsl(120 100% 50% / .7); animation: gxc-jump 1.6s ease-in-out infinite; }
+.family-website .gxc .gxc-enter::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, hsl(0 0% 100% / .6) 50%, transparent 70%); transform: translateX(-120%); animation: gxc-sweep 2.2s ease-in-out infinite; }
+@keyframes gxc-jump { 0%,100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-5px) scale(1.04); } 60% { transform: translateY(0) scale(.98); } }
+@keyframes gxc-sweep { 60%,100% { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) { .gxc-free, .gxc-free::before, .gxc-free::after, .gxc-prize i, .family-website .gxc .gxc-enter, .family-website .gxc .gxc-enter::after { animation: none; } }
