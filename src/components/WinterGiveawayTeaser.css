@@ -201,3 +201,50 @@
 .family-website .home-giveaway :is(.gx-mega *, .gx-bouncy *, .home-giveaway-win, .home-giveaway-experience) { letter-spacing: .05em !important; }
 .family-website .home-giveaway-photo figcaption { position: absolute; z-index: 1; bottom: 8px; inset-inline: 6px; font-size: 16px; font-weight: 900; line-height: 1.1; color: hsl(var(--foreground)); text-shadow: 0 2px 0 hsl(var(--ink)); }
 .family-website .home-giveaway-photo figcaption span { display: table; margin: 0 auto 4px; padding: 2px 7px; border-radius: 6px; font-size: 13px; color: hsl(var(--ink)); background: hsl(var(--giveaway-gold)); text-shadow: none; transform: rotate(-3deg); }
+
+/* ===== v5 giveaway composition (gv-*) — photos clean, words beneath, value is the hero ===== */
+.family-website .home-giveaway .gv { position: relative; max-width: 560px; margin: 0 auto; padding: 22px 4px 6px; background: radial-gradient(ellipse at 50% 18%, hsl(var(--giveaway-gold) / .28), transparent 55%), radial-gradient(ellipse at 50% 60%, hsl(var(--giveaway-red) / .22), transparent 60%); }
+.family-website .home-giveaway .gv-font, .family-website .home-giveaway .gv-font * { font-family: 'Modak', Montserrat, sans-serif !important; font-weight: 400 !important; font-synthesis: none; letter-spacing: .04em; line-height: .9; text-transform: uppercase; -webkit-text-stroke: 0; }
+.family-website .home-giveaway .gv-kicker { display: inline-block; margin: 0; padding: 6px 16px; border-radius: 999px; font-size: 14px; font-weight: 900; color: hsl(var(--ink)); background: hsl(var(--neon-green)); animation: gx-flash-chip 1.2s steps(1) infinite; }
+.family-website .home-giveaway .gv-title { margin: 8px 0 0; text-shadow: none; }
+.family-website .home-giveaway .gv-title > span { display: block; }
+.family-website .home-giveaway .gv-win { font-size: 64px; color: hsl(var(--giveaway-snow)); filter: drop-shadow(0 3px 0 hsl(var(--giveaway-red))) drop-shadow(0 0 12px hsl(var(--giveaway-snow) / .5)); }
+.family-website .home-giveaway .gv-value { margin-top: 2px; font-size: 104px; }
+.family-website .home-giveaway .gv-value .gx-letter { color: hsl(var(--giveaway-butter)); filter: drop-shadow(0 4px 0 hsl(var(--giveaway-red))) drop-shadow(0 4px 0 hsl(var(--giveaway-holly))) drop-shadow(0 0 22px hsl(var(--giveaway-gold) / .9)); animation: gx-bounce 1.4s ease-in-out infinite !important; animation-delay: calc(var(--i) * .1s) !important; }
+.family-website .home-giveaway .gv-worth { margin-top: 4px; font-size: 30px; color: hsl(var(--giveaway-mint)); filter: drop-shadow(0 2px 0 hsl(var(--giveaway-holly))); }
+.family-website .home-giveaway .gv-free { margin-top: 10px; font-size: 40px; color: hsl(var(--giveaway-snow)); filter: drop-shadow(0 3px 0 hsl(var(--giveaway-red))); }
+.family-website .home-giveaway .gv-free .gx-bouncy { display: block; font-size: 112px; }
+.family-website .home-giveaway .gv-free .gx-letter { animation: gx-bounce 1s ease-in-out infinite, gx-candy 1s steps(1) infinite, gx-scream .7s ease-in-out infinite !important; animation-delay: calc(var(--i) * -.15s) !important; filter: drop-shadow(0 4px 0 hsl(var(--giveaway-red))) drop-shadow(0 0 20px hsl(var(--giveaway-gold) / .9)); }
+.family-website .home-giveaway .gv-family { display: inline-flex; align-items: center; gap: 8px; margin: 16px 0 0; padding: 10px 20px 6px; border-radius: 999px; font-size: 30px; color: hsl(var(--ink)); background: hsl(var(--giveaway-butter)); box-shadow: 0 0 0 3px hsl(var(--giveaway-red)), 0 0 24px hsl(var(--giveaway-gold) / .7); animation: gx-pulse 1.6s ease-in-out infinite; }
+.family-website .home-giveaway .gv-family span { font-family: system-ui, sans-serif !important; font-size: 24px; }
+.family-website .home-giveaway .gv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
+.family-website .home-giveaway .gv-card { display: flex; flex-direction: column; gap: 8px; padding: 6px 6px 10px; border-radius: 20px; background: hsl(var(--ink) / .75); box-shadow: 0 0 0 2px hsl(var(--giveaway-gold) / .8), 0 0 18px hsl(var(--giveaway-gold) / .3); }
+.family-website .home-giveaway .gv-card:nth-child(4n+2) { box-shadow: 0 0 0 2px hsl(var(--giveaway-candy)), 0 0 18px hsl(var(--giveaway-candy) / .35); }
+.family-website .home-giveaway .gv-card:nth-child(4n+3) { box-shadow: 0 0 0 2px hsl(var(--giveaway-mint)), 0 0 18px hsl(var(--giveaway-mint) / .35); }
+.family-website .home-giveaway .gv-card:nth-child(4n) { box-shadow: 0 0 0 2px hsl(var(--giveaway-ice)), 0 0 18px hsl(var(--giveaway-ice) / .35); }
+.family-website .home-giveaway .gv-photo { overflow: hidden; aspect-ratio: 1; border-radius: 15px; }
+.family-website .home-giveaway .gv-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.family-website .home-giveaway .gv-card p { margin: 0; color: hsl(var(--giveaway-snow)); }
+.family-website .home-giveaway .gv-card strong { display: block; font-size: 22px; color: hsl(var(--giveaway-butter)); }
+.family-website .home-giveaway .gv-card span { display: block; margin-top: 2px; font-size: 26px; }
+.family-website .home-giveaway .gv-lucky { margin: 22px 0 0; font-size: 34px; color: hsl(var(--giveaway-snow)); filter: drop-shadow(0 3px 0 hsl(var(--giveaway-red))); }
+.family-website .home-giveaway .gv-lucky em { font-style: normal; font-size: 46px; color: hsl(var(--giveaway-mint)); animation: gx-candy 1.4s steps(1) infinite; }
+.family-website .home-giveaway .gv-enter { display: flex; width: 100%; height: auto; margin: 18px 0 0; padding: 18px 12px 12px; gap: 10px; border: 4px solid hsl(var(--giveaway-snow)); border-radius: 999px; font-size: 40px; color: hsl(var(--ink)); background: linear-gradient(90deg, hsl(var(--giveaway-butter)), hsl(var(--giveaway-candy)), hsl(var(--giveaway-mint)), hsl(var(--giveaway-butter))); background-size: 300% 100%; box-shadow: 0 6px 0 hsl(var(--giveaway-red)), 0 0 34px hsl(var(--giveaway-gold) / .85); opacity: 1 !important; animation: gx-shimmer 3s linear infinite, gx-pulse 1.2s ease-in-out infinite; }
+.family-website .home-giveaway .gv-enter svg { width: 30px; height: 30px; flex: none; }
+.family-website .home-giveaway .gv-status { margin: 12px 0 0; font-size: 13px; font-weight: 800; color: hsl(var(--giveaway-snow)); }
+.family-website .home-giveaway .gv .winter-countdown { margin-top: 14px; }
+.family-website .home-giveaway .gv-details { display: inline-flex; align-items: center; gap: 4px; margin-top: 12px; font-size: 13px; font-weight: 800; color: hsl(var(--neon-cyan)); text-decoration: underline; }
+.family-website .home-giveaway .gv-details svg { width: 14px; height: 14px; }
+.family-website .home-giveaway .gv-note { margin: 8px 0 0; font-size: 11px; color: hsl(var(--muted-foreground)); }
+@media (max-width: 359px) { .family-website .home-giveaway .gv-value { font-size: 82px; } .family-website .home-giveaway .gv-free .gx-bouncy { font-size: 90px; } .family-website .home-giveaway .gv-worth { font-size: 24px; } .family-website .home-giveaway .gv-enter { font-size: 32px; } .family-website .home-giveaway .gv-family { font-size: 24px; } }
+@media (min-width: 768px) { .family-website .home-giveaway .gv { max-width: 860px; } .family-website .home-giveaway .gv-win { font-size: 90px; } .family-website .home-giveaway .gv-value { font-size: 170px; } .family-website .home-giveaway .gv-worth { font-size: 46px; } .family-website .home-giveaway .gv-free .gx-bouncy { font-size: 170px; } .family-website .home-giveaway .gv-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .family-website .home-giveaway .gv-enter { max-width: 560px; margin-inline: auto; font-size: 52px; } }
+@media (prefers-reduced-motion: reduce) { .family-website .home-giveaway * { animation: none !important; } }
+.family-website .home-giveaway .gv-value { font-size: 86px; white-space: nowrap; }
+.family-website .home-giveaway .gv-value .gx-bouncy { white-space: nowrap; }
+.family-website .home-giveaway .gv-family { font-size: 24px; white-space: nowrap; padding-inline: 16px; }
+.family-website .home-giveaway .gv-enter { font-size: 36px !important; line-height: 1 !important; }
+@media (max-width: 359px) { .family-website .home-giveaway .gv-value { font-size: 70px; } .family-website .home-giveaway .gv-family { font-size: 20px; } .family-website .home-giveaway .gv-enter { font-size: 30px !important; } }
+@media (min-width: 768px) { .family-website .home-giveaway .gv-value { font-size: 160px; } .family-website .home-giveaway .gv-family { font-size: 36px; } .family-website .home-giveaway .gv-enter { font-size: 52px !important; } }
+.family-website .home-giveaway .gv-enter { font-size: 30px !important; padding-inline: 16px; }
+@media (max-width: 359px) { .family-website .home-giveaway .gv-enter { font-size: 25px !important; } }
+@media (min-width: 768px) { .family-website .home-giveaway .gv-enter { font-size: 48px !important; } }

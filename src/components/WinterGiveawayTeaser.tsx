@@ -4,8 +4,8 @@ import { ArrowRight, Gift } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import softPlay from "@/assets/real-softplay-v2.png.asset.json";
 import arcade from "@/assets/gallery-arcade-games.jpg.asset.json";
-import presents from "@/assets/winter-presents.jpg";
-import meal from "@/assets/winter-child-meal.asset.json";
+import gifts from "@/assets/giveaway-gifts.jpg.asset.json";
+import meal from "@/assets/giveaway-meal.jpg.asset.json";
 import { winterGiveaway } from "@/lib/winterFamilyPackages";
 import WinterCountdown from "@/components/WinterCountdown";
 import "./WinterGiveawayTeaser.css";
@@ -27,52 +27,32 @@ export default function WinterGiveawayTeaser() {
   return <section className="home-giveaway" aria-labelledby="home-giveaway-title">
     <Bulbs />
     <div className="home-giveaway-inner">
-      <div className="home-giveaway-prize">
-      <div className="home-giveaway-sparkles" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>🎁</span><span>✧</span><span>🎄</span><span>⭐</span><span>❄️</span></div>
-      <div className="home-giveaway-reveal">
-        <img className="home-giveaway-reveal-image" src={presents} alt="" aria-hidden="true" loading="lazy" />
-        <p className="home-giveaway-kicker">🎁 STOP SCROLLING! 🎁</p>
-        <h2 id="home-giveaway-title">
-          <span className="home-giveaway-win">WIN</span>
-          <span className="gx-the">THE ULTIMATE</span>
-          <Bouncy text="CHRISTMAS" className="home-giveaway-christmas" />
-          <span className="home-giveaway-experience">EXPERIENCE!</span>
+      <div className="gv">
+        <p className="gv-kicker">🎁 STOP SCROLLING! 🎁</p>
+        <h2 id="home-giveaway-title" className="gv-title">
+          <span className="gv-win gv-font">WIN</span>
+          <span className="gv-value gv-font"><Bouncy text="£119.96" /></span>
+          <span className="gv-worth gv-font">WORTH OF CHRISTMAS MAGIC</span>
+          <span className="gv-free gv-font">COMPLETELY <Bouncy text="FREE!" /></span>
         </h2>
-        <div className="gx-prize">
-          <p className="home-giveaway-value-stamp">WORTH<strong>£119.96</strong></p>
-          <p className="gx-mega-wrap"><small>YOURS FOR</small><Bouncy text="FREE!" className="gx-mega gx-mega-free" /></p>
-        </div>
-      </div>
-      <p className="gx-shout" aria-hidden="true">🎉 ALL OF THIS — <Bouncy text="FREE!" className="gx-shout-free" /> 🎉</p>
-      <div className="home-giveaway-photos">
-        <figure className="home-giveaway-photo">
-          <img src={softPlay.url} alt="Colourful soft-play slides and climbing frame at LuxPlay" loading="lazy" />
-          <b className="gx-free-tag">FREE!</b>
-          <figcaption><span>🎄 ENTRY</span>4 KIDS + 2 ADULTS</figcaption>
-        </figure>
-        <figure className="home-giveaway-photo">
-          <img src={arcade.url} alt="Brightly lit arcade machines inside LuxPlay" loading="lazy" />
-          <b className="gx-free-tag">FREE!</b>
-          <figcaption><span>🎮 ARCADE</span>4 UNLIMITED CARDS<small>Selected machines</small></figcaption>
-        </figure>
-        <figure className="home-giveaway-photo">
-          <img src={presents} alt="Illustration of Christmas gifts wrapped for children" loading="lazy" />
-          <b className="gx-free-tag">FREE!</b>
-          <figcaption><span>🎁 GIFTS</span>ONE FOR EVERY CHILD</figcaption>
-        </figure>
-        <figure className="home-giveaway-photo">
-          <img src={meal.url} alt="Illustrative children's hot meal with a fruit drink" loading="lazy" />
-          <b className="gx-free-tag">FREE!</b>
-          <figcaption><span>🍟 FOOD</span>4 MEALS + 4 DRINKS</figcaption>
-        </figure>
-      </div>
-      <p className="home-giveaway-perks">✨ PLUS ALL THE WINTER<br />WONDERLAND MAGIC! ✨</p>
-      <WinterCountdown target={winterGiveaway.closesAt} label="⏰ HURRY! GIVEAWAY CLOSES IN" />
-      <Button disabled className="home-giveaway-link home-giveaway-entry"><Gift aria-hidden="true" /> ENTER NOW — IT’S FREE! <ArrowRight aria-hidden="true" /></Button>
-      <p className="home-giveaway-status">Entries not open yet · One lucky family wins.</p>
-      <Link className="home-giveaway-details" to="/christmas#winter-giveaway">Prize details & competition terms <ArrowRight aria-hidden="true" /></Link>
-      <p className="home-giveaway-deadline">Closes {closingDate}, 3pm · No purchase necessary</p>
-      <p className="home-giveaway-photo-note">LuxPlay venue photos · Gifts & meals illustrative.</p>
+        <p className="gv-family gv-font"><span>👨‍👩‍👧‍👦</span> 4 CHILDREN + 2 ADULTS</p>
+        <ul className="gv-grid" aria-label="What the winning family gets">
+          {[
+            { src: softPlay.url, alt: "Colourful soft-play slides and climbing frame at LuxPlay", big: "UNLIMITED", small: "SOFT PLAY" },
+            { src: arcade.url, alt: "Brightly lit arcade machines inside LuxPlay", big: "4 UNLIMITED", small: "ARCADE CARDS" },
+            { src: gifts.url, alt: "Four wrapped Christmas presents with satin bows", big: "4 CHRISTMAS", small: "GIFTS" },
+            { src: meal.url, alt: "Children's hot meal of chicken nuggets, chips and peas with a fruit drink", big: "4 HOT MEALS", small: "+ 4 DRINKS" },
+          ].map((item) => <li key={item.small} className="gv-card">
+            <div className="gv-photo"><img src={item.src} alt={item.alt} loading="lazy" /></div>
+            <p className="gv-font"><strong>{item.big}</strong><span>{item.small}</span></p>
+          </li>)}
+        </ul>
+        <p className="gv-lucky gv-font">ONE LUCKY FAMILY.<br /><em>COMPLETELY FREE!</em></p>
+        <Button disabled className="gv-enter gv-font"><Gift aria-hidden="true" /> ENTER FREE NOW! <ArrowRight aria-hidden="true" /></Button>
+        <p className="gv-status">Entries open soon · No purchase necessary</p>
+        <WinterCountdown target={winterGiveaway.closesAt} label="⏰ GIVEAWAY CLOSES IN" />
+        <Link className="gv-details" to="/christmas#winter-giveaway">Prize details & competition terms <ArrowRight aria-hidden="true" /></Link>
+        <p className="gv-note">Closes {closingDate}, 3pm · Arcade cards for selected machines · Gift & meal photos illustrative.</p>
       </div>
       <div className="home-giveaway-referral" aria-labelledby="home-referral-title">
         <p className="home-referral-kicker">🏆 WINNER’S BONUS</p>
