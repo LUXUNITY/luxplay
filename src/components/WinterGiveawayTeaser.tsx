@@ -40,10 +40,7 @@ export default function WinterGiveawayTeaser() {
         </h2>
         <div className="gx-prize">
           <p className="home-giveaway-value-stamp">WORTH<strong>£119.96</strong></p>
-          <div className="gx-free-burst">
-            <span className="gx-burst" aria-hidden="true" />
-            <p className="home-giveaway-free-ribbon"><small>YOURS FOR</small><Bouncy text="FREE!" className="home-giveaway-free" /></p>
-          </div>
+          <p className="gx-mega-wrap"><small>YOURS FOR</small><Bouncy text="FREE!" className="gx-mega gx-mega-free" /></p>
         </div>
       </div>
       <div className="home-giveaway-photos">
@@ -75,10 +72,7 @@ export default function WinterGiveawayTeaser() {
       <div className="home-giveaway-referral" aria-labelledby="home-referral-title">
         <p className="home-referral-kicker">💝 MORE FRIENDS. MORE CHRISTMAS MAGIC.</p>
         <h3 id="home-referral-title"><span className="gx-refer">REFER A FRIEND</span><Bouncy text="HALF PRICE!" className="gx-half" /></h3>
-        <div className="home-referral-price">
-          <span className="gx-price-burst"><span className="gx-burst" aria-hidden="true" /><strong>50%<small>OFF</small></strong></span>
-          <span className="gx-price-note">FOR YOUR FRIEND!</span>
-        </div>
+        <p className="gx-mega-wrap gx-mega-wrap-off"><Bouncy text="50%" className="gx-mega gx-mega-off" /><Bouncy text="OFF!" className="gx-mega gx-mega-off" /><small>FOR YOUR FRIEND!</small></p>
         <ol className="home-referral-steps">
           <li><b>1</b>Book or win your Winter Wonderland tickets.</li>
           <li><b>2</b>Share your personal friend code.</li>
