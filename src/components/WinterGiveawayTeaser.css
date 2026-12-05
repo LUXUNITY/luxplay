@@ -350,3 +350,33 @@
 .family-website .home-giveaway .gl-win { color: hsl(150 70% 35%); }
 .family-website .home-giveaway .gl-family { display: inline-block; margin: 12px 0 0; padding: 10px 22px 6px; border-radius: 999px; font-size: 32px; color: hsl(var(--gl-ink)); background: hsl(var(--gl-sun)); box-shadow: 0 0 0 3px hsl(0 0% 100%), 0 6px 14px hsl(var(--gl-ink) / .2); }
 @media (min-width: 768px) { .family-website .home-giveaway .gl-win { font-size: 90px; } .family-website .home-giveaway .gl-value { font-size: 96px; } .family-website .home-giveaway .gl-free { font-size: 90px; } .family-website .home-giveaway .gl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ===== v9 high-contrast conversion palette: red = excitement, white = clarity, yellow = reward, green = go ===== */
+.family-website section.home-giveaway.gl-section {
+  --gl-red: 356 82% 44%; --gl-yellow: 48 100% 55%; --gl-go: 142 76% 45%; --gl-ink: 0 0% 8%;
+  background: radial-gradient(ellipse at 50% 0%, hsl(356 90% 54%), transparent 70%), hsl(var(--gl-red)) !important;
+  background-size: 100% 100% !important; background-repeat: no-repeat !important;
+}
+.family-website .home-giveaway .gl, .family-website .home-giveaway .gl * { font-family: Montserrat, sans-serif !important; letter-spacing: 0 !important; }
+.family-website .home-giveaway .gl-title > span { font-weight: 900 !important; line-height: 1 !important; text-transform: uppercase; text-shadow: 0 4px 0 hsl(356 85% 25%) !important; animation: none; }
+.family-website .home-giveaway .gl-win { font-size: 34px; color: hsl(0 0% 100%); }
+.family-website .home-giveaway .gl-value { font-size: 46px; color: hsl(var(--gl-yellow)); margin: 4px 0; }
+.family-website .home-giveaway .gl-free { font-size: 40px; color: hsl(0 0% 100%); }
+.family-website .home-giveaway .gl-family { margin-top: 14px; padding: 10px 22px; font-size: 22px; font-weight: 900; color: hsl(var(--gl-ink)); background: hsl(var(--gl-yellow)); box-shadow: 0 4px 0 hsl(356 85% 25%); }
+.family-website .home-giveaway .gl-sub { color: hsl(0 0% 100%); font-size: 15px; font-weight: 800; }
+.family-website .home-giveaway .gl-card { background: hsl(0 0% 100%) !important; box-shadow: 0 6px 0 hsl(356 85% 25%) !important; }
+.family-website .home-giveaway .gl-card p { font-size: 16px; font-weight: 900; line-height: 1.15; color: hsl(var(--gl-ink)); text-transform: uppercase; }
+.family-website .home-giveaway .gl-enter { font-size: 26px !important; font-weight: 900; padding: 18px 12px; color: hsl(var(--gl-ink)); background: hsl(var(--gl-go)); border: 4px solid hsl(0 0% 100%); box-shadow: 0 6px 0 hsl(142 70% 22%), 0 0 30px hsl(var(--gl-yellow) / .6); animation: gx-pulse 1.6s ease-in-out infinite; }
+.family-website .home-giveaway .gl-status, .family-website .home-giveaway .gl .winter-countdown > p, .family-website .home-giveaway .gl-terms { color: hsl(0 0% 100%); }
+.family-website .home-giveaway .gl .winter-countdown-units > span { box-shadow: 0 3px 0 hsl(356 85% 25%); }
+.family-website .home-giveaway .gl .winter-countdown-units strong { color: hsl(var(--gl-red)); font-weight: 900; }
+.family-website .home-giveaway .gl .winter-countdown-units small { color: hsl(var(--gl-ink)); }
+.family-website .home-giveaway.gl-section .gx-bulbs { background: hsl(356 85% 30%); }
+.family-website .home-giveaway.gl-section .home-giveaway-referral { background: hsl(0 0% 100%); border-color: hsl(var(--gl-yellow)); }
+.family-website .home-giveaway.gl-section .home-giveaway-referral :is(.gx-refer, .gx-half, .gx-mega) .gx-letter, .family-website .home-giveaway.gl-section .home-giveaway-referral :is(.gx-half, .gx-mega) { color: hsl(var(--gl-red)) !important; filter: none !important; text-shadow: 0 3px 0 hsl(var(--gl-yellow)) !important; }
+.family-website .home-giveaway.gl-section .home-referral-steps li { background: hsl(48 100% 94%); }
+@media (max-width: 359px) { .family-website .home-giveaway .gl-win { font-size: 28px; } .family-website .home-giveaway .gl-value { font-size: 36px; } .family-website .home-giveaway .gl-free { font-size: 32px; } .family-website .home-giveaway .gl-enter { font-size: 22px !important; } }
+@media (min-width: 768px) { .family-website .home-giveaway .gl-win { font-size: 52px; } .family-website .home-giveaway .gl-value { font-size: 80px; } .family-website .home-giveaway .gl-free { font-size: 64px; } .family-website .home-giveaway .gl-card p { font-size: 18px; } .family-website .home-giveaway .gl-enter { font-size: 34px !important; } }
+.family-website .home-giveaway.gl-section .home-giveaway-referral #home-referral-title, .family-website .home-giveaway.gl-section .home-giveaway-referral #home-referral-title * { font-family: Montserrat, sans-serif !important; font-weight: 900 !important; letter-spacing: 0 !important; }
+.family-website .home-giveaway.gl-section .home-giveaway-referral .gx-refer, .family-website .home-giveaway.gl-section .home-giveaway-referral .gx-refer * { color: hsl(var(--gl-ink)) !important; -webkit-text-fill-color: hsl(var(--gl-ink)) !important; background: none !important; filter: none !important; text-shadow: none !important; transform: none; box-shadow: none !important; }
+.family-website .home-giveaway.gl-section .home-giveaway-referral .gx-refer::before, .family-website .home-giveaway.gl-section .home-giveaway-referral .gx-refer::after { display: none !important; }

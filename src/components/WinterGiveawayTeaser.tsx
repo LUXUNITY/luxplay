@@ -28,12 +28,12 @@ export default function WinterGiveawayTeaser() {
     <Bulbs />
     <div className="home-giveaway-inner">
       <div className="gl">
-        <h2 id="home-giveaway-title" className="gl-title gv-font">
+        <h2 id="home-giveaway-title" className="gl-title">
           <span className="gl-win">WIN A FREE</span>
           <span className="gl-value">FAMILY CHRISTMAS</span>
           <span className="gl-free">AT LUXPLAY!</span>
         </h2>
-        <p className="gl-family gv-font">4 KIDS + 2 ADULTS</p>
+        <p className="gl-family">4 KIDS + 2 ADULTS</p>
         <p className="gl-sub">Soft play · Arcade · Café · Gifts — prize worth £119.96</p>
         <ul className="gl-grid" aria-label="What the winning family gets">
           {[
@@ -43,10 +43,10 @@ export default function WinterGiveawayTeaser() {
             { src: gifts.url, alt: "Wrapped Christmas presents", label: "4 Christmas Gifts" },
           ].map((item) => <li key={item.label} className="gl-card">
             <img src={item.src} alt={item.alt} loading="lazy" />
-            <p className="gv-font">{item.label}</p>
+            <p>{item.label}</p>
           </li>)}
         </ul>
-        <Button disabled className="gl-enter gv-font">ENTER FOR FREE!</Button>
+        <Button disabled className="gl-enter">ENTER FOR FREE!</Button>
         <p className="gl-status">Entries open soon · No purchase necessary</p>
         <WinterCountdown target={winterGiveaway.closesAt} label="Closes in" />
         <Link className="gl-terms" to="/christmas#winter-giveaway">Terms · Closes {closingDate}, 3pm · Gift photo illustrative</Link>
