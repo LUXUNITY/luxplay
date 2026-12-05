@@ -1,10 +1,12 @@
 import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Gift } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import softPlay from "@/assets/real-softplay-v2.png.asset.json";
 import arcade from "@/assets/gallery-arcade-games.jpg.asset.json";
 import gifts from "@/assets/giveaway-gifts.jpg.asset.json";
+import family from "@/assets/giveaway-family.jpg.asset.json";
+import drinks from "@/assets/giveaway-drinks.jpg.asset.json";
 import meal from "@/assets/giveaway-meal-nopeas.jpg.asset.json";
 import { winterGiveaway } from "@/lib/winterFamilyPackages";
 import WinterCountdown from "@/components/WinterCountdown";
@@ -24,35 +26,33 @@ function Bulbs() {
 
 export default function WinterGiveawayTeaser() {
   const closingDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", timeZone: "Europe/London" }).format(new Date(winterGiveaway.closesAt));
-  return <section className="home-giveaway" aria-labelledby="home-giveaway-title">
+  return <section className="home-giveaway gl-section" aria-labelledby="home-giveaway-title">
     <Bulbs />
     <div className="home-giveaway-inner">
-      <div className="gv">
-        <p className="gv-kicker">🎁 STOP SCROLLING! 🎁</p>
-        <h2 id="home-giveaway-title" className="gv-title">
-          <span className="gv-win gv-font">WIN</span>
-          <span className="gv-value gv-font"><Bouncy text="£119.96" /></span>
-          <span className="gv-worth gv-font">WORTH OF CHRISTMAS MAGIC</span>
-          <span className="gv-free gv-font">COMPLETELY <Bouncy text="FREE!" /></span>
+      <div className="gl">
+        <h2 id="home-giveaway-title" className="gl-title gv-font">
+          <span className="gl-win">WIN!</span>
+          <span className="gl-value">£119.96</span>
+          <span className="gl-free">COMPLETELY FREE!</span>
         </h2>
-        <p className="gv-family gv-font"><span>👨‍👩‍👧‍👦</span> 4 CHILDREN + 2 ADULTS</p>
-        <ul className="gv-grid" aria-label="What the winning family gets">
+        <p className="gl-sub">The Ultimate Family Christmas Experience</p>
+        <ul className="gl-grid" aria-label="What the winning family gets">
           {[
-            { src: softPlay.url, alt: "Colourful soft-play slides and climbing frame at LuxPlay", big: "UNLIMITED", small: "SOFT PLAY" },
-            { src: arcade.url, alt: "Brightly lit arcade machines inside LuxPlay", big: "4 UNLIMITED", small: "ARCADE CARDS" },
-            { src: gifts.url, alt: "Four wrapped Christmas presents with satin bows", big: "4 CHRISTMAS", small: "GIFTS" },
-            { src: meal.url, alt: "Children's hot meal of chicken nuggets and chips with a fruit drink", big: "4 HOT MEALS", small: "+ 4 DRINKS" },
-          ].map((item) => <li key={item.small} className="gv-card">
-            <div className="gv-photo"><img src={item.src} alt={item.alt} loading="lazy" /></div>
-            <p className="gv-font"><strong>{item.big}</strong><span>{item.small}</span></p>
+            { src: family.url, alt: "Happy family in Christmas jumpers at a play centre", label: "4 Children + 2 Adults" },
+            { src: softPlay.url, alt: "Colourful soft-play frame at LuxPlay", label: "Unlimited Soft Play" },
+            { src: arcade.url, alt: "Arcade machines inside LuxPlay", label: "4 Unlimited Arcade Cards" },
+            { src: gifts.url, alt: "Wrapped Christmas presents", label: "4 Christmas Gifts" },
+            { src: meal.url, alt: "Chicken nuggets and chips", label: "4 Hot Meals" },
+            { src: drinks.url, alt: "Four children's fruit drinks", label: "4 Drinks" },
+          ].map((item) => <li key={item.label} className="gl-card">
+            <img src={item.src} alt={item.alt} loading="lazy" />
+            <p className="gv-font">{item.label}</p>
           </li>)}
         </ul>
-        <p className="gv-lucky gv-font">ONE LUCKY FAMILY.<br /><em>COMPLETELY FREE!</em></p>
-        <Button disabled className="gv-enter gv-font"><Gift aria-hidden="true" /> ENTER FREE NOW! <ArrowRight aria-hidden="true" /></Button>
-        <p className="gv-status">Entries open soon · No purchase necessary</p>
-        <WinterCountdown target={winterGiveaway.closesAt} label="⏰ GIVEAWAY CLOSES IN" />
-        <Link className="gv-details" to="/christmas#winter-giveaway">Prize details & competition terms <ArrowRight aria-hidden="true" /></Link>
-        <p className="gv-note">Closes {closingDate}, 3pm · Arcade cards for selected machines · Gift & meal photos illustrative.</p>
+        <Button disabled className="gl-enter gv-font">ENTER FOR FREE!</Button>
+        <p className="gl-status">Entries open soon · No purchase necessary</p>
+        <WinterCountdown target={winterGiveaway.closesAt} label="Closes in" />
+        <Link className="gl-terms" to="/christmas#winter-giveaway">Terms · Closes {closingDate}, 3pm · Photos illustrative</Link>
       </div>
       <div className="home-giveaway-referral" aria-labelledby="home-referral-title">
         <p className="home-referral-kicker">🏆 WINNER’S BONUS</p>
