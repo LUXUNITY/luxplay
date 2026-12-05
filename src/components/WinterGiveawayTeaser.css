@@ -278,3 +278,25 @@
 .family-website .home-giveaway .gv-card { background: hsl(var(--ink) / .55); }
 .family-website .home-giveaway .gv-status, .family-website .home-giveaway .gv-note { color: hsl(var(--giveaway-snow)); }
 .family-website .home-giveaway .gv-details { color: hsl(var(--giveaway-gold)); }
+
+/* ===== v7 clean premium red + white cards ===== */
+.family-website section.home-giveaway.home-giveaway {
+  --gv-outline: 0 2px 0 hsl(350 80% 22%), 2px 0 0 hsl(350 80% 22%), -2px 0 0 hsl(350 80% 22%), 0 -2px 0 hsl(350 80% 22%), 2px 2px 0 hsl(350 80% 22%), -2px 2px 0 hsl(350 80% 22%), 2px -2px 0 hsl(350 80% 22%), -2px -2px 0 hsl(350 80% 22%), 0 5px 0 hsl(350 80% 22%) !important;
+  background:
+    radial-gradient(circle at 12% 18%, hsl(var(--giveaway-snow) / .9) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 9%, hsl(var(--giveaway-snow) / .8) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 42% 34%, hsl(var(--giveaway-snow) / .6) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 88% 52%, hsl(var(--giveaway-snow) / .8) 0 2px, transparent 3px),
+    radial-gradient(circle at 20% 66%, hsl(var(--giveaway-snow) / .6) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 64% 82%, hsl(var(--giveaway-snow) / .8) 0 2px, transparent 3px),
+    radial-gradient(ellipse at 50% 12%, hsl(var(--giveaway-gold) / .45), transparent 50%),
+    linear-gradient(180deg, hsl(355 85% 46%), hsl(352 80% 36%)) !important;
+  background-repeat: repeat !important;
+}
+.family-website .home-giveaway .gv { background: none; }
+.family-website .home-giveaway .gv-card { background: hsl(var(--giveaway-snow)) !important; box-shadow: 0 0 0 3px hsl(var(--giveaway-gold)), 0 8px 18px hsl(350 80% 15% / .45) !important; }
+.family-website .home-giveaway .gv-card p, .family-website .home-giveaway .gv-card span { color: hsl(350 80% 30%) !important; text-shadow: none !important; }
+.family-website .home-giveaway .gv-card strong { color: hsl(var(--giveaway-holly)) !important; text-shadow: none !important; }
+.family-website .home-giveaway .gv-family { box-shadow: 0 0 0 3px hsl(var(--giveaway-snow)), 0 0 24px hsl(var(--giveaway-gold) / .7) !important; }
+.family-website .home-giveaway .gv-details { color: hsl(var(--giveaway-butter)) !important; }
+.family-website .home-giveaway .gv-note, .family-website .home-giveaway .gv-status { color: hsl(var(--giveaway-snow)) !important; }
