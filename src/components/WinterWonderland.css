@@ -249,7 +249,11 @@
 .family-website .winter-book-box { padding: 18px 4px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 .family-website .winter-book-night { gap: 0; }
 .family-website .winter-deal-chips li:nth-child(7) strong { font-size: 20px; }
-.family-website .winter-deal-chips strong { overflow-wrap: anywhere; }
+.family-website .winter-deal-chips strong { overflow-wrap: normal; }
+@media (max-width: 767px) {
+  .family-website .winter-deal-chips strong { font-size: 20px; }
+  .family-website .winter-chip-label { font-size: 14px; }
+}
 @media (min-width: 768px) {
   .family-website .winter-packages { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
   .family-website .winter-package { padding: 20px 12px; }
