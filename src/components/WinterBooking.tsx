@@ -3,6 +3,8 @@ import { Loader2, Minus, Plus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { winterSpacesLeft, winterTimesLabel, winterWonderlandDeal as deal, WINTER_SESSION, WINTER_MAX_PER_BOOKING } from "@/lib/winterWonderland";
+import { Button } from "@/components/ui/button";
+import { winterFamilyPackages, winterMoney, winterFamilyPaymentsEnabled } from "@/lib/winterFamilyPackages";
 
 const ukToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
 const label = (iso: string) => {
@@ -13,14 +15,17 @@ const label = (iso: string) => {
   };
 };
 
-const WinterBooking = () => {
+const WinterBooking = ({ familyChildren }: { familyChildren?: number }) => {
   const [booked, setBooked] = useState<Record<string, number> | null>(null);
+  const [availabilityError, setAvailabilityError] = useState(false);
   const [night, setNight] = useState<string | null>(null);
   const [count, setCount] = useState(1);
   const [parentName, setParentName] = useState("");
   const [parentPhone, setParentPhone] = useState("");
   const [loading, setLoading] = useState(false);
   const today = ukToday();
+  const familyPackage = winterFamilyPackages.find(p => p.children === familyChildren);
+  const ticketCount = familyPackage?.children ?? count;
 
   useEffect(() => {
     let cancelled = false;
@@ -29,25 +34,30 @@ const WinterBooking = () => {
         .select("session_date, booked_count").eq("session_time", WINTER_SESSION).in("session_date", [...deal.dates]);
       if (cancelled) return;
       if (error && attempt < 4) { setTimeout(() => load(attempt + 1), 1500 * (attempt + 1)); return; }
+      if (error) { setBooked(null); setAvailabilityError(true); return; }
+      setAvailabilityError(false);
       const c: Record<string, number> = {};
       data?.forEach((r) => (c[r.session_date] = Number(r.booked_count) || 0));
       setBooked(c);
     };
     load();
-    return () => { cancelled = true; };
+    const interval = window.setInterval(() => load(), 30000);
+    return () => { cancelled = true; window.clearInterval(interval); };
   }, []);
 
   const left = (iso: string) => winterSpacesLeft(booked?.[iso] ?? 0);
   const maxForNight = night ? Math.min(WINTER_MAX_PER_BOOKING, left(night)) : WINTER_MAX_PER_BOOKING;
-  const total = ((count * deal.childPricePence) / 100).toFixed(2);
+  const total = familyPackage ? winterMoney(familyPackage.pricePence) : winterMoney(count * deal.childPricePence);
 
   const book = async () => {
+    if (familyPackage && !winterFamilyPaymentsEnabled) return;
+    if (booked === null || !night || left(night) < ticketCount) { toast({ title: "Please check availability", description: "Choose a night with enough spaces for your family.", variant: "destructive" }); return; }
     if (!night) { toast({ title: "Pick your night 🎄", description: "Tap the evening you'd like to come.", variant: "destructive" }); return; }
     if (!parentName.trim()) { toast({ title: "Nearly there 🎄", description: "Add a parent or guardian name.", variant: "destructive" }); return; }
     setLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke("create-winter-checkout", {
-        body: { sessionDate: night, ticketCount: count, parentName: parentName.trim(), parentPhone: parentPhone.trim() },
+        body: { sessionDate: night, ticketCount, parentName: parentName.trim(), parentPhone: parentPhone.trim() },
       });
       if (error) {
         let msg = error.message;
@@ -72,42 +82,43 @@ const WinterBooking = () => {
           const sold = !gone && booked !== null && l <= 0;
           const n = label(iso);
           return (
-            <button key={iso} type="button" role="radio" aria-checked={night === iso} disabled={gone || sold}
+            <Button key={iso} variant="ghost" type="button" role="radio" aria-checked={night === iso} disabled={gone || sold || booked === null || l < ticketCount}
               onClick={() => { setNight(iso); setCount((c) => Math.max(1, Math.min(c, l, WINTER_MAX_PER_BOOKING))); }}
-              className={`winter-book-night${night === iso ? " is-selected" : ""}`}>
+              className={`winter-book-night h-auto whitespace-normal${night === iso ? " is-selected" : ""}`}>
               <span className="winter-book-night-day">{n.day}</span>
               <span className="winter-book-night-num">{n.num}</span>
               <span className="winter-book-night-left">
-                {gone ? "Finished" : booked === null ? "…" : sold ? "SOLD OUT" : l <= 15 ? `🔥 Only ${l} left!` : `${l} of ${deal.capacityPerNight} left`}
+                {gone ? "Finished" : booked === null ? availabilityError ? "Unavailable" : "…" : sold ? "SOLD OUT" : l <= 15 ? `🔥 Only ${l} left!` : `${l} of ${deal.capacityPerNight} left`}
               </span>
               {!gone && booked !== null && (
                 <span className="winter-book-bar" aria-hidden="true"><span style={{ width: `${Math.max(4, Math.round((l / deal.capacityPerNight) * 100))}%` }} /></span>
               )}
-            </button>
+            </Button>
           );
         })}
       </div>
       <p className="winter-book-hint">Dec · {winterTimesLabel()} · only {deal.capacityPerNight} tickets a night</p>
+      {availabilityError && <p role="status" className="winter-book-hint">We couldn’t check remaining spaces. Please try again shortly.</p>}
 
       {night && (
         <div className="winter-book-details">
-          <p className="winter-book-step">2 · How many children?</p>
+          {familyPackage ? <p className="winter-book-step">{ticketCount} {ticketCount === 1 ? "child" : "children"} · {total}</p> : <><p className="winter-book-step">2 · How many children?</p>
           <div className="winter-book-count">
-            <button type="button" aria-label="Fewer children" onClick={() => setCount((c) => Math.max(1, c - 1))} disabled={count <= 1}><Minus /></button>
+            <Button type="button" aria-label="Fewer children" onClick={() => setCount((c) => Math.max(1, c - 1))} disabled={count <= 1}><Minus /></Button>
             <span><strong>{count}</strong>{count === 1 ? "child" : "children"}</span>
-            <button type="button" aria-label="More children" onClick={() => setCount((c) => Math.min(maxForNight, c + 1))} disabled={count >= maxForNight}><Plus /></button>
-          </div>
-          <p className="winter-book-adults">+ up to {count * deal.freeAdultsPerChild} adults FREE 💚</p>
+            <Button type="button" aria-label="More children" onClick={() => setCount((c) => Math.min(maxForNight, c + 1))} disabled={count >= maxForNight}><Plus /></Button>
+          </div></>}
+          <p className="winter-book-adults">+ up to {familyPackage ? 2 : count * deal.freeAdultsPerChild} adults FREE 💚</p>
           <label className="winter-book-label">3 · Parent / guardian name
             <input value={parentName} onChange={(e) => setParentName(e.target.value)} placeholder="e.g. Sarah Johnson" autoComplete="name" maxLength={250} />
           </label>
           <label className="winter-book-label">Phone (optional)
             <input type="tel" value={parentPhone} onChange={(e) => setParentPhone(e.target.value)} placeholder="e.g. 07700 900000" autoComplete="tel" maxLength={40} />
           </label>
-          <button type="button" className="winter-deal-cta" onClick={book} disabled={loading}>
-            {loading ? <Loader2 className="winter-book-spin" /> : <>🎄 Book now — £{total}</>}
-          </button>
-          <p className="winter-deal-cta-note">Secure card payment by Square. Your QR tickets arrive by email.</p>
+          <Button type="button" className="winter-deal-cta h-auto whitespace-normal" onClick={book} disabled={loading || booked === null || left(night) < ticketCount || (!!familyPackage && !winterFamilyPaymentsEnabled)}>
+            {loading ? <Loader2 className="winter-book-spin" /> : <>🎄 Book now — {total}</>}
+          </Button>
+          <p className="winter-deal-cta-note">{familyPackage && !winterFamilyPaymentsEnabled ? "Family-package bookings are not open yet." : "Secure card payment by Square. Your QR tickets arrive by email."}</p>
         </div>
       )}
     </div>

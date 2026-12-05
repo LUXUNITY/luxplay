@@ -10,8 +10,8 @@ import arcadeFestive from "@/assets/winter-arcade-festive.jpg";
 import bestDressedPhoto from "@/assets/winter-best-dressed.jpg";
 import presentsPhoto from "@/assets/winter-presents.jpg";
 import familyPhoto from "@/assets/winter-family-adults.jpg";
-import hotFoodPhoto from "@/assets/winter-hot-food.jpg";
-import craftsPhoto from "@/assets/winter-crafts.jpg";
+import hotFoodAsset from "@/assets/winter-child-meal.asset.json";
+import treasureAsset from "@/assets/winter-treasure-hunt.asset.json";
 import photoSpotPhoto from "@/assets/winter-photo-spot.jpg";
 
 const xmasShowcase = [
@@ -19,9 +19,9 @@ const xmasShowcase = [
   [arcadeFestive, "🕹️", "UNLIMITED", "Arcade games"],
   [presentsPhoto, "🎁", "FREE GIFT", "For every child"],
   [bestDressedPhoto, "🏆", "BEST DRESSED", "Prize every night"],
-  [familyPhoto, "👨‍👩‍👧", "2 ADULTS", "Go free"],
-  [hotFoodPhoto, "☕", "HOT FOOD", "& hot chocolate"],
-  [craftsPhoto, "🎨", "ARTS & CRAFTS", "Christmas zone"],
+  [familyPhoto, "👨‍👩‍👧", "2 ADULTS", "Free per booking"],
+  [hotFoodAsset.url, "🍽️", "HOT MEAL", "+ fruit drink included"],
+  [treasureAsset.url, "🗺️", "TREASURE HUNT", "Christmas adventure"],
   [photoSpotPhoto, "📸", "PHOTO SPOT", "Festive memories"],
 ];
 import logoAsset from "@/assets/logo-luxplay.png";
@@ -66,7 +66,7 @@ export default function HeroSection() {
             <span className="winter-magic-line winter-magic-wonder">{"WONDERLAND".split("").map((l, i) => <span key={i}>{l}</span>)}</span>
           </span>
           <span className="winter-magic-ribbon"><span>🎅 Where Christmas magic comes alive! 🎄</span></span>
-          <span className="home-xmas-intro">5 magical Christmas nights at LuxPlay!</span>
+          <span className="home-xmas-intro">One ticket. Eight magical experiences.</span>
           <span className="home-xmas-photos" aria-hidden="true">
             {xmasShowcase.map(([src, icon, big, t]) => <span key={t}><img src={src} alt="" /><i>{icon}</i><b><strong>{big}</strong>{t}</b></span>)}
           </span>

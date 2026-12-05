@@ -34,3 +34,7 @@
 - [x] Temporarily hide Winter Wonderland’s homepage feature, strip and public offer page; preserve all designs, tickets and event rules for restoration, and verify without publishing.
 - Restore point before restoring Christmas on 5 December 2026: `1aeacfa`; set `WINTER_WONDERLAND_VISIBLE` back to `false` to hide the promotion again without affecting bookings or unrelated changes.
 - [x] Restore Winter Wonderland’s homepage feature, strip and offer page for owner review only; do not publish or change ticket terms and booking rules.
+- [x] Update the existing Christmas design with eight revised experiences and four family packages; preserve the published offer and existing tickets.
+- [x] Verify package selection, exact prices/savings, genuine availability and mobile layout without publishing.
+- [x] Keep family-package payments disabled: owner confirmed design preview only on 5 December 2026; existing live payments unchanged.
+- Restore point before the family-package redesign: `e747903`; restore only this request’s presentation/catalog changes to return to the prior Christmas preview.

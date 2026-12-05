@@ -4,10 +4,13 @@ import softPlayFestive from "@/assets/winter-softplay-festive.jpg";
 import presentsPhoto from "@/assets/winter-presents.jpg";
 import bestDressedPhoto from "@/assets/winter-best-dressed.jpg";
 import familyPhoto from "@/assets/winter-family-adults.jpg";
-import hotFoodPhoto from "@/assets/winter-hot-food.jpg";
-import craftsPhoto from "@/assets/winter-crafts.jpg";
+import hotFoodAsset from "@/assets/winter-child-meal.asset.json";
+import treasureAsset from "@/assets/winter-treasure-hunt.asset.json";
 import photoSpotPhoto from "@/assets/winter-photo-spot.jpg";
-import { winterDatesLabel, winterTimesLabel, winterTicketPrice, winterWonderlandDeal as deal } from "@/lib/winterWonderland";
+import { winterDatesLabel, winterTimesLabel, winterWonderlandDeal as deal } from "@/lib/winterWonderland";
+import { winterFamilyPackages, winterMoney } from "@/lib/winterFamilyPackages";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import WinterBooking from "./WinterBooking";
 import "./WinterWonderland.css";
@@ -16,41 +19,58 @@ const quickWins = [
   { icon: "🕹️", big: "Unlimited", label: "arcade games", photo: arcadeFestive },
   { icon: "🛝", big: "Unlimited", label: "soft play", photo: softPlayFestive },
   { icon: "🎁", big: "Free gift", label: "for every child", photo: presentsPhoto },
-  { icon: "👨‍👩‍👧", big: `${deal.freeAdultsPerChild} adults`, label: "go FREE!", photo: familyPhoto },
+  { icon: "👨‍👩‍👧", big: "2 adults", label: "FREE per booking", photo: familyPhoto },
   { icon: "🏆", big: "Best dressed", label: "prize every night!", photo: bestDressedPhoto },
-  { icon: "☕", big: "Hot food", label: "& hot chocolate", photo: hotFoodPhoto },
-  { icon: "🎨", big: "Arts & crafts", label: "Christmas zone", photo: craftsPhoto },
+  { icon: "🍽️", big: "Hot meal", label: "+ fruit drink included", photo: hotFoodAsset.url },
+  { icon: "🗺️", big: "Treasure hunt", label: "Christmas adventure", photo: treasureAsset.url },
   { icon: "📸", big: "Photo spot", label: "festive memories", photo: photoSpotPhoto },
 ];
 
-const WinterWonderland = () => (
+const WinterWonderland = () => {
+  const [selectedChildren, setSelectedChildren] = useState(1);
+  const choosePackage = (children: number) => {
+    setSelectedChildren(children);
+    document.getElementById("winter-night-picker")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  };
+  return (
   <article id="winter-wonderland" aria-labelledby="winter-title" className="winter-deal">
     <header className="winter-deal-hero">
       <img src={christmasScene} alt="" aria-hidden="true" width={1024} height={1536} className="winter-deal-backdrop" />
       <p className="winter-deal-brand font-logo" aria-label="LUXPLAY"><span aria-hidden="true">{"LUXPLAY".split("").map((letter, i) => <span key={i} className="winter-brand-letter">{letter}</span>)}</span> <span className="winter-brand-tree" aria-hidden="true">🎄</span></p>
-      <h1 id="winter-title" className="winter-magic-title" aria-label="Winter Wonderland">
+      <h1 id="winter-title" className="winter-magic-title" aria-label="Winter Wonderland at LuxPlay">
         <span className="winter-magic-sparkles" aria-hidden="true"><i>✨</i><i>⭐</i><i>✨</i><i>❄️</i><i>⭐</i><i>✨</i></span>
         <span className="winter-magic-line winter-magic-winter" aria-hidden="true">{"WINTER".split("").map((l, i) => <span key={i}>{l}</span>)}</span>
         <span className="winter-magic-line winter-magic-wonder" aria-hidden="true">{"WONDERLAND".split("").map((l, i) => <span key={i}>{l}</span>)}</span>
       </h1>
-      <p className="winter-magic-ribbon"><span>🎅 Where Christmas magic comes alive! 🎄</span></p>
+      <p className="winter-magic-ribbon"><span>One ticket. Eight magical experiences. ✨</span></p>
       <ul className="winter-deal-chips" aria-label="Your Winter Wonderland evening">
         {quickWins.map((item) => <li key={item.label}><img src={item.photo} alt="" aria-hidden="true" width={1024} height={768} /><span className="winter-chip-icon" aria-hidden="true">{item.icon}</span><strong>{item.big}</strong><span className="winter-chip-label">{item.label}</span></li>)}
       </ul>
       <p className="winter-deal-when"><span>📅 {winterDatesLabel()}</span><span>⏰ {winterTimesLabel()} · {deal.dates.length} nights only!</span></p>
-      <a href="#winter-book" className="winter-deal-jump"><span className="winter-deal-jump-main">🎟️ BOOK NOW!</span><span className="winter-deal-jump-sub">Just {winterTicketPrice()} per child ⬇️</span></a>
+      <p className="winter-every-child">Every paying child gets their own <strong>gift, arcade card, hot meal & fruit drink</strong> — whichever family package you choose! 🎁</p>
+      <Button asChild className="winter-deal-jump h-auto whitespace-normal"><a href="#winter-book"><span className="winter-deal-jump-main">🎟️ BOOK NOW!</span><span className="winter-deal-jump-sub">Choose your family package ⬇️</span></a></Button>
     </header>
 
     <section id="winter-book" className="winter-deal-book" aria-labelledby="winter-price">
       <img src={christmasScene} alt="" aria-hidden="true" width={1024} height={1536} className="winter-deal-backdrop" loading="lazy" />
-      <h2 id="winter-price" className="winter-deal-allthis">All this for just</h2>
-      <strong className="winter-deal-bigprice">{winterTicketPrice()}</strong>
-      <p className="winter-deal-perchild">per child · {deal.freeAdultsPerChild} adults go FREE 💚</p>
-      <WinterBooking />
-      <ul className="winter-deal-extras" aria-label="Also included">
-        <li>🎨 Christmas arts & crafts</li>
-                <li>🎮 No arcade credits needed</li>
-      </ul>
+      <h2 id="winter-price" className="winter-deal-allthis">Choose your family package</h2>
+      <p className="winter-package-intro">The bigger the family, the bigger the savings! 🎄</p>
+      <div className="winter-packages">
+        {winterFamilyPackages.map(pack => <article key={pack.children} className={`winter-package${selectedChildren === pack.children ? " is-selected" : ""}`} aria-label={`${pack.children} ${pack.children === 1 ? "child" : "children"} package`}>
+          <p className="winter-package-saving">{pack.savingPence ? `SAVE ${winterMoney(pack.savingPence)}` : "ALL EIGHT EXPERIENCES"}</p>
+          <h3>{pack.children} {pack.children === 1 ? "child" : "children"}</h3>
+          <p className="winter-package-adults">+ 2 adults FREE</p>
+          <p className="winter-package-original">{pack.savingPence > 0 ? <del>{winterMoney(pack.originalPricePence)}</del> : "One magical family evening"}</p>
+          <strong className="winter-package-price">{winterMoney(pack.pricePence)}</strong>
+          <p className="winter-package-includes">{pack.children === 1 ? "A gift, arcade card, meal & drink" : `${pack.children} gifts, ${pack.children} arcade cards, ${pack.children} meals & ${pack.children} drinks`}</p>
+          <Button className="winter-package-button" onClick={() => choosePackage(pack.children)} aria-label={`Book Now — ${pack.children} ${pack.children === 1 ? "child" : "children"}`} aria-pressed={selectedChildren === pack.children}>Book Now 🎟️</Button>
+        </article>)}
+      </div>
+      <div id="winter-night-picker" className="winter-night-intro">
+        <h2>Limited availability 🎟️</h2>
+        <p>Only {deal.capacityPerNight} child tickets each night. Book early for your favourite evening!</p>
+      </div>
+      <WinterBooking familyChildren={selectedChildren} />
     </section>
 
     <aside className="winter-members" aria-labelledby="winter-members-title">
@@ -62,11 +82,12 @@ const WinterWonderland = () => (
     </aside>
 
     <div className="winter-deal-smallprint">
-      <p>Christmas decorations, presents, crafts and outfit photos are illustrative.</p>
-      <p>One child ticket covers one chosen evening, {winterTimesLabel()}, with up to {deal.freeAdultsPerChild} accompanying adults free. Unlimited play applies during that evening only; prize-winning and ticket-dispensing arcade machines are excluded.</p>
-      <p>Up to 8 child tickets per booking. Tickets are for your chosen evening only.</p>
+      <p>Christmas pictures are illustrative; meals, gifts and decorations may vary.</p>
+      <p>Each family package includes two accompanying adults free per booking. Every paying child receives all eight experiences, including their own gift, arcade card, hot children’s meal and fruit drink.</p>
+      <p>Tickets cover one chosen evening, {winterTimesLabel()}. Unlimited arcade play is on selected machines only; prize-winning and ticket-dispensing machines are excluded. Best-dressed competition entry is included; a prize is awarded to the winner, not every child.</p>
     </div>
   </article>
-);
+  );
+};
 
 export default WinterWonderland;
