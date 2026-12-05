@@ -81,7 +81,7 @@ const WinterWonderland = () => {
       <WinterBooking familyChildren={selectedChildren} />
     </section>
 
-    <section className="winter-giveaway winter-deal-section" aria-labelledby="winter-giveaway-title">
+    <section id="winter-giveaway" className="winter-giveaway winter-deal-section scroll-mt-20" aria-labelledby="winter-giveaway-title">
       <p className="winter-giveaway-kicker">🎁 CHRISTMAS GIVEAWAY 🎁</p>
       <h2 id="winter-giveaway-title">WIN THE ULTIMATE FAMILY CHRISTMAS EXPERIENCE!</h2>
       <p className="winter-giveaway-value">Worth £119.96 — Yours completely FREE!</p>

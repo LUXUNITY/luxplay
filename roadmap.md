@@ -43,3 +43,4 @@
 - [x] Set giveaway deadline to 15 December 2026 at 3pm UK time and show its fixed countdown in preview.
 - [x] Add winner announcement date of 16 December 2026 at 3pm UK time to the giveaway preview.
 - Deferred until owner requests activation: verified giveaway entries, prize capacity reservation and referral payments.
+- [x] Add a condensed festive giveaway teaser to the homepage linking directly to giveaway details; phone/desktop rendering and navigation verified, entries closed and nothing published.
