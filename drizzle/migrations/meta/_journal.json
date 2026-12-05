@@ -36,6 +36,13 @@
       "when": 1796059311741,
       "tag": "0004_winter_wonderland_capacity",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796501621940,
+      "tag": "0005_create_giveaway_entries",
+      "breakpoints": true
     }
   ]
 }

@@ -17,6 +17,7 @@ import { WINTER_WONDERLAND_VISIBLE } from "@/lib/publicPromotions";
 
 const NotFound = lazy(() => import("./pages/NotFound"));
 const RememberingSteve = lazy(() => import("./pages/RememberingSteve"));
+const GiveawayEntry = lazy(() => import("./pages/GiveawayEntry"));
 const OfferPage = lazy(() => import("./pages/OfferPage"));
 const Memberships = lazy(() => import("./pages/Memberships"));
 const PaymentSuccess = lazy(() => import("./pages/PaymentSuccess"));
@@ -64,6 +65,7 @@ const App = () => (
               <Route path="/" element={<><RouteHead title="LUXPLAY — Family Entertainment Centre in Bournemouth" description="LUXPLAY in Boscombe, Bournemouth: 60+ arcade games, 3-level soft play, baby soft play, prize redemption and Cafè Lux. Book soft play or buy credits online." path="/" /><Index /></>} />
               <Route path="/halloween" element={<Navigate to="/christmas" replace />} />
               <Route path="/christmas" element={WINTER_WONDERLAND_VISIBLE ? <><RouteHead title="LuxPlay Winter Wonderland — Christmas Offer Preview" description="Proposed Winter Wonderland evenings, 19–23 December, 4–8pm: £29.99 per child with two adults free, play, Christmas crafts and a welcome gift. Tickets not yet on sale." path="/christmas" noindex /><OfferPage offer="christmas" /></> : <Navigate to="/" replace />} />
+              <Route path="/christmas/giveaway" element={WINTER_WONDERLAND_VISIBLE ? <><RouteHead title="Win a Free Family Christmas — LuxPlay Giveaway" description="Enter free to win £119.96 in Winter Wonderland tickets at LuxPlay: 4 kids + 2 adults, unlimited soft play and arcade, gifts and meals." path="/christmas/giveaway" /><GiveawayEntry /></> : <Navigate to="/" replace />} />
               <Route path="/softplay" element={<><RouteHead title="Book Soft Play — LUXPLAY" description="Book two-hour soft play sessions for big kids and under-3s at LuxPlay Bournemouth. Adults go free." path="/softplay" /><OfferPage offer="softplay" /></>} />
               <Route path="/arcade-credits" element={<><RouteHead title="Buy Arcade Credits — LUXPLAY" description="Choose your LuxPlay arcade credits and buy online for your next visit to Bournemouth." path="/arcade-credits" /><OfferPage offer="credits" /></>} />
               <Route path="/about" element={<><RouteHead title="Explore LuxPlay — Our Venue & Team" description="Explore the LuxPlay arcade, soft play, prizes and café, and meet the team in Bournemouth." path="/about" /><OfferPage offer="about" /></>} />

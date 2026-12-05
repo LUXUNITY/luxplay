@@ -24,3 +24,5 @@
 - Send booking-change notices through the existing admin-password-protected action and transactional email queue, looking up the recipient from the booking rather than accepting an arbitrary address, so notices preserve booking records and delivery tracking.- Memberships bill through Square subscription payment links; pass status is re-checked with Square on member actions and staff scans (no webhooks), with rules in `supabase/functions/_shared/membership-rules.ts` shared by functions and tests so billing, grace and booking limits cannot drift.
 
 - Share venue opening-hour display and page search specifications through `src/lib/openingHours.ts`; test the static HTML specification against it to prevent conflicting hours while leaving session schedules independent.
+
+- Winter giveaway entries go through the `giveaway-enter` function into `giveaway_entries` (one per email, closing time mirrored from `winterGiveaway.closesAt`); only entrants who ticked consent may be emailed marketing, so the mailing list stays lawful.

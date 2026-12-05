@@ -178,6 +178,37 @@ export type Database = {
         }
         Relationships: []
       }
+      giveaway_entries: {
+        Row: {
+          created_at: string
+          email: string
+          giveaway: string
+          id: string
+          marketing_consent: boolean
+          parent_name: string
+          phone: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          giveaway?: string
+          id?: string
+          marketing_consent?: boolean
+          parent_name: string
+          phone?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          giveaway?: string
+          id?: string
+          marketing_consent?: boolean
+          parent_name?: string
+          phone?: string | null
+        }
+        Relationships: []
+      }
       loyalty_redemptions: {
         Row: {
           booking_code: string

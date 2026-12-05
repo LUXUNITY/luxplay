@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import campaignScene from "@/assets/giveaway-campaign-kids.jpg";
@@ -31,7 +32,7 @@ export default function WinterGiveawayTeaser() {
       </h2>
     </div>
     <div className="gxc-foot">
-      <Button disabled className="gxc-enter"><span>🎁 ENTER FOR FREE 🎁</span></Button>
+      <Button asChild className="gxc-enter"><Link to="/christmas/giveaway"><span>🎁 ENTER FOR FREE 🎁</span></Link></Button>
       <WinterCountdown target={winterGiveaway.closesAt} label="Closes in" />
       <div id="winter-referral" className="gxc-refer scroll-mt-20">
         <p>REFER A FRIEND — <strong>THEY GET 50% OFF!</strong></p>
@@ -39,7 +40,7 @@ export default function WinterGiveawayTeaser() {
       </div>
       <details className="gxc-tcs">
         <summary>T&amp;Cs</summary>
-        <p>Entries not open yet. No purchase necessary. One entry per person; email verification required. Closes {winterGiveaway.closingLabel}; winner announced {winterGiveaway.winnerAnnouncementLabel}. Arcade on selected machines. Friend 50% discount: giveaway winner only, one friend, not combined with other offers, no self-referrals — coming soon. Artwork based on real LuxPlay photos; children, presents and food added for illustration.</p>
+        <p>No purchase necessary. One entry per email. Closes {winterGiveaway.closingLabel}; winner announced {winterGiveaway.winnerAnnouncementLabel}. Arcade on selected machines. Friend 50% discount: giveaway winner only, one friend, not combined with other offers, no self-referrals — coming soon. Artwork based on real LuxPlay photos; children, presents and food added for illustration.</p>
       </details>
     </div>
   </section>;
