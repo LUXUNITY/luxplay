@@ -1,17 +1,14 @@
 import { useState } from "react";
 import { Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import softPlayFestive from "@/assets/winter-softplay-festive.jpg";
-import arcadeFestive from "@/assets/winter-arcade-festive.jpg";
-import toyPresents from "@/assets/giveaway-toy-presents.png";
-import nuggetsChips from "@/assets/giveaway-nuggets-chips.png";
+import campaignScene from "@/assets/giveaway-campaign-scene.jpg";
 import { winterGiveaway } from "@/lib/winterFamilyPackages";
 import WinterCountdown from "@/components/WinterCountdown";
 import "./WinterGiveawayAd.css";
 
 const SHARE_URL = "https://luxplay.uk/christmas#winter-giveaway";
 
-/** One compact toy-shop style Christmas advert: giveaway + winner's friend offer. Entries and codes stay inactive until go-live. */
+/** One cinematic Christmas campaign: giveaway + winner's friend offer. Entries and friend codes stay inactive until go-live. */
 export default function WinterGiveawayTeaser() {
   const [shared, setShared] = useState(false);
   const share = async () => {
@@ -20,29 +17,33 @@ export default function WinterGiveawayTeaser() {
       else { await navigator.clipboard.writeText(SHARE_URL); setShared(true); }
     } catch { /* share cancelled */ }
   };
-  return <section id="winter-giveaway" className="gxa scroll-mt-20" aria-labelledby="gxa-title">
-    <div className="gxa-deco" aria-hidden="true">{["⭐","❄️","🎄","✨","❄️","⭐","🎁","✨","❄️","⭐"].map((c, i) => <span key={i}>{c}</span>)}</div>
-    <h2 id="gxa-title" className="gxa-title">
-      <span className="gxa-win">WIN!</span>
-      <span className="gxa-worth"><b>£119.96</b> WORTH OF FUN</span>
-      <span className="gxa-free">ABSOLUTELY FREE!</span>
-    </h2>
-    <p className="gxa-family">4 Kids + 2 Adults</p>
-    <ul className="gxa-prizes" aria-label="The prize">
-      <li className="gxa-blob gxa-b1"><img src={softPlayFestive} alt="LuxPlay soft play decorated for Christmas" loading="lazy" /><span>Unlimited Play</span></li>
-      <li className="gxa-blob gxa-b2"><img src={arcadeFestive} alt="LuxPlay illuminated arcade machines" loading="lazy" /><span>Unlimited Arcade</span></li>
-      <li className="gxa-blob gxa-b3 gxa-cut"><img src={toyPresents} alt="Four open presents full of toys" loading="lazy" /><span>4 Gifts</span></li>
-      <li className="gxa-blob gxa-b4 gxa-cut"><img src={nuggetsChips} alt="Chicken nuggets, chips and fruit drinks" loading="lazy" /><span>4 Meals + Drinks</span></li>
-    </ul>
-    <Button disabled className="gxa-enter">ENTER FOR FREE!</Button>
-    <WinterCountdown target={winterGiveaway.closesAt} label="⏰" />
-    <div id="winter-referral" className="gxa-refer scroll-mt-20">
-      <p><span>REFER A FRIEND!</span><strong>THEY GET 50% OFF!</strong></p>
-      <button type="button" className="gxa-share" onClick={share}><Share2 aria-hidden="true" />{shared ? "Copied!" : "Share"}</button>
+  return <section id="winter-giveaway" className="gxc scroll-mt-20" aria-labelledby="gxc-title">
+    <div className="gxc-art">
+      <img className="gxc-scene" src={campaignScene} alt="LuxPlay at Christmas: arcade machines, soft play, presents full of toys, nuggets, chips and fruit drinks" width={1024} height={1536} loading="lazy" />
+      <h2 id="gxc-title" className="gxc-title">
+        <span className="gxc-win">WIN</span>
+        <span className="gxc-price">£119.96</span>
+        <span className="gxc-worth">WORTH OF CHRISTMAS FUN!</span>
+        <span className="gxc-free">ABSOLUTELY FREE!</span>
+      </h2>
     </div>
-    <details className="gxa-tcs">
-      <summary>T&amp;Cs</summary>
-      <p>Entries not open yet. No purchase necessary. One entry per person; email verification required. Closes {winterGiveaway.closingLabel}; winner announced {winterGiveaway.winnerAnnouncementLabel}. Arcade on selected machines. Friend 50% discount: winner only, one friend, not combined with other offers, no self-referrals — coming soon. Gift and meal pictures illustrative.</p>
-    </details>
+    <div className="gxc-foot">
+      <ul className="gxc-prize" aria-label="The prize">
+        <li>4 Kids + 2 Adults</li>
+        <li>Unlimited Soft Play &amp; Arcade</li>
+        <li>4 Christmas Gifts</li>
+        <li>4 Meals + 4 Drinks</li>
+      </ul>
+      <Button disabled className="gxc-enter">ENTER FOR FREE</Button>
+      <WinterCountdown target={winterGiveaway.closesAt} label="Closes in" />
+      <div id="winter-referral" className="gxc-refer scroll-mt-20">
+        <p>REFER A FRIEND — <strong>THEY GET 50% OFF!</strong></p>
+        <button type="button" className="gxc-share" onClick={share}><Share2 aria-hidden="true" />{shared ? "Copied" : "Share"}</button>
+      </div>
+      <details className="gxc-tcs">
+        <summary>T&amp;Cs</summary>
+        <p>Entries not open yet. No purchase necessary. One entry per person; email verification required. Closes {winterGiveaway.closingLabel}; winner announced {winterGiveaway.winnerAnnouncementLabel}. Arcade on selected machines. Friend 50% discount: giveaway winner only, one friend, not combined with other offers, no self-referrals — coming soon. Artwork illustrative.</p>
+      </details>
+    </div>
   </section>;
 }
