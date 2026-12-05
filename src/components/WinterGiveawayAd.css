@@ -119,3 +119,4 @@
 .family-website .gxc .gxc-enter { padding: 26px 12px !important; font-size: clamp(32px, 10vw, 46px) !important; border-radius: 28px !important; }
 .gxc-refer-tag { display: block; margin-bottom: 2px; font-size: 11px; letter-spacing: .12em; color: hsl(var(--gx-gold)); }
 .gxc-refer small { display: block; margin-top: 3px; font-size: 11px; font-weight: 700; opacity: .85; }
+.gxc-refer-big { display: block; margin: 2px 0 4px; font-size: clamp(30px, 9vw, 44px); line-height: 1; color: hsl(var(--gx-gold)); text-shadow: 0 3px 0 hsl(354 70% 22%), 0 0 16px hsl(var(--gx-gold) / .6); }
