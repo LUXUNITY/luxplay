@@ -428,3 +428,27 @@
 @keyframes wwStripFlow { to { background-position: 300% 0; } }
 @keyframes wwPulse { 50% { transform: rotate(-3deg) scale(1.1); } }
 @media (prefers-reduced-motion: reduce) { .winter-strip, .winter-strip-kicker, .winter-strip-title > span { animation: none; } }
+
+/* Strip v2: candy letters, candy-cane edges, twinkling snow (style only) */
+.winter-strip { padding: 14px 6px 12px; border-block: 0; background-color: #FF5FA8; }
+.winter-strip::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(135deg, #fff 0 10px, #E8174A 10px 20px) top / 100% 7px no-repeat,
+    repeating-linear-gradient(135deg, #fff 0 10px, #E8174A 10px 20px) bottom / 100% 7px no-repeat,
+    radial-gradient(circle, #fff 0 2px, transparent 3px) 0 0 / 34px 30px,
+    radial-gradient(circle, #ffffffaa 0 1.5px, transparent 2.5px) 17px 15px / 34px 30px;
+  animation: wwSnowDrift 4s linear infinite; }
+.winter-strip-arrow { display: none; }
+.winter-strip-text { position: relative; z-index: 1; }
+.winter-strip-title { font-size: clamp(26px, 8.6vw, 48px); }
+.winter-strip-title > span { -webkit-text-stroke: .06em #2A1240; text-shadow: .05em .05em 0 #fff, .1em .1em 0 #2A1240, 0 0 .4em #fff; }
+.winter-strip-title > span:nth-child(4n+1) { color: #FFE45C; }
+.winter-strip-title > span:nth-child(4n+2) { color: #5CCBFF; }
+.winter-strip-title > span:nth-child(4n+3) { color: #6CF0A6; }
+.winter-strip-title > span:nth-child(4n) { color: #FF8BC4; }
+.winter-strip-kicker { font-size: clamp(13px, 4vw, 17px); box-shadow: 0 0 0 2px #FFE45C, 0 0 14px #FFE45C; }
+.winter-strip-sub { font-size: clamp(11px, 3.4vw, 15px); box-shadow: 0 3px 0 #2A1240; animation: wwPulseSub 1.2s ease-in-out infinite; }
+@keyframes wwSnowDrift { to { background-position: top, bottom, 0 30px, 17px 45px; } }
+@keyframes wwPulseSub { 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .winter-strip::before, .winter-strip-sub { animation: none; } }
+.winter-strip-title { font-size: clamp(22px, 7.4vw, 48px); letter-spacing: -.01em; }
