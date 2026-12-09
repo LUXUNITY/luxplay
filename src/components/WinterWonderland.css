@@ -380,3 +380,28 @@
 @media (prefers-reduced-motion: reduce) { .family-website .winter-book-night { animation: none; } }
 .family-website .winter-book-box .winter-book-label, .family-website .winter-book-box .winter-book-adults, .family-website .winter-book-box .winter-book-count span { color: #2A1240; }
 .family-website .winter-book-box .winter-book-details { border-top-color: #FF5FA8; }
+
+/* Candy title refresh (style only) */
+.family-website .winter-deal-brand .winter-brand-letter { font-family: Montserrat, sans-serif; font-weight: 900; display: inline-block; animation: wwHop 1.8s ease-in-out infinite; text-shadow: 3px 3px 0 #2A1240; }
+.family-website .winter-deal-brand .winter-brand-letter:nth-child(4n+1) { color: #FF8BC4; }
+.family-website .winter-deal-brand .winter-brand-letter:nth-child(4n+2) { color: #7FD8FF; animation-delay: .15s; }
+.family-website .winter-deal-brand .winter-brand-letter:nth-child(4n+3) { color: #FFE45C; animation-delay: .3s; }
+.family-website .winter-deal-brand .winter-brand-letter:nth-child(4n+4) { color: #8BF2B8; animation-delay: .45s; }
+.family-website .winter-magic-sparkles i { display: inline-block; font-style: normal; font-size: 1.3em; animation: wwTwinkle 1.4s ease-in-out infinite; }
+.family-website .winter-magic-sparkles i:nth-child(even) { animation-delay: .7s; }
+.family-website .winter-magic-winter > span, .family-website .winter-magic-wonder > span, .family-website .winter-magic-wonder > span:nth-child(even) {
+  font-family: Montserrat, sans-serif; font-weight: 900; display: inline-block; -webkit-text-fill-color: currentColor; background: none; filter: none;
+  -webkit-text-stroke: .04em #2A1240; paint-order: stroke fill;
+  text-shadow: .05em .05em 0 #fff, .1em .1em 0 #2A1240, 0 0 .4em currentColor;
+  animation: wwHop 2s ease-in-out infinite;
+}
+.family-website .winter-magic-winter > span:nth-child(3n+1), .family-website .winter-magic-wonder > span:nth-child(4n+1) { color: #FF5FA8; }
+.family-website .winter-magic-winter > span:nth-child(3n+2), .family-website .winter-magic-wonder > span:nth-child(4n+2) { color: #5CCBFF; animation-delay: .2s; }
+.family-website .winter-magic-winter > span:nth-child(3n+3), .family-website .winter-magic-wonder > span:nth-child(4n+3) { color: #FFE45C; animation-delay: .4s; }
+.family-website .winter-magic-wonder > span:nth-child(4n+4) { color: #6CF0A6; animation-delay: .6s; }
+.family-website .winter-magic-winter > span:nth-child(odd) { rotate: -6deg; }
+.family-website .winter-magic-winter > span:nth-child(even) { rotate: 5deg; }
+.family-website .winter-magic-wonder { background: linear-gradient(135deg, #FFE1F0, #E3F6FF 50%, #E6FFF1); border: .07em solid #FF5FA8; box-shadow: 0 0 0 .06em #FFE45C, 0 .12em 0 #2A1240, 0 0 30px #FF5FA880; border-radius: .5em; }
+@keyframes wwHop { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-.08em); } }
+@keyframes wwTwinkle { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35) rotate(15deg); opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .family-website .winter-brand-letter, .family-website .winter-magic-sparkles i, .family-website .winter-magic-winter > span, .family-website .winter-magic-wonder > span { animation: none; } }
