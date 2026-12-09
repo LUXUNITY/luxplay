@@ -542,3 +542,20 @@
 @keyframes wwKidHop { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-3px) rotate(2deg); } }
 @media (max-width: 520px) { .winter-strip-title { font-size: clamp(28px, 9.6vw, 44px); padding: .1em .3em .14em; } }
 @media (prefers-reduced-motion: reduce) { .winter-strip-title > span { animation: none !important; } }
+/* Cute & exciting strip title (style only) */
+.family-website .winter-strip-title, .family-website .winter-strip-title > span { font-family: 'Cherry Bomb One', 'Montserrat', sans-serif !important; font-weight: 400 !important; text-transform: none !important; }
+.winter-strip-title { font-size: clamp(32px, 10.5vw, 64px); line-height: 1.1; padding: .08em .45em .12em; border-radius: 999px;
+  background: radial-gradient(circle at 15% 30%, #fff 0 1.8px, transparent 2.8px) 0 0/28px 28px, radial-gradient(circle at 70% 70%, #FFE9F4 0 1.4px, transparent 2.4px) 0 0/40px 40px, linear-gradient(160deg, #FF6FB5, #E8243F 60%, #C8102E);
+  box-shadow: 0 0 0 3px #fff, 0 0 0 7px #FFD54A, 0 6px 0 7px #8E0C24, 0 0 30px #FF8BC4; }
+.winter-strip-title > span, .winter-strip-title > span:nth-child(n), .winter-strip-title > span:nth-child(odd) {
+  color: #fff; -webkit-text-fill-color: currentColor; letter-spacing: .01em;
+  text-shadow: 0 .045em 0 #FFB3D9, 0 .09em 0 #8E0C24, 0 0 .35em #fff9, 0 0 .7em #FFD54A;
+  animation: wwCuteBounce 1.4s cubic-bezier(.4,1.6,.6,1) infinite; }
+.winter-strip-title > span:nth-child(even) { color: #FFF3B0; }
+.winter-strip-title > span:nth-child(3n) { animation-delay: -.35s; } .winter-strip-title > span:nth-child(3n+1) { animation-delay: -.7s; }
+@keyframes wwCuteBounce { 0%,100% { transform: translateY(0) rotate(-3deg) scale(1); } 40% { transform: translateY(-5px) rotate(3deg) scale(1.1); } }
+@media (max-width: 520px) { .winter-strip-title { font-size: clamp(30px, 10vw, 46px); padding: .08em .32em .12em; } }
+@media (prefers-reduced-motion: reduce) { .winter-strip-title > span { animation: none !important; } }
+.winter-strip-title > span, .winter-strip-title > span:nth-child(n), .winter-strip-title > span:nth-child(odd) {
+  text-shadow: 1.5px 1.5px 0 #8E0C24, -1.5px -1.5px 0 #8E0C24, 1.5px -1.5px 0 #8E0C24, -1.5px 1.5px 0 #8E0C24, 0 .07em 0 #FF8BC4, 0 .12em 0 #5A0716, 0 0 .5em #FFE27A; }
+.winter-strip-title > span:nth-child(even) { color: #FFE45C; }
