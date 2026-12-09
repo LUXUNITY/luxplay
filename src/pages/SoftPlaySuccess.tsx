@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
+import { winterBookingLabel } from "../../supabase/functions/_shared/winter-rules";
 import BookingQr from "@/components/BookingQr";
 
 interface Booking {
@@ -126,7 +127,7 @@ const SoftPlaySuccess = () => {
             </p>
             <p className="font-body text-white/40 text-sm mb-6 flex items-center justify-center gap-2">
               <Clock className="w-4 h-4" />
-              {SESSION_LABELS[booking.session_time] || booking.session_time} —{" "}
+              {winterBookingLabel(booking) || SESSION_LABELS[booking.session_time] || booking.session_time} —{" "}
               {new Date(booking.session_date).toLocaleDateString("en-GB", {
                 weekday: "long", day: "numeric", month: "long",
               })}

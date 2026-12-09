@@ -1,11 +1,9 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { createClient } from "npm:@supabase/supabase-js@2.100.1";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-};
+import { corsHeaders as sdkCors } from "npm:@supabase/supabase-js@2.100.1/cors";
+const corsHeaders = { ...sdkCors, "Access-Control-Allow-Headers": `${sdkCors["Access-Control-Allow-Headers"]}, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version` };
+import { winterCharge } from "../_shared/winter-rules.ts";
 
 // Winter Wonderland — 4PM–8PM, £29.99 per child, 75 tickets per night.
 // Mirrors src/lib/winterWonderland.ts
@@ -34,11 +32,18 @@ const ukTodayISO = () => {
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
+  if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
   try {
     const body = await req.json();
     const { sessionDate, parentName, parentPhone } = body;
     const quantity = typeof body.ticketCount === "number" && Number.isFinite(body.ticketCount)
-      ? Math.floor(body.ticketCount) : 0;
+      ? body.ticketCount : 0;
+    const familyOffer = body.familyPackage === true;
+    const friendCode = typeof body.friendCode === "string" ? body.friendCode.trim().toUpperCase() : "";
+    const parentEmail = typeof body.parentEmail === "string" ? body.parentEmail.trim().toLowerCase() : "";
+    if (familyOffer && (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(parentEmail) || parentEmail.length > 255)) return json({ error: "Please enter a valid email." }, 400);
+    if (friendCode && (!familyOffer || !/^WX[A-F0-9]{32}$/.test(friendCode))) return json({ error: "Invalid winner friend code." }, 400);
+    if (parentPhone !== undefined && (typeof parentPhone !== "string" || parentPhone.length > 40)) return json({ error: "Invalid phone number." }, 400);
 
     if (typeof sessionDate !== "string" || !EVENT_DATES.includes(sessionDate)) {
       return json({ error: "Please pick a Winter Wonderland night (19–23 December)." }, 400);
@@ -49,7 +54,7 @@ serve(async (req) => {
     if (typeof parentName !== "string" || !parentName.trim() || parentName.length > 250) {
       return json({ error: "Please enter a parent or guardian name." }, 400);
     }
-    if (quantity < 1 || quantity > MAX_PER_BOOKING) {
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > (familyOffer ? 4 : MAX_PER_BOOKING)) {
       return json({ error: `Choose between 1 and ${MAX_PER_BOOKING} tickets.` }, 400);
     }
 
@@ -57,31 +62,19 @@ serve(async (req) => {
       Deno.env.get("SUPABASE_URL") ?? "",
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
     );
-    // Retry the capacity check a few times — short backend blips must not
-    // stop customers paying. If it still can't be read, let the sale through
-    // (the database trigger enforces the hard 75 cap when the ticket is saved).
-    let count: number | null = null;
-    for (let attempt = 0; attempt < 3 && count === null; attempt++) {
-      const res = await supabase
-        .from("soft_play_bookings")
-        .select("id", { count: "exact", head: true })
-        .eq("session_date", sessionDate)
-        .eq("session_time", EVENT_SESSION);
-      if (!res.error) count = res.count ?? 0;
-      else {
-        console.error(`Winter capacity check failed (attempt ${attempt + 1}):`, res.error);
-        await new Promise((r) => setTimeout(r, 600 * (attempt + 1)));
-      }
+    const { data: availability, error: capacityError } = await supabase.rpc("winter_availability");
+    const capacity = availability?.find((r: { session_date: string }) => r.session_date === sessionDate);
+    if (capacityError || !capacity) return json({ error: "We could not check remaining tickets. Please try again." }, 503);
+    const left = Number(capacity.remaining);
+    if (left < quantity) return json({ error: "SESSION_FULL", message: `Only ${left} tickets left. Please choose another night.` }, 409);
+    let referralKey: string | undefined;
+    if (friendCode) {
+      const { data: reserved, error } = await supabase.rpc("reserve_winter_friend", { p_code: friendCode, p_email: parentEmail, p_date: sessionDate, p_children: quantity });
+      if (error) return json({ error: error.message }, 400);
+      if (reserved?.url) return json({ url: reserved.url });
+      referralKey = reserved?.key;
     }
-    const left = MAX_CAPACITY - (count ?? 0);
-    if (count !== null && left < quantity) {
-      return json({
-        error: "SESSION_FULL",
-        message: left <= 0
-          ? "Sorry — this night is SOLD OUT! 🎄 Try another night."
-          : `Only ${left} ticket${left === 1 ? "" : "s"} left for this night!`,
-      }, 409);
-    }
+    const total = familyOffer ? winterCharge(quantity, !!friendCode) : PRICE_PENCE * quantity;
 
     const accessToken = Deno.env.get("SQUARE_ACCESS_TOKEN");
     const locationId = Deno.env.get("SQUARE_LOCATION_ID");
@@ -99,13 +92,13 @@ serve(async (req) => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        idempotency_key: crypto.randomUUID(),
+        idempotency_key: referralKey || crypto.randomUUID(),
         order: {
           location_id: locationId,
           line_items: [{
-            name: `🎄 Winter Wonderland — ${nightLabel} 4PM–8PM — child ticket (2 adults free)`,
-            quantity: String(quantity),
-            base_price_money: { amount: PRICE_PENCE, currency: "GBP" },
+            name: familyOffer ? `Winter Wonderland — ${nightLabel} 3PM–7PM — ${quantity} children + 2 adults${friendCode ? " — friend 50% off" : ""}` : `Winter Wonderland — ${nightLabel} 4PM–8PM — child ticket (2 adults free)`,
+            quantity: familyOffer ? "1" : String(quantity),
+            base_price_money: { amount: familyOffer ? total : PRICE_PENCE, currency: "GBP" },
           }],
           metadata: {
             type: "softplay",
@@ -113,6 +106,7 @@ serve(async (req) => {
             sessionTime: EVENT_SESSION,
             sessionDate,
             childCount: String(quantity),
+            ...(familyOffer ? { familyOffer: "2026-v2", parentEmail, adults: "2", ...(friendCode ? { friendCode } : {}) } : {}),
             parentName: parentName.trim().slice(0, 250),
             ...(typeof parentPhone === "string" && parentPhone.trim()
               ? { parentPhone: parentPhone.trim().slice(0, 250) } : {}),
@@ -129,7 +123,13 @@ serve(async (req) => {
       console.error("Square winter checkout error:", JSON.stringify(result));
       return json({ error: result.errors?.[0]?.detail || "Checkout failed" }, 500);
     }
-    return json({ url: result.payment_link?.url });
+    const url = result.payment_link?.url;
+    if (!url || !result.payment_link?.order_id) return json({ error: "Checkout could not start." }, 502);
+    if (friendCode) {
+      const { error } = await supabase.from("winter_giveaway_state").update({ friend_order_id: result.payment_link.order_id, friend_payment_url: url }).eq("id", 1).eq("friend_code", friendCode);
+      if (error) return json({ error: "Could not save friend checkout. Please retry." }, 503);
+    }
+    return json({ url });
   } catch (error) {
     return json({ error: (error as Error).message }, 500);
   }

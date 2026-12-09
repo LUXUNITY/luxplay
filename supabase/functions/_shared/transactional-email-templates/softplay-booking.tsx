@@ -19,6 +19,8 @@ interface SoftPlayBookingProps {
 
 const SoftPlayBookingEmail = ({ childCount, parentName, sessionTime, sessionDate, bookingCode, bookingCodes, totalAmount }: SoftPlayBookingProps) => {
   const count = childCount ?? (bookingCodes ? bookingCodes.length : 1)
+  const isWinter = (sessionTime || '').includes('Winter Wonderland')
+  const isWinterFamily = isWinter && (sessionTime || '').startsWith('3PM')
   const isHalloween = (sessionTime || '').includes('Halloween')
   const name = (parentName || '').replace(/^\[[^\]]+\]\s*/, '')
   const codes = bookingCodes && bookingCodes.length > 0
@@ -38,7 +40,11 @@ const SoftPlayBookingEmail = ({ childCount, parentName, sessionTime, sessionDate
 
         <Text style={text}>
           {name ? `Hi ${name}, ` : ''}
-          {isHalloween
+          {isWinterFamily
+            ? `your ${count} Winter Wonderland child ticket${count > 1 ? 's are' : ' is'} confirmed, with two adults free per booking. Every child receives selected-machine unlimited arcade play, unlimited soft play, their own gift, hot meal and fruit drink, plus all Winter Wonderland activities!`
+            : isWinter
+            ? `your ${count} Winter Wonderland ticket${count > 1 ? 's are' : ' is'} confirmed. Your original ticket terms are unchanged.`
+            : isHalloween
             ? `your ${count} ticket${count > 1 ? 's are' : ' is'} booked for the Halloween Spooktacular! 🎃 Unlimited free play arcade + spooky soft play, 4PM–9PM. Fancy dress is a must — no costume, no entry!`
             : count > 1
             ? `your ${count} children are booked in for soft play!`
@@ -46,7 +52,7 @@ const SoftPlayBookingEmail = ({ childCount, parentName, sessionTime, sessionDate
         </Text>
 
         <Section style={detailsBox}>
-          <Text style={detailLabel}>{isHalloween ? 'NUMBER OF TICKETS' : 'NUMBER OF CHILDREN'}</Text>
+          <Text style={detailLabel}>{isHalloween || isWinter ? 'NUMBER OF TICKETS' : 'NUMBER OF CHILDREN'}</Text>
           <Text style={detailValue}>{count}</Text>
         </Section>
 
@@ -58,7 +64,7 @@ const SoftPlayBookingEmail = ({ childCount, parentName, sessionTime, sessionDate
         {codes.length > 0 ? codes.map((c, i) => (
           <Section key={c} style={codeBox}>
             <Text style={codeLabel}>
-              {codes.length > 1 ? `${isHalloween ? 'TICKET' : 'CHILD'} ${i + 1} — SCAN AT THE DOOR` : 'SCAN AT THE DOOR'}
+              {codes.length > 1 ? `${isHalloween || isWinter ? 'TICKET' : 'CHILD'} ${i + 1} — SCAN AT THE DOOR` : 'SCAN AT THE DOOR'}
             </Text>
             <Img
               src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=10&data=${encodeURIComponent(c)}`}
@@ -86,12 +92,12 @@ const SoftPlayBookingEmail = ({ childCount, parentName, sessionTime, sessionDate
         <Hr style={hr} />
 
         <Text style={smallText}>📍 Unit 7, Sovereign Centre, Boscombe, Bournemouth, BH1 4SX</Text>
-        <Text style={smallText}>👶 Max 40 children per session</Text>
+        <Text style={smallText}>{isWinter ? '75 child places per Winter Wonderland date' : isHalloween ? '100 child places per Halloween night' : 'Max 40 children per session'}</Text>
 
         <Hr style={hr} />
 
         <Text style={footer}>
-          Save this email — you'll need the booking code when you arrive. See you on opening day!
+          Save this email — you'll need the booking code when you arrive. See you at LuxPlay!
         </Text>
 
         <Text style={footerBrand}>The {SITE_NAME} Team</Text>
@@ -105,6 +111,7 @@ export const template = {
   component: SoftPlayBookingEmail,
   subject: (data: Record<string, any>) => {
     const c = data.childCount ?? (Array.isArray(data.bookingCodes) ? data.bookingCodes.length : 1)
+    if ((data.sessionTime || '').includes('Winter Wonderland')) return `Winter Wonderland Tickets Confirmed — ${c} ${c === 1 ? 'child' : 'children'}`
     return `Soft Play Booking Confirmed — ${c} ${c === 1 ? 'child' : 'children'}`
   },
   displayName: 'Soft play booking',

@@ -7,6 +7,8 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
+import { allocateWinterPayment, winterBookingLabel, winterCharge } from "../_shared/winter-rules.ts";
+
 const SQUARE_BASE = "https://connect.squareup.com";
 const SQUARE_VERSION = "2024-12-18";
 
@@ -46,7 +48,7 @@ async function queueBookingEmails(supabase: any, rows: any[], sessionId: string)
   const bookingCodes = rows.map((entry) => entry.booking_code);
   const childCount = rows.length;
   const totalAmount = rows.reduce((sum, entry) => sum + (entry.amount_paid || 0), 0);
-  const sessionTime = SESSION_LABELS[primary.session_time] || primary.session_time;
+  const sessionTime = winterBookingLabel(primary) || SESSION_LABELS[primary.session_time] || primary.session_time;
   const sessionDate = formatSessionDate(primary.session_date);
 
   const customerEmail = await supabase.functions.invoke("send-transactional-email", {
@@ -254,10 +256,24 @@ serve(async (req) => {
     const meta = order.metadata || {};
     const quantity = Math.max(1, parseInt(meta.childCount || "1", 10) || 1);
     const totalAmount = Number(order.total_money?.amount || 0);
+    if (meta.familyOffer === "2026-v2") {
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > 4 || meta.sessionTime !== "WINTER" || totalAmount !== winterCharge(quantity, !!meta.friendCode)) {
+        return new Response(JSON.stringify({ error: "Ticket terms could not be verified." }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      }
+      if (meta.friendCode) {
+        const { data: friend } = await supabase.from("winter_giveaway_state").select("friend_code,friend_order_id,friend_email,friend_used_at").eq("id", 1).single();
+        if (!friend || friend.friend_code !== meta.friendCode || friend.friend_order_id !== sessionId || friend.friend_email !== meta.parentEmail || friend.friend_used_at) {
+          return new Response(JSON.stringify({ error: "Friend checkout could not be verified. Contact LuxPlay with your receipt." }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+        }
+      }
+      parentEmail = meta.parentEmail;
+    }
     const perChildAmount = Math.round(totalAmount / quantity);
     const isRefreshPlay = meta.bundle === "refresh-play";
     const parentNameTagged = isRefreshPlay
       ? `[REFRESH&PLAY] ${meta.parentName || "Unknown"}`
+      : meta.familyOffer === "2026-v2"
+      ? `[WINTER FAMILY] ${meta.parentName || "Unknown"}`
       : meta.bundle === "winter"
       ? `[WINTER] ${meta.parentName || "Unknown"}`
       : meta.bundle === "halloween"
@@ -272,16 +288,15 @@ serve(async (req) => {
       parent_name: parentNameTagged,
       parent_email: parentEmail,
       parent_phone: meta.parentPhone || null,
-      amount_paid: perChildAmount || 400,
+      amount_paid: meta.familyOffer === "2026-v2" ? allocateWinterPayment(totalAmount, quantity, i) : perChildAmount || 400,
       currency: (order.total_money?.currency || "GBP").toLowerCase(),
       booking_code: generateBookingCode(),
       ...(meta.loyaltyUserId ? { user_id: meta.loyaltyUserId } : {}),
     }));
 
-    const { data: bookings, error } = await supabase
-      .from("soft_play_bookings")
-      .insert(rows)
-      .select();
+    const { data: bookings, error } = meta.familyOffer === "2026-v2"
+      ? await supabase.rpc("fulfil_winter_family", { p_order: sessionId, p_rows: rows, p_friend_code: meta.friendCode || null })
+      : await supabase.from("soft_play_bookings").insert(rows).select();
 
     if (error) {
       console.error("Failed to insert bookings:", error);

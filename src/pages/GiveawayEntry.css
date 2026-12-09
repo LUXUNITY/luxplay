@@ -26,3 +26,9 @@
 .gwe .winter-countdown { margin-top: 6px; }
 .family-website .gwe .gwe-submit { padding: 20px 12px; border-radius: 28px; border: 4px solid hsl(var(--gx-cream)); font-size: clamp(26px, 8vw, 34px); font-weight: 900; color: hsl(var(--gx-cream)); text-shadow: 0 3px 0 hsl(140 80% 16%);
   background: linear-gradient(180deg, hsl(120 90% 60%), hsl(130 85% 40%) 55%, hsl(140 80% 28%)); box-shadow: 0 0 0 4px hsl(var(--gx-gold)), 0 9px 0 4px hsl(140 80% 16%), 0 0 40px hsl(120 100% 50% / .6); }
+
+.gwe .winter-countdown-units { display: flex; justify-content: center; gap: 12px; margin-top: 8px; }
+.gwe .winter-countdown-units > span { display: grid; min-width: 44px; gap: 2px; }
+.gwe .winter-countdown-units strong { font-size: 26px; font-weight: 900; color: hsl(var(--gx-gold)); }
+.gwe .winter-countdown-units small { font-size: 10px; text-transform: uppercase; }
+.gwe .gxc-free { max-width: calc(100% - 24px); font-size: 28px; white-space: normal; letter-spacing: 0; }

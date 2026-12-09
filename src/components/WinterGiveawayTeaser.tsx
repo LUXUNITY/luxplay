@@ -9,7 +9,7 @@ import "./WinterGiveawayAd.css";
 
 const SHARE_URL = "https://luxplay.uk/christmas#winter-giveaway";
 
-/** One cinematic Christmas campaign: giveaway + winner's friend offer. Entries and friend codes stay inactive until go-live. */
+/** One cinematic Christmas campaign: giveaway + winner's friend offer. Giveaway entry and the winner-only friend offer share this campaign. */
 export default function WinterGiveawayTeaser() {
   const [shared, setShared] = useState(false);
   const share = async () => {
@@ -35,12 +35,12 @@ export default function WinterGiveawayTeaser() {
       <Button asChild className="gxc-enter"><Link to="/christmas/giveaway"><span>🎁 ENTER FOR FREE 🎁</span></Link></Button>
       <WinterCountdown target={winterGiveaway.closesAt} label="Closes in" />
       <div id="winter-referral" className="gxc-refer scroll-mt-20">
-        <p><span className="gxc-refer-tag">🏆 WINNER’S BONUS 🏆</span><span className="gxc-refer-big">REFER A FRIEND!</span><span className="gxc-refer-half"><b>50%</b> OFF</span><span className="gxc-refer-line">Win the giveaway, then treat your bestie to <strong>HALF-PRICE</strong> Winter Wonderland tickets! 🎁</span><small>Winner only · one friend · coming soon</small></p>
-        <button type="button" className="gxc-share" onClick={share}><Share2 aria-hidden="true" />{shared ? "Copied" : "Share"}</button>
+        <p><span className="gxc-refer-tag">🏆 WINNER’S BONUS 🏆</span><span className="gxc-refer-big">REFER A FRIEND!</span><span className="gxc-refer-half"><b>50%</b> OFF</span><span className="gxc-refer-line">Win the giveaway, then treat your bestie to <strong>HALF-PRICE</strong> Winter Wonderland tickets! 🎁</span><small>Winner only · refer one friend · code supplied to the winner</small></p>
+        <Button type="button" variant="ghost" className="gxc-share" onClick={share}><Share2 aria-hidden="true" />{shared ? "Copied" : "Share"}</Button>
       </div>
       <details className="gxc-tcs">
         <summary>T&amp;Cs</summary>
-        <p>No purchase necessary. One entry per email. Closes {winterGiveaway.closingLabel}; winner announced {winterGiveaway.winnerAnnouncementLabel}. Arcade on selected machines. Friend 50% discount: giveaway winner only, one friend, not combined with other offers, no self-referrals — coming soon. Artwork based on real LuxPlay photos; children, presents and food added for illustration.</p>
+        <p>No purchase necessary. One entry per email. Closes {winterGiveaway.closingLabel}; winner announced {winterGiveaway.winnerAnnouncementLabel}. Arcade on selected machines. Friend 50% discount: giveaway winner only, one friend, not combined with other offers, no self-referrals. 50% off the friend’s entire original individual-ticket total for 1–4 children; family-package savings cannot be combined. Prize: four children + two adults on {winterGiveaway.prizeDateLabel}; not cash. The winner is drawn randomly by LuxPlay and contacted by email. Artwork based on real LuxPlay photos; children, presents and food added for illustration.</p>
       </details>
     </div>
   </section>;

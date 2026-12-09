@@ -21,6 +21,8 @@ const WinterBooking = ({ familyChildren }: { familyChildren?: number }) => {
   const [night, setNight] = useState<string | null>(null);
   const [count, setCount] = useState(1);
   const [parentName, setParentName] = useState("");
+  const [parentEmail, setParentEmail] = useState("");
+  const [friendCode, setFriendCode] = useState(() => new URLSearchParams(window.location.search).get("friend") ?? "");
   const [parentPhone, setParentPhone] = useState("");
   const [loading, setLoading] = useState(false);
   const today = ukToday();
@@ -30,14 +32,13 @@ const WinterBooking = ({ familyChildren }: { familyChildren?: number }) => {
   useEffect(() => {
     let cancelled = false;
     const load = async (attempt = 0) => {
-      const { data, error } = await supabase.from("soft_play_availability")
-        .select("session_date, booked_count").eq("session_time", WINTER_SESSION).in("session_date", [...deal.dates]);
+      const { data, error } = await supabase.rpc("winter_availability");
       if (cancelled) return;
       if (error && attempt < 4) { setTimeout(() => load(attempt + 1), 1500 * (attempt + 1)); return; }
       if (error) { setBooked(null); setAvailabilityError(true); return; }
       setAvailabilityError(false);
       const c: Record<string, number> = {};
-      data?.forEach((r) => (c[r.session_date] = Number(r.booked_count) || 0));
+      data?.forEach((r) => (c[r.session_date] = deal.capacityPerNight - Number(r.remaining)));
       setBooked(c);
     };
     load();
@@ -47,17 +48,18 @@ const WinterBooking = ({ familyChildren }: { familyChildren?: number }) => {
 
   const left = (iso: string) => winterSpacesLeft(booked?.[iso] ?? 0);
   const maxForNight = night ? Math.min(WINTER_MAX_PER_BOOKING, left(night)) : WINTER_MAX_PER_BOOKING;
-  const total = familyPackage ? winterMoney(familyPackage.pricePence) : winterMoney(count * deal.childPricePence);
+  const total = familyPackage && friendCode.trim() ? winterMoney(Math.round(ticketCount * deal.childPricePence / 2)) : familyPackage ? winterMoney(familyPackage.pricePence) : winterMoney(count * deal.childPricePence);
 
   const book = async () => {
     if (familyPackage && !winterFamilyPaymentsEnabled) return;
     if (booked === null || !night || left(night) < ticketCount) { toast({ title: "Please check availability", description: "Choose a night with enough spaces for your family.", variant: "destructive" }); return; }
     if (!night) { toast({ title: "Pick your night 🎄", description: "Tap the evening you'd like to come.", variant: "destructive" }); return; }
     if (!parentName.trim()) { toast({ title: "Nearly there 🎄", description: "Add a parent or guardian name.", variant: "destructive" }); return; }
+    if (familyPackage && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(parentEmail.trim())) { toast({ title: "Please enter your email", variant: "destructive" }); return; }
     setLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke("create-winter-checkout", {
-        body: { sessionDate: night, ticketCount, parentName: parentName.trim(), parentPhone: parentPhone.trim() },
+        body: { sessionDate: night, ticketCount, parentName: parentName.trim(), parentPhone: parentPhone.trim(), parentEmail, familyPackage: !!familyPackage, friendCode: familyPackage ? friendCode.trim() : "" },
       });
       if (error) {
         let msg = error.message;
@@ -112,6 +114,11 @@ const WinterBooking = ({ familyChildren }: { familyChildren?: number }) => {
           <label className="winter-book-label">3 · Parent / guardian name
             <input value={parentName} onChange={(e) => setParentName(e.target.value)} placeholder="e.g. Sarah Johnson" autoComplete="name" maxLength={250} />
           </label>
+          {familyPackage && <><label className="winter-book-label">Email for your tickets
+            <input type="email" value={parentEmail} onChange={e => setParentEmail(e.target.value)} autoComplete="email" maxLength={255} />
+          </label><label className="winter-book-label">Winner’s friend code (optional)
+            <input value={friendCode} onChange={e => setFriendCode(e.target.value)} maxLength={34} autoComplete="off" />
+          </label>{friendCode.trim() && <p className="winter-book-hint">Valid winner’s friend code: 50% off your total individual-ticket price. Not combined with family-package savings. Confirmed at checkout.</p>}</>}
           <label className="winter-book-label">Phone (optional)
             <input type="tel" value={parentPhone} onChange={(e) => setParentPhone(e.target.value)} placeholder="e.g. 07700 900000" autoComplete="tel" maxLength={40} />
           </label>

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import PhotoSlideshow from "@/components/PhotoSlideshow";
 import WinterGiveawayTeaser from "@/components/WinterGiveawayTeaser";
 import { WINTER_WONDERLAND_VISIBLE } from "@/lib/publicPromotions";
+import { winterFamilyEvent } from "@/lib/winterFamilyPackages";
 import "@/components/WinterWonderland.css";
 import christmasScene from "@/assets/winter-christmas-scene.jpg";
 import softPlayFestive from "@/assets/winter-softplay-festive.jpg";
@@ -71,7 +72,7 @@ export default function HeroSection() {
           <span className="home-xmas-photos" aria-hidden="true">
             {xmasShowcase.map(([src, icon, big, t]) => <span key={t}><img src={src} alt="" /><i>{icon}</i><b><strong>{big}</strong>{t}</b></span>)}
           </span>
-          <span className="home-xmas-when">🎄 19–23 December · 4–8pm</span>
+          <span className="home-xmas-when">🎄 19–23 December · {winterFamilyEvent.timesLabel}</span>
           <span className="home-xmas-cta"><span>BOOK YOUR NIGHT 🎟️</span><small>Only 75 tickets a night</small></span>
         </Link>}
         {tiles.map(t => <Button key={t.href} asChild variant="secondary" className={`home-offer-button relative flex h-auto min-h-40 flex-col justify-center gap-2 whitespace-normal rounded-lg p-4 text-ink ${t.cls}`}>

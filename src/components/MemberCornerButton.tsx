@@ -2,7 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 
 // Small floating shortcut so members can always sign in / open their pass.
-const HIDDEN = ["/app", "/admin", "/auth", "/my-membership", "/reset-password", "/remembering-steve"];
+const HIDDEN = ["/app", "/admin", "/auth", "/my-membership", "/reset-password", "/remembering-steve", "/christmas"];
 
 export default function MemberCornerButton() {
   const { pathname } = useLocation();

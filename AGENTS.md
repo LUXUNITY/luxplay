@@ -1,8 +1,8 @@
 ## Presentation
-- Keep the draft Winter family-package catalog separate from live per-ticket checkout until package payments are explicitly enabled; existing paid tickets retain their issued terms.
-- Keep revised Winter preview hours and fixed countdown targets in the draft catalog; giveaway entry stays closed until verified entry handling, deadlines and prize capacity are configured, so previews never collect undelivered entries or imply active discounts.
+- Keep versioned Winter family terms distinct from legacy per-ticket orders; checkout metadata and booking tags preserve issued tickets when offers change.
+- Keep fixed Winter countdown targets and versioned terms in the catalog; prize reservations reduce public availability and the hard save-time cap, without fabricating paid bookings.
 - Use the shared public-promotion visibility switch for the Winter homepage feature, strip and offer route; hiding an offer must preserve its source, paid tickets, staff checks and event closures for safe restoration.
-- Keep the compact homepage giveaway teaser under the same Winter visibility switch and link to the offer-page giveaway anchor; never imply entries are open while the giveaway remains preview-only.
+- Keep the homepage giveaway and entry route under the Winter visibility switch so promotional visibility changes never delete entrants or paid tickets.
 - Winter Wonderland tickets sell through `create-winter-checkout` as soft-play bookings with session_time `WINTER` (75/night cap in the capacity trigger, mirrored in `src/lib/winterWonderland.ts`); ordinary sessions from 2pm on event dates are blocked (only 10–12 and 12–2 run) in every checkout/reward/membership map, so event and normal capacity never mix.
 - Keep Christmas lights in one removable decorative component below the homepage memorial (and below the support banner on other public pages), with CSS-only slow flashing and reduced-motion support, so seasonal decoration cannot alter memorials or practical screens.
 - Keep Arcade Hire isolated in its own page with one homepage link and email enquiry links, so removing the trial offer leaves bookings, payments and the native app untouched.
@@ -26,3 +26,7 @@
 - Share venue opening-hour display and page search specifications through `src/lib/openingHours.ts`; test the static HTML specification against it to prevent conflicting hours while leaving session schedules independent.
 
 - Winter giveaway entries go through the `giveaway-enter` function into `giveaway_entries` (one per email, closing time mirrored from `winterGiveaway.closesAt`); only entrants who ticked consent may be emailed marketing, so the mailing list stays lawful.
+
+- Use shared Winter server pricing/label helpers, atomic family-order fulfilment and a locked winner referral checkout; retries must never issue duplicate child tickets or allow multiple friend bookings.
+- Use the existing server-validated staff password for Winter giveaway management; the draw is atomic, cannot run before the announcement time, and notification retries reuse email keys.
+- Export giveaway marketing contacts only with explicit consent and no suppression; escape spreadsheet cells to prevent formula execution.

@@ -44,3 +44,14 @@
 - [x] Add winner announcement date of 16 December 2026 at 3pm UK time to the giveaway preview.
 - Deferred until owner requests activation: verified giveaway entries, prize capacity reservation and referral payments.
 - [x] Add a condensed festive giveaway teaser to the homepage linking directly to giveaway details; phone/desktop rendering and navigation verified, entries closed and nothing published.
+
+## Christmas launch — 9 December
+- [x] Enable exact family-package Square pricing and align new tickets to 3–7pm; preserve issued tickets.
+- [x] Protect four giveaway places, add staff winner draw, QR fulfilment and winner-only friend code.
+- [x] Apply 50% to the referred friend’s entire individual-ticket checkout, one friend only, no stacking or self-referrals.
+- [x] Finish consent-only mailing-list export and giveaway deadline/duplicate handling.
+- [x] Verify mobile entry, availability, Square checkout, tests and build; leave publishing to owner.
+- [x] Set the owner’s chosen giveaway prize date to 21 December and verify the four reserved places.
+
+- [ ] First real revised-family-package payment, email and door scan: owner must make a paid purchase; checkout handoff verified without charging.
+- [ ] Staff winner draw/email and valid winner-referral redemption: draw stays locked until 16 December, 3pm; staff-password access was not available for an authenticated check.

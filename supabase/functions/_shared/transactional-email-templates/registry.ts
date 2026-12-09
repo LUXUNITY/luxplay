@@ -14,6 +14,7 @@ import { template as softplayBooking } from './softplay-booking.tsx'
 import { template as adminPurchaseNotification } from './admin-purchase-notification.tsx'
 import { template as delayNotice } from './delay-notice.tsx'
 import { template as bookingContact } from './booking-contact.tsx'
+import { template as winterWinner } from './winter-winner.tsx'
 import { template as membershipPass } from './membership-pass.tsx'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
@@ -23,4 +24,5 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'delay-notice': delayNotice,
   'booking-contact': bookingContact,
   'membership-pass': membershipPass,
+  'winter-winner': winterWinner,
 }

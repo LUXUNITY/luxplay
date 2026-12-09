@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { winterBookingLabel } from "../../supabase/functions/_shared/winter-rules";
+import WinterGiveawayAdmin from "@/components/WinterGiveawayAdmin";
 import MembersList from "@/components/MembersList";
 import MembershipAdminCard, { type MemberPass } from "@/components/MembershipAdminCard";
 import { supabase } from "@/integrations/supabase/client";
@@ -435,6 +437,7 @@ const Admin = () => {
         {result?.kind === "membership" && <MembershipAdminCard key={result.data.id} pass={result.data} callAdmin={callAdmin} />}
 
         <MembersList callAdmin={callAdmin} />
+        {adminPw && <WinterGiveawayAdmin password={adminPw} />}
 
         {/* SOFT PLAY BOOKING */}
         {result?.kind === "booking" && (
@@ -463,7 +466,7 @@ const Admin = () => {
               <Row label="Session" value={formatSessionDate(result.data.session_date)} />
               <Row
                 label="Time"
-                value={<span className="font-display text-neon-green text-lg">{result.data.session_time}</span>}
+                value={<span className="font-display text-neon-green text-lg">{winterBookingLabel(result.data) || result.data.session_time}</span>}
               />
               <Row label="Parent" value={result.data.parent_name} />
               <Row label="Email" value={result.data.parent_email} />

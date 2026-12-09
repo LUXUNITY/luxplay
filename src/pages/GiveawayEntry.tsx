@@ -25,13 +25,14 @@ const prizes = [
 ];
 
 export default function GiveawayEntry() {
-  const [form, setForm] = useState({ name: "", email: "", phone: "", marketingConsent: false });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", website: "", marketingConsent: false });
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "already">("idle");
   const [error, setError] = useState("");
   const closed = Date.now() >= Date.parse(winterGiveaway.closesAt);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setError(""); setStatus("sending");
+    try {
     const { data, error: fnError } = await supabase.functions.invoke("giveaway-enter", { body: form });
     if (fnError || !data?.ok) {
       let msg = "Something went wrong. Please try again.";
@@ -39,6 +40,7 @@ export default function GiveawayEntry() {
       setError(msg); setStatus("idle"); return;
     }
     setStatus(data.alreadyEntered ? "already" : "done");
+    } catch { setError("We couldn’t submit your entry. Please try again."); setStatus("idle"); }
   };
 
   return <main className="gwe">
@@ -62,13 +64,14 @@ export default function GiveawayEntry() {
         <Button asChild className="gwe-submit"><Link to="/christmas#winter-book">Book your tickets now 🎟️</Link></Button>
       </div> : closed ? <p className="gwe-done">The giveaway has closed. Thanks to everyone who entered!</p> :
       <form onSubmit={submit} className="gwe-form">
+        <label className="sr-only" aria-hidden="true">Website<Input tabIndex={-1} autoComplete="off" value={form.website} onChange={e => setForm({ ...form, website: e.target.value })} /></label>
         <label>Your name<Input required maxLength={100} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} autoComplete="name" /></label>
         <label>Email<Input required type="email" maxLength={255} value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} autoComplete="email" /></label>
         <label>Phone (optional)<Input type="tel" maxLength={30} value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} autoComplete="tel" /></label>
         <label className="gwe-consent"><Checkbox checked={form.marketingConsent} onCheckedChange={v => setForm({ ...form, marketingConsent: v === true })} />Yes, send me LuxPlay offers and news by email. You can unsubscribe any time.</label>
         {error && <p className="gwe-error" role="alert">{error}</p>}
         <Button type="submit" disabled={status === "sending"} className="gxc-enter gwe-submit"><span>{status === "sending" ? "Entering…" : "🎁 ENTER FOR FREE 🎁"}</span></Button>
-        <p className="gwe-small">No purchase necessary. One entry per email. Closes {winterGiveaway.closingLabel}; winner announced {winterGiveaway.winnerAnnouncementLabel} and contacted by email. Prize is Winter Wonderland entry, not cash; arcade on selected machines. Gift and meal pictures are illustrative.</p>
+        <p className="gwe-small">No purchase necessary. One entry per email. Closes {winterGiveaway.closingLabel}; winner announced {winterGiveaway.winnerAnnouncementLabel} and contacted by email. One randomly selected winning family receives four child tickets plus two adults for {winterGiveaway.prizeDateLabel}, worth £119.96 at individual-ticket prices. No cash alternative. The winner receives one code to refer one friend for 50% off their entire individual-ticket total (1–4 children), not combined with packages or other offers; no self-referrals. Winner tickets and code are sent by email. Marketing consent is optional and never affects your chance of winning; arcade on selected machines. Gift and meal pictures are illustrative.</p>
       </form>}
     </section>
   </main>;

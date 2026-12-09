@@ -1,6 +1,7 @@
 // Admin-only actions: lookup + redeem orders, lookup + check-in bookings.
 // Gated by ADMIN_PASSWORD secret sent in the `x-admin-password` header.
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { winterBookingLabel } from "../_shared/winter-rules.ts";
 import { syncMembership } from "../_shared/membership-sync.ts";
 import { MEMBERSHIP_PLANS, decideStatus, canEnter, creditsLeft, isTicketOnlyEventSession } from "../_shared/membership-rules.ts";
 
@@ -343,7 +344,7 @@ Deno.serve(async (req) => {
         recipientEmail: row.parent_email,
         idempotencyKey: `softplay-${row.stripe_session_id}-${Date.now()}`,
         templateData: {
-          childCount: all.length, parentName: row.parent_name, sessionTime: labels[row.session_time] || row.session_time,
+          childCount: all.length, parentName: row.parent_name, sessionTime: winterBookingLabel(row) || labels[row.session_time] || row.session_time,
           sessionDate, bookingCode: all[0].booking_code, bookingCodes: all.map((r: any) => r.booking_code),
           totalAmount: `£${(all.reduce((a: number, r: any) => a + (r.amount_paid || 0), 0) / 100).toFixed(2)}`,
         },

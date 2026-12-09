@@ -14,8 +14,10 @@ export const winterFamilyBenefits = {
   fruitDrinksPerChild: 1,
 } as const;
 
-export const winterFamilyPaymentsEnabled = false;
+export const winterFamilyPaymentsEnabled = true;
 export const winterGiveaway = {
+  prizeDate: "2026-12-21",
+  prizeDateLabel: "Monday 21 December 2026, 3–7pm",
   closesAt: "2026-12-15T15:00:00Z",
   closingLabel: "Tuesday 15 December 2026 at 3pm (UK time)",
   winnerAnnouncedAt: "2026-12-16T15:00:00Z",

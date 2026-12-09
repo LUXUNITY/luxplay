@@ -550,6 +550,57 @@ export type Database = {
         }
         Relationships: []
       }
+      winter_giveaway_state: {
+        Row: {
+          drawn_at: string | null
+          friend_children: number | null
+          friend_code: string | null
+          friend_date: string | null
+          friend_email: string | null
+          friend_order_id: string | null
+          friend_payment_url: string | null
+          friend_used_at: string | null
+          id: number
+          prize_date: string
+          winner_entry_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          drawn_at?: string | null
+          friend_children?: number | null
+          friend_code?: string | null
+          friend_date?: string | null
+          friend_email?: string | null
+          friend_order_id?: string | null
+          friend_payment_url?: string | null
+          friend_used_at?: string | null
+          id?: number
+          prize_date?: string
+          winner_entry_id?: string | null
+        }
+        Update: {
+          drawn_at?: string | null
+          friend_children?: number | null
+          friend_code?: string | null
+          friend_date?: string | null
+          friend_email?: string | null
+          friend_order_id?: string | null
+          friend_payment_url?: string | null
+          friend_used_at?: string | null
+          id?: number
+          prize_date?: string
+          winner_entry_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "winter_giveaway_state_winner_entry_id_fkey"
+            columns: ["winner_entry_id"]
+            isOneToOne: false
+            referencedRelation: "giveaway_entries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -559,6 +610,7 @@ export type Database = {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
+      draw_winter_winner: { Args: Record<PropertyKey, never>; Returns: string }
       email_queue_dispatch: {
         Args: Record<PropertyKey, never>
         Returns: undefined
@@ -566,6 +618,32 @@ export type Database = {
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
+      }
+      fulfil_winter_family: {
+        Args: { p_friend_code?: string; p_order: string; p_rows: Json }
+        Returns: {
+          amount_paid: number
+          booking_code: string
+          checked_in: boolean
+          checked_in_at: string | null
+          child_name: string
+          created_at: string
+          currency: string
+          id: string
+          parent_email: string
+          parent_name: string
+          parent_phone: string | null
+          session_date: string
+          session_time: string
+          stripe_session_id: string
+          user_id: string | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "soft_play_bookings"
+          isOneToOne: false
+          isSetofReturn: true
+        }
       }
       move_to_dlq: {
         Args: {
@@ -582,6 +660,23 @@ export type Database = {
           message: Json
           msg_id: number
           read_ct: number
+        }[]
+      }
+      reserve_winter_friend: {
+        Args: {
+          p_children: number
+          p_code: string
+          p_date: string
+          p_email: string
+        }
+        Returns: Json
+      }
+      winter_availability: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          booked_count: number
+          remaining: number
+          session_date: string
         }[]
       }
     }
