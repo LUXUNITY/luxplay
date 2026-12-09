@@ -1,12 +1,4 @@
 import christmasScene from "@/assets/winter-christmas-scene.jpg";
-import arcadeFestive from "@/assets/winter-arcade-festive.jpg";
-import softPlayFestive from "@/assets/winter-softplay-festive.jpg";
-import presentsPhoto from "@/assets/winter-presents.jpg";
-import bestDressedPhoto from "@/assets/winter-best-dressed.jpg";
-import familyPhoto from "@/assets/winter-family-adults.jpg";
-import hotFoodAsset from "@/assets/winter-child-meal.asset.json";
-import treasureAsset from "@/assets/winter-treasure-hunt.asset.json";
-import photoSpotPhoto from "@/assets/winter-photo-spot.jpg";
 import { winterWonderlandDeal as deal } from "@/lib/winterWonderland";
 import { winterFamilyPackages, winterFamilyEvent, winterGiveaway, winterMoney } from "@/lib/winterFamilyPackages";
 import { useState } from "react";
@@ -17,16 +9,6 @@ import WinterCountdown from "./WinterCountdown";
 import "./WinterWonderland.css";
 import WinterGiveawayTeaser from "./WinterGiveawayTeaser";
 
-const quickWins = [
-  { icon: "🕹️", big: "Unlimited", label: "arcade games", photo: arcadeFestive },
-  { icon: "🛝", big: "Unlimited", label: "soft play", photo: softPlayFestive },
-  { icon: "🎁", big: "Free gift", label: "for every child", photo: presentsPhoto },
-  { icon: "👨‍👩‍👧", big: "2 adults", label: "FREE per booking", photo: familyPhoto },
-  { icon: "🏆", big: "Best dressed", label: "winner at 6pm daily!", photo: bestDressedPhoto },
-  { icon: "🍽️", big: "Hot meal", label: "+ fruit drink included", photo: hotFoodAsset.url },
-  { icon: "🗺️", big: "Treasure hunt", label: "Christmas adventure", photo: treasureAsset.url },
-  { icon: "📸", big: "Photo spot", label: "festive memories", photo: photoSpotPhoto },
-];
 
 const WinterWonderland = () => {
   const [selectedChildren, setSelectedChildren] = useState(1);
@@ -47,11 +29,7 @@ const WinterWonderland = () => {
       <p className="winter-magic-ribbon"><span>One ticket. Eight magical experiences. ✨</span></p>
       <WinterCountdown />
       <p className="winter-urgency"><strong>ONLY 75 TICKETS A DAY · 5 DAYS ONLY!</strong></p>
-      <ul className="winter-deal-chips" aria-label="Your Winter Wonderland evening">
-        {quickWins.map((item) => <li key={item.label}><img src={item.photo} alt="" aria-hidden="true" width={1024} height={768} /><span className="winter-chip-icon" aria-hidden="true">{item.icon}</span><strong>{item.big}</strong><span className="winter-chip-label">{item.label}</span></li>)}
-      </ul>
       <p className="winter-deal-when"><span>📅 {winterFamilyEvent.datesLabel}</span><span>⏰ {winterFamilyEvent.timesLabel}</span></p>
-      <Button asChild className="winter-deal-jump h-auto whitespace-normal"><a href="#winter-book"><span className="winter-deal-jump-main">🎟️ BOOK NOW!</span><span className="winter-deal-jump-sub">Choose your family package ⬇️</span></a></Button>
     </header>
 
     <section id="winter-book" className="winter-deal-book" aria-labelledby="winter-price">
