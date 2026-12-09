@@ -26,7 +26,7 @@ const WinterWonderland = () => {
         <span className="winter-magic-line winter-magic-winter" aria-hidden="true">{"WINTER".split("").map((l, i) => <span key={i}>{l}</span>)}</span>
         <span className="winter-magic-line winter-magic-wonder" aria-hidden="true">{"WONDERLAND".split("").map((l, i) => <span key={i}>{l}</span>)}</span>
       </h1>
-      <p className="winter-magic-ribbon"><span>One ticket. Eight magical experiences. ✨</span></p>
+      <p className="winter-magic-ribbon"><span>One ticket. A whole night of Christmas fun. ✨</span></p>
       <WinterCountdown />
       <p className="winter-urgency"><strong>ONLY 75 TICKETS A DAY · 5 DAYS ONLY!</strong></p>
       <p className="winter-deal-when"><span>📅 {winterFamilyEvent.datesLabel}</span><span>⏰ {winterFamilyEvent.timesLabel}</span></p>
@@ -48,8 +48,8 @@ const WinterWonderland = () => {
         </article>)}
       </div>
       <div id="winter-night-picker" className="winter-night-intro">
-        <h2>Limited availability 🎟️</h2>
-        <p>Only {deal.capacityPerNight} children’s tickets each day. Book early for your favourite date!</p>
+        <h2>📅 Pick your day!</h2>
+        <p>Only {deal.capacityPerNight} children’s tickets each day. Tap a day below to book — quick before it sells out!</p>
       </div>
       <WinterBooking familyChildren={selectedChildren} />
     </section>

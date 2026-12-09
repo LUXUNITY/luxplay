@@ -358,3 +358,25 @@
 .home-xmas-cta { background: linear-gradient(90deg, hsl(var(--cc-pink)), hsl(var(--cc-lemon))); box-shadow: 0 6px 0 hsl(var(--cc-grape)), 0 0 26px hsl(var(--cc-pink) / .8); }
 @media (prefers-reduced-motion: reduce) { .home-xmas-feature, .family-website .winter-package-saving { animation: none; } }
 .family-website .winter-package h3 { background: none !important; -webkit-text-fill-color: hsl(var(--cc-ink)) !important; -webkit-text-stroke: 0 !important; font-family: "Montserrat", sans-serif; font-weight: 900; text-transform: uppercase; }
+
+/* Candy date picker (style only) */
+.family-website .winter-night-intro h2 { font-family: Montserrat, sans-serif; font-weight: 900; font-size: clamp(30px, 9vw, 44px); text-transform: uppercase; color: #FFE45C; text-shadow: 3px 3px 0 #FF5FA8, 6px 6px 0 #6B2FB3; }
+.family-website .winter-night-intro p { font-weight: 800; font-size: 16px; color: #fff; }
+.family-website .winter-book-box { border-radius: 30px; padding: 16px 12px; background: linear-gradient(160deg, #FFE1F0, #E3F6FF 55%, #E6FFF1); border: 4px solid #FF5FA8; box-shadow: 0 0 0 4px #FFE45C, 0 14px 30px -10px #FF5FA880; }
+.family-website .winter-book-step { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #2A1240; color: #FFE45C; font-size: 17px; transform: rotate(-2deg); }
+.family-website .winter-book-nights { gap: 8px; }
+.family-website .winter-book-night { border: 0; border-radius: 20px; color: #2A1240; padding: 12px 2px 10px; box-shadow: 0 5px 0 #2A124055; animation: wwTap 2.4s ease-in-out infinite; }
+.family-website .winter-book-night:nth-child(5n+1) { background: #FF8BC4; }
+.family-website .winter-book-night:nth-child(5n+2) { background: #7FD8FF; animation-delay: .3s; }
+.family-website .winter-book-night:nth-child(5n+3) { background: #FFE45C; animation-delay: .6s; }
+.family-website .winter-book-night:nth-child(5n+4) { background: #8BF2B8; animation-delay: .9s; }
+.family-website .winter-book-night:nth-child(5n+5) { background: #C9A2FF; animation-delay: 1.2s; }
+.family-website .winter-book-night-num { font-family: Montserrat, sans-serif; font-size: 34px; }
+.family-website .winter-book-night-left { font-weight: 900; font-size: 10px; }
+.family-website .winter-book-night.is-selected { background: #2A1240; color: #FFE45C; outline: 4px solid #FF5FA8; transform: translateY(-3px) scale(1.07); animation: none; }
+.family-website .winter-book-night.is-selected::after { content: "✓ PICKED"; font-size: 9px; font-weight: 900; margin-top: 3px; }
+.family-website .winter-book-hint { color: #2A1240; font-weight: 800; }
+@keyframes wwTap { 0%,100% { box-shadow: 0 5px 0 #2A124055; } 50% { box-shadow: 0 5px 0 #2A124055, 0 0 16px #FF5FA8; } }
+@media (prefers-reduced-motion: reduce) { .family-website .winter-book-night { animation: none; } }
+.family-website .winter-book-box .winter-book-label, .family-website .winter-book-box .winter-book-adults, .family-website .winter-book-box .winter-book-count span { color: #2A1240; }
+.family-website .winter-book-box .winter-book-details { border-top-color: #FF5FA8; }

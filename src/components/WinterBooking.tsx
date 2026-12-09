@@ -76,7 +76,7 @@ const WinterBooking = ({ familyChildren }: { familyChildren?: number }) => {
 
   return (
     <div className="winter-book-box">
-      <p className="winter-book-step">1 · Choose your date</p>
+      <p className="winter-book-step">👇 Step 1 · Tap your day</p>
       <div className="winter-book-nights" role="radiogroup" aria-label="Choose your date">
         {deal.dates.map((iso) => {
           const l = left(iso);

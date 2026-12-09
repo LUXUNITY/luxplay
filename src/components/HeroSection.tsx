@@ -68,7 +68,7 @@ export default function HeroSection() {
             <span className="winter-magic-line winter-magic-winter">{"WINTER".split("").map((l, i) => <span key={i}>{l}</span>)}</span>
             <span className="winter-magic-line winter-magic-wonder">{"WONDERLAND".split("").map((l, i) => <span key={i}>{l}</span>)}</span>
           </span>
-          <span className="home-xmas-intro">One ticket. Eight magical experiences.</span>
+          <span className="home-xmas-intro">One ticket. A whole night of Christmas fun.</span>
           <span className="home-xmas-photos" aria-hidden="true">
             {xmasShowcase.map(([src, icon, big, t]) => <span key={t}><img src={src} alt="" /><i>{icon}</i><b><strong>{big}</strong>{t}</b></span>)}
           </span>
