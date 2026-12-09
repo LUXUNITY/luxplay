@@ -463,3 +463,7 @@
 .winter-strip-kicker { font-size: clamp(15px, 4.6vw, 20px); font-style: italic; background: linear-gradient(90deg, #2A1240, #6B2FB3, #2A1240); animation: wwPulse .8s ease-in-out infinite; }
 @keyframes wwGlowFlash { 50% { filter: brightness(1.25) drop-shadow(0 0 6px #fff); } }
 @media (prefers-reduced-motion: reduce) { .winter-strip-title > span, .winter-strip-title > i { animation: none; } }
+
+/* Strip v4: readable title on a dark plaque (style only) */
+.winter-strip-title { padding: .12em .35em .16em; border-radius: .4em; background: #2A1240; box-shadow: 0 0 0 3px #fff, 0 0 18px #fff; font-size: clamp(22px, 7.2vw, 50px); }
+.winter-strip-title > span, .winter-strip-title > span:nth-child(n) { color: #fff; -webkit-text-stroke: 0; text-shadow: .05em .05em 0 #FF10F0, .1em .1em 0 #00E5FF, 0 0 .35em #FF10F0; animation: wwHop 1.4s ease-in-out infinite; }
