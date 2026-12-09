@@ -488,3 +488,23 @@
 .winter-strip-title > span:nth-child(odd) { color: #12794C; }
 .winter-strip-sub { background: #FFF6E0; color: #7A0A1C; border: 2px solid #FFD54A; box-shadow: 0 3px 0 #7A0A1C, 0 0 12px #FFD54A88; }
 @media (prefers-reduced-motion: reduce) { .winter-strip::before { animation: none; } }
+/* Magical script title for the strip (style only) */
+.winter-strip-title { font-family: 'Lobster', 'Montserrat', cursive; font-style: normal; text-transform: none; letter-spacing: 0; font-size: clamp(30px, 10vw, 64px); line-height: 1.05; padding: .05em .45em .14em;
+  background: radial-gradient(circle at 15% 25%, #fff 0 1.5px, transparent 2.5px) 0 0/30px 30px, radial-gradient(circle at 75% 70%, #FFE9A8 0 1.2px, transparent 2.2px) 0 0/44px 44px, linear-gradient(160deg, #8E0C24, #C8102E 50%, #0E5A3A);
+  box-shadow: 0 0 0 3px #FFD54A, 0 0 0 6px #fff, 0 0 26px #FFD54A, 0 0 50px #FF3B3B88; }
+.winter-strip-title > span, .winter-strip-title > span:nth-child(n), .winter-strip-title > span:nth-child(odd) {
+  font-weight: 400; -webkit-text-stroke: 0; color: #FFE27A;
+  background: linear-gradient(180deg, #FFFBEA 0%, #FFE27A 40%, #F2B705 62%, #FFF3B0 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 #7A0A1C) drop-shadow(0 0 6px #FFD54A);
+  text-shadow: none; animation: wwGlowFloat 2.4s ease-in-out infinite; }
+.winter-strip-title > span:nth-child(3n) { animation-delay: -.8s; } .winter-strip-title > span:nth-child(3n+1) { animation-delay: -1.6s; }
+@keyframes wwGlowFloat { 0%,100% { transform: translateY(0); filter: drop-shadow(0 2px 0 #7A0A1C) drop-shadow(0 0 5px #FFD54A); } 50% { transform: translateY(-3px); filter: drop-shadow(0 2px 0 #7A0A1C) drop-shadow(0 0 14px #FFF3B0); } }
+.winter-strip-title::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, #ffffff66 50%, transparent 65%) -150% 0/60% 100% no-repeat; animation: wwSheen 3.2s ease-in-out infinite; }
+@keyframes wwSheen { 0% { background-position: -150% 0; } 60%,100% { background-position: 250% 0; } }
+.winter-strip-title > i.winter-strip-spark { -webkit-text-fill-color: initial; font-size: .55em; }
+@media (prefers-reduced-motion: reduce) { .winter-strip-title > span, .winter-strip-title::after { animation: none; } }
+.family-website .winter-strip-title, .family-website .winter-strip-title > span { font-family: 'Lobster', cursive !important; font-weight: 400 !important; text-transform: none !important; }
+.winter-strip-title { font-size: clamp(30px, 9.4vw, 64px); white-space: nowrap; max-width: 96vw; }
+.family-website .winter-strip-title > span { -webkit-text-stroke: 0 !important; letter-spacing: .01em; }
+@media (max-width: 520px) { .winter-strip-title > i.winter-strip-spark { display: none; } .winter-strip-title { font-size: clamp(30px, 10.5vw, 46px); } }
