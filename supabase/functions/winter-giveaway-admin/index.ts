@@ -11,7 +11,7 @@ Deno.serve(async req => {
   if (!password || !equal(password,req.headers.get("x-admin-password") ?? "")) return json({error:"Unauthorized"},401);
   try {
     const body = await req.json();
-    if (!["status","draw","notify","export"].includes(body.action)) return json({error:"Invalid action"},400);
+    if (!["status","draw","notify","export","entries"].includes(body.action)) return json({error:"Invalid action"},400);
     const db = createClient(Deno.env.get("SUPABASE_URL") ?? "",Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "");
     if (body.action === "draw") { const {error} = await db.rpc("draw_winter_winner"); if (error) return json({error:error.message},400); }
     const {data:state,error} = await db.from("winter_giveaway_state").select("*").eq("id",1).single();
@@ -20,6 +20,14 @@ Deno.serve(async req => {
     if (countError) throw countError;
     const {data:winner} = state.winner_entry_id ? await db.from("giveaway_entries").select("parent_name,email,phone").eq("id",state.winner_entry_id).single() : {data:null};
     const {data:bookings} = state.winner_entry_id ? await db.from("soft_play_bookings").select("*").eq("stripe_session_id",`winter-prize:${state.winner_entry_id}`) : {data:[]};
+    if (body.action === "entries") {
+      const rows: unknown[] = [];
+      for (let offset=0;;offset+=1000) {
+        const {data,error} = await db.from("giveaway_entries").select("id,parent_name,email,phone,marketing_consent,created_at").eq("giveaway","winter-2026").order("created_at").range(offset,offset+999);
+        if (error) throw error; rows.push(...(data ?? [])); if ((data?.length ?? 0)<1000) break;
+      }
+      return json({entries:rows});
+    }
     if (body.action === "export") {
       const contacts: {parent_name:string;email:string}[] = [];
       for (let offset=0;;offset+=1000) {
