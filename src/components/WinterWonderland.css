@@ -226,8 +226,8 @@
 @media (prefers-reduced-motion: reduce) { .winter-strip::after, .winter-strip-sub, .winter-strip-arrow { animation: none; } }
 
 /* Family packages reuse the approved neon Christmas presentation. */
-.family-website .winter-countdown { max-width: 460px; margin: 24px auto; color: hsl(var(--foreground)); }
-.family-website .winter-countdown > p { font-size: 15px; font-weight: 900; text-transform: uppercase; }
+.family-website .winter-deal-hero .winter-countdown { max-width: 460px; margin: 24px auto; color: hsl(var(--foreground)); }
+.family-website .winter-deal-hero .winter-countdown > p { font-size: 15px; font-weight: 900; text-transform: uppercase; }
 .family-website .winter-countdown-units { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
 .family-website .winter-countdown-units > span { display: flex; flex-direction: column; padding: 10px 4px; border: 2px solid hsl(var(--neon-cyan)); border-radius: 8px; background: hsl(var(--ink) / .94); }
 .family-website .winter-countdown-units strong { font-size: 30px; line-height: 1.2; font-variant-numeric: tabular-nums; color: hsl(var(--neon-green)); }
@@ -310,3 +310,51 @@
 .family-website .winter-deal-chips li::before, .family-website .winter-deal-chips li::after { content: none !important; }
 .family-website .winter-deal-chips .winter-chip-icon { display: none !important; }
 .family-website .winter-deal-chips li strong, .family-website .winter-deal-chips li .winter-chip-label { position: static !important; text-shadow: none !important; padding: 0 4px; text-align: center; }
+
+/* ===== Candy Christmas refresh (style only): bright, rounded, playful ===== */
+.winter-deal, .home-xmas-feature { --cc-pink: 326 100% 66%; --cc-mint: 158 85% 62%; --cc-sky: 195 100% 64%; --cc-lemon: 50 100% 62%; --cc-grape: 275 90% 70%; --cc-ink: 255 45% 12%; }
+.home-xmas-feature { border: 0; border-radius: 34px; padding: 22px 14px 24px; background: radial-gradient(circle at 20% 0%, hsl(var(--cc-pink) / .55), transparent 55%), radial-gradient(circle at 90% 100%, hsl(var(--cc-sky) / .5), transparent 55%), hsl(265 60% 14%); box-shadow: 0 0 0 5px hsl(var(--cc-pink)), 0 0 0 10px hsl(var(--cc-lemon)), 0 0 40px hsl(var(--cc-pink) / .6); animation: cc-glow 3s ease-in-out infinite; }
+.home-xmas-bg { opacity: .35; filter: saturate(1.4); }
+@keyframes cc-glow { 50% { box-shadow: 0 0 0 5px hsl(var(--cc-sky)), 0 0 0 10px hsl(var(--cc-pink)), 0 0 48px hsl(var(--cc-sky) / .7); } }
+
+/* bubbly ribbons and labels */
+.family-website .winter-magic-ribbon, .home-xmas-intro { rotate: -2deg; border: 0; border-radius: 999px; padding: 10px 22px; background: linear-gradient(90deg, hsl(var(--cc-pink)), hsl(var(--cc-grape))); color: hsl(var(--cc-ink)); text-shadow: 0 1px 0 hsl(0 0% 100% / .6); box-shadow: 0 6px 0 hsl(var(--cc-ink) / .55), 0 0 22px hsl(var(--cc-pink) / .7); font-family: 'Montserrat', sans-serif; font-weight: 900; }
+.home-xmas-intro { display: inline-block; font-size: 14px; }
+.family-website .winter-urgency { border: 0 !important; border-radius: 22px; background: hsl(var(--cc-lemon)) !important; color: hsl(var(--cc-ink)) !important; box-shadow: 0 6px 0 hsl(var(--cc-pink)); rotate: 1.5deg; padding: 12px 16px !important; }
+.family-website .winter-urgency strong { color: hsl(var(--cc-ink)) !important; text-shadow: none !important; }
+.family-website .winter-deal-when, .home-xmas-when { display: inline-flex; flex-direction: column; align-items: center; border: 0 !important; border-radius: 26px; background: hsl(var(--cc-mint)) !important; color: hsl(var(--cc-ink)) !important; box-shadow: 0 6px 0 hsl(var(--cc-grape)) !important; padding: 10px 20px; text-shadow: none !important; }
+
+/* countdown as candy bubbles */
+.family-website .winter-deal-hero .winter-countdown-units > span, .family-website .winter-deal-hero .winter-countdown-units > span { border: 0 !important; border-radius: 24px !important; color: hsl(var(--cc-ink)) !important; box-shadow: 0 6px 0 hsl(var(--cc-ink) / .5) !important; }
+.family-website .winter-deal-hero .winter-countdown-units > span:nth-child(4n+1), .family-website .winter-deal-hero .winter-countdown-units > span:nth-child(4n+1) { background: hsl(var(--cc-pink)) !important; }
+.family-website .winter-deal-hero .winter-countdown-units > span:nth-child(4n+2), .family-website .winter-deal-hero .winter-countdown-units > span:nth-child(4n+2) { background: hsl(var(--cc-sky)) !important; }
+.family-website .winter-deal-hero .winter-countdown-units > span:nth-child(4n+3), .family-website .winter-deal-hero .winter-countdown-units > span:nth-child(4n+3) { background: hsl(var(--cc-lemon)) !important; }
+.family-website .winter-deal-hero .winter-countdown-units > span:nth-child(4n), .family-website .winter-deal-hero .winter-countdown-units > span:nth-child(4n) { background: hsl(var(--cc-mint)) !important; }
+.family-website .winter-deal-hero .winter-countdown-units > span *, .family-website .winter-deal-hero .winter-countdown-units > span * { color: hsl(var(--cc-ink)) !important; text-shadow: none !important; }
+
+/* homepage photo tiles: rounded stickers, alternating candy colours and tilts */
+.home-xmas-photos { gap: 14px; }
+.home-xmas-photos > span, .home-xmas-photos > span:nth-child(even) { border: 0; border-radius: 26px; padding: 6px; background: hsl(var(--cc-pink)); box-shadow: 0 7px 0 hsl(var(--cc-ink) / .55); rotate: -1.5deg; transition: rotate .2s; }
+.home-xmas-photos > span:nth-child(4n+2) { background: hsl(var(--cc-sky)); rotate: 1.5deg; }
+.home-xmas-photos > span:nth-child(4n+3) { background: hsl(var(--cc-lemon)); rotate: 1.5deg; }
+.home-xmas-photos > span:nth-child(4n) { background: hsl(var(--cc-mint)); rotate: -1.5deg; }
+.home-xmas-photos img { border-radius: 20px; }
+.home-xmas-photos b, .home-xmas-photos strong { color: hsl(var(--cc-ink)); text-shadow: none; }
+.home-xmas-photos strong { font-family: 'Montserrat', sans-serif; font-weight: 900; text-transform: uppercase; }
+
+/* package cards: bubbly candy cards */
+.family-website .winter-deal-allthis { color: hsl(var(--cc-lemon)); text-shadow: 3px 3px 0 hsl(var(--cc-pink)), 6px 6px 0 hsl(var(--cc-grape)), 0 0 24px hsl(var(--cc-pink) / .6); }
+.family-website .winter-package { border: 0 !important; border-radius: 30px !important; color: hsl(var(--cc-ink)) !important; box-shadow: 0 8px 0 hsl(var(--cc-ink) / .55), 0 0 26px hsl(0 0% 100% / .15) !important; }
+.family-website .winter-package:nth-child(4n+1) { background: linear-gradient(160deg, hsl(var(--cc-pink)), hsl(340 100% 78%)) !important; rotate: -1deg; }
+.family-website .winter-package:nth-child(4n+2) { background: linear-gradient(160deg, hsl(var(--cc-sky)), hsl(185 100% 80%)) !important; rotate: 1deg; }
+.family-website .winter-package:nth-child(4n+3) { background: linear-gradient(160deg, hsl(var(--cc-lemon)), hsl(40 100% 72%)) !important; rotate: -1deg; }
+.family-website .winter-package:nth-child(4n) { background: linear-gradient(160deg, hsl(var(--cc-mint)), hsl(140 80% 78%)) !important; rotate: 1deg; }
+.family-website .winter-package * { color: hsl(var(--cc-ink)) !important; text-shadow: none !important; }
+.family-website .winter-package-saving { display: inline-block; border-radius: 999px; background: hsl(0 0% 100%) !important; padding: 4px 12px; animation: winter-twinkle 1.8s ease-in-out infinite; }
+.family-website .winter-package-price { font-family: 'Montserrat', sans-serif; font-weight: 900; text-shadow: 3px 3px 0 hsl(0 0% 100% / .7) !important; }
+.family-website .winter-package.is-selected { outline: 5px solid hsl(0 0% 100%); outline-offset: 3px; }
+.family-website .winter-package-button { border-radius: 999px !important; background: hsl(var(--cc-ink)) !important; box-shadow: 0 5px 0 hsl(var(--cc-ink) / .4); }
+.family-website .winter-package-button, .family-website .winter-package-button * { color: hsl(var(--cc-lemon)) !important; }
+.home-xmas-cta { background: linear-gradient(90deg, hsl(var(--cc-pink)), hsl(var(--cc-lemon))); box-shadow: 0 6px 0 hsl(var(--cc-grape)), 0 0 26px hsl(var(--cc-pink) / .8); }
+@media (prefers-reduced-motion: reduce) { .home-xmas-feature, .family-website .winter-package-saving { animation: none; } }
+.family-website .winter-package h3 { background: none !important; -webkit-text-fill-color: hsl(var(--cc-ink)) !important; -webkit-text-stroke: 0 !important; font-family: "Montserrat", sans-serif; font-weight: 900; text-transform: uppercase; }
