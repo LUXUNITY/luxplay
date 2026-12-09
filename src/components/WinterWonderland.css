@@ -529,3 +529,16 @@
 @media (max-width: 520px) { .winter-strip-title { font-size: clamp(32px, 10.8vw, 48px); } }
 @media (prefers-reduced-motion: reduce) { .winter-strip-title > span { animation: none !important; } }
 @media (max-width: 520px) { .winter-strip-title { font-size: clamp(28px, 9.4vw, 44px); padding: .12em .3em .02em; } }
+/* Strip title v-final attempt: playful kids' lettering, Christmas red panel (style only) */
+.family-website .winter-strip-title, .family-website .winter-strip-title > span { font-family: 'Grandstander', 'Montserrat', sans-serif !important; font-weight: 900 !important; text-transform: none !important; }
+.winter-strip-title { font-size: clamp(30px, 10vw, 62px); line-height: 1.05; padding: .1em .45em .14em; border-radius: 22px;
+  background: radial-gradient(circle at 15% 25%, #fff 0 1.5px, transparent 2.5px) 0 0/30px 30px, radial-gradient(circle at 75% 70%, #FFE9A8 0 1.2px, transparent 2.2px) 0 0/44px 44px, linear-gradient(160deg, #E8243F, #C8102E 55%, #9E0B25);
+  box-shadow: 0 0 0 3px #FFD54A, 0 0 0 6px #fff, 0 5px 0 6px #7A0A1C, 0 0 28px #FFD54A99; }
+.winter-strip-title > span, .winter-strip-title > span:nth-child(n), .winter-strip-title > span:nth-child(odd) {
+  background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: currentColor; filter: none;
+  color: #fff; letter-spacing: .01em; animation: wwKidHop 2s ease-in-out infinite;
+  text-shadow: 0 .05em 0 #FF8BC4, 0 .1em 0 #7A0A1C, 0 0 .4em #FFE27A; }
+.winter-strip-title > span:nth-child(3n) { animation-delay: -.4s; } .winter-strip-title > span:nth-child(3n+1) { animation-delay: -.8s; }
+@keyframes wwKidHop { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-3px) rotate(2deg); } }
+@media (max-width: 520px) { .winter-strip-title { font-size: clamp(28px, 9.6vw, 44px); padding: .1em .3em .14em; } }
+@media (prefers-reduced-motion: reduce) { .winter-strip-title > span { animation: none !important; } }
