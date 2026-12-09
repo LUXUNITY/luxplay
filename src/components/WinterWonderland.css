@@ -405,3 +405,11 @@
 @keyframes wwHop { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-.08em); } }
 @keyframes wwTwinkle { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35) rotate(15deg); opacity: .6; } }
 @media (prefers-reduced-motion: reduce) { .family-website .winter-brand-letter, .family-website .winter-magic-sparkles i, .family-website .winter-magic-winter > span, .family-website .winter-magic-wonder > span { animation: none; } }
+
+/* Light, airy hero background (style only) */
+.family-website .winter-deal-hero .winter-deal-backdrop { opacity: .14; filter: saturate(.6) blur(2px); }
+.family-website .winter-deal-hero { background:
+  radial-gradient(circle at 15% 12%, #FFFFFF 0 3px, transparent 4px) 0 0 / 46px 46px,
+  radial-gradient(circle at 70% 60%, #FFFFFFcc 0 2px, transparent 3px) 0 0 / 38px 38px,
+  linear-gradient(180deg, #CDEBFF 0%, #FFD9EC 55%, #D9FBEA 100%); }
+.family-website .winter-deal-hero .winter-countdown > p, .family-website .winter-deal-hero .winter-countdown-label { color: #2A1240; }
