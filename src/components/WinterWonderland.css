@@ -476,3 +476,15 @@
 .winter-strip-title > span:nth-child(4n+2), .winter-strip-title > span:nth-child(4n) { color: #1EA7E8; }
 .winter-strip-sub { color: #6B2FB3; text-transform: none; font-size: clamp(11px, 3.4vw, 15px); box-shadow: 0 3px 0 #FF8BC4; }
 .winter-strip-kicker { font-size: clamp(12px, 3.7vw, 18px); max-width: 92vw; white-space: normal; } .winter-strip-sub { font-size: clamp(10px, 3.05vw, 15px); max-width: 94vw; white-space: normal; letter-spacing: 0; }
+/* Christmas magic strip (style only) */
+.winter-strip { position: relative; background: radial-gradient(circle at 20% 30%, #fff8 0 2px, transparent 3px) 0 0/38px 38px, radial-gradient(circle at 70% 60%, #fff9 0 1.5px, transparent 2.5px) 0 0/52px 52px, linear-gradient(160deg, #0E5A3A, #12794C 45%, #B3122E 100%); box-shadow: 0 0 26px #FFD54A99, inset 0 0 30px #0006; }
+.winter-strip::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 10px; pointer-events: none;
+  background: radial-gradient(circle, #FF3B3B 0 3px, transparent 4px) 0 0/28px 10px, radial-gradient(circle, #FFD54A 0 3px, transparent 4px) 7px 0/28px 10px, radial-gradient(circle, #39FF14 0 3px, transparent 4px) 14px 0/28px 10px, radial-gradient(circle, #00E5FF 0 3px, transparent 4px) 21px 0/28px 10px;
+  filter: drop-shadow(0 0 4px #fff); animation: wwFairy 1.2s steps(2) infinite; }
+@keyframes wwFairy { 50% { opacity: .45; } }
+.winter-strip-kicker { background: linear-gradient(90deg, #C8102E, #E8243F, #C8102E); color: #fff; box-shadow: 0 3px 0 #7A0A1C, 0 0 14px #FFD54A99; border: 2px solid #FFD54A; }
+.winter-strip-title { position: relative; background: linear-gradient(180deg, #fff 0 22%, #FFF6E0 22%); box-shadow: 0 0 0 3px #FFD54A, 0 0 0 6px #C8102E, 0 0 22px #FFD54A; }
+.winter-strip-title > span, .winter-strip-title > span:nth-child(n) { color: #C8102E; text-shadow: .04em .04em 0 #FFD54A, .08em .08em 0 #0E5A3A, 0 0 .35em #FFD54A; }
+.winter-strip-title > span:nth-child(odd) { color: #12794C; }
+.winter-strip-sub { background: #FFF6E0; color: #7A0A1C; border: 2px solid #FFD54A; box-shadow: 0 3px 0 #7A0A1C, 0 0 12px #FFD54A88; }
+@media (prefers-reduced-motion: reduce) { .winter-strip::before { animation: none; } }
