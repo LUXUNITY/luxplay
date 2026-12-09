@@ -467,3 +467,12 @@
 /* Strip v4: readable title on a dark plaque (style only) */
 .winter-strip-title { padding: .12em .35em .16em; border-radius: .4em; background: #2A1240; box-shadow: 0 0 0 3px #fff, 0 0 18px #fff; font-size: clamp(22px, 7.2vw, 50px); }
 .winter-strip-title > span, .winter-strip-title > span:nth-child(n) { color: #fff; -webkit-text-stroke: 0; text-shadow: .05em .05em 0 #FF10F0, .1em .1em 0 #00E5FF, 0 0 .35em #FF10F0; animation: wwHop 1.4s ease-in-out infinite; }
+
+/* Strip v5: soft, mum-friendly pastel (style only) */
+.winter-strip { background: linear-gradient(90deg, #FFD9EC, #E3F6FF, #E6FFF1, #FFF6C9, #FFD9EC); background-size: 300% 100%; box-shadow: 0 0 24px #FF8BC4; }
+.winter-strip-kicker { background: #FF5FA8; color: #fff; font-style: normal; text-transform: none; box-shadow: 0 3px 0 #C2186B, 0 0 12px #FF8BC480; }
+.winter-strip-title { background: #fff; box-shadow: 0 0 0 3px #FF5FA8, 0 0 0 6px #FFE45C, 0 6px 18px #FF5FA866; }
+.winter-strip-title > span, .winter-strip-title > span:nth-child(n) { color: #FF2E93; text-shadow: .04em .04em 0 #FFE45C, .08em .08em 0 #8A3FFC, 0 0 .3em #FF8BC480; }
+.winter-strip-title > span:nth-child(4n+2), .winter-strip-title > span:nth-child(4n) { color: #1EA7E8; }
+.winter-strip-sub { color: #6B2FB3; text-transform: none; font-size: clamp(11px, 3.4vw, 15px); box-shadow: 0 3px 0 #FF8BC4; }
+.winter-strip-kicker { font-size: clamp(12px, 3.7vw, 18px); max-width: 92vw; white-space: normal; } .winter-strip-sub { font-size: clamp(10px, 3.05vw, 15px); max-width: 94vw; white-space: normal; letter-spacing: 0; }
