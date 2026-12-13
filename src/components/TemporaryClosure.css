@@ -31,3 +31,8 @@
 @keyframes luxWobble { 0%,100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg) translateY(3px); } }
 @keyframes luxHop { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px) scale(1.1); } }
 @media (prefers-reduced-motion: reduce) { .lux-closure-emojis span { animation: none; } }
+.lux-closure-hl { color: #FFE45C; }
+.lux-closure-award { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 6px auto 16px; max-width: 420px; padding: 14px; border-radius: 20px; background: linear-gradient(135deg, #FFE45C, #FF9F1C); color: #0b0614; font: 900 clamp(17px, 5vw, 22px)/1.2 Montserrat, sans-serif; transform: rotate(2deg); box-shadow: 0 6px 0 #B026FF; }
+.lux-closure-award small { font: 800 13px/1.4 Montserrat, sans-serif; }
+.lux-closure-award-icon { font-size: 44px; animation: luxHop 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .lux-closure-award-icon { animation: none; } }
