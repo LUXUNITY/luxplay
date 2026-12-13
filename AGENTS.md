@@ -30,3 +30,4 @@
 - Use shared Winter server pricing/label helpers, atomic family-order fulfilment and a locked winner referral checkout; retries must never issue duplicate child tickets or allow multiple friend bookings.
 - Use the existing server-validated staff password for Winter giveaway management; the draw is atomic, cannot run before the announcement time, and notification retries reuse email keys.
 - Export giveaway marketing contacts only with explicit consent and no suppression; escape spreadsheet cells to prevent formula execution.
+- Temporary venue closures pause new non-Winter bookings via `BOOKINGS_PAUSED` in `src/lib/bookingPause.ts` and `supabase/functions/_shared/booking-pause.ts` (flip both to reopen); existing bookings stay untouched and Winter ticket sales are deliberately excluded.

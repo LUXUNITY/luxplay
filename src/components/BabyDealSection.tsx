@@ -1,3 +1,6 @@
+import BookingPausedNotice from "@/components/BookingPausedNotice";
+import "@/components/TemporaryClosure.css";
+import { BOOKINGS_PAUSED } from "@/lib/bookingPause";
 import { useEffect, useMemo, useState } from "react";
 import { Check, Clock, Loader2, Minus, Plus, Users } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -55,6 +58,7 @@ const BabyDealSection = () => {
     }
   };
 
+  if (BOOKINGS_PAUSED) return <BookingPausedNotice />;
   return (
     <section id="baby-deal" className="relative w-full py-10 md:py-16 px-4 bg-muted">
       <div className="max-w-md mx-auto">

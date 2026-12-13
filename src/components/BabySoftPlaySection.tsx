@@ -1,3 +1,6 @@
+import BookingPausedNotice from "@/components/BookingPausedNotice";
+import "@/components/TemporaryClosure.css";
+import { BOOKINGS_PAUSED } from "@/lib/bookingPause";
 import { motion, useInView } from "framer-motion";
 import { Baby, Users, Loader2, Check, Plus, Minus, Info } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -116,6 +119,7 @@ const BabySoftPlaySection = () => {
     }
   };
 
+  if (BOOKINGS_PAUSED) return <BookingPausedNotice />;
   return (
     <section id="baby-softplay" className="relative overflow-hidden bg-card" ref={ref}>
       <div className="relative z-10 px-4 py-14 max-w-md mx-auto">

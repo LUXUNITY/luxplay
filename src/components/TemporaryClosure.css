@@ -1,0 +1,21 @@
+.lux-closure { padding: 20px 14px 28px; background: radial-gradient(circle at 20% 0%, hsl(305 100% 53% / .28), transparent 55%), radial-gradient(circle at 90% 100%, hsl(187 100% 50% / .22), transparent 55%), #0b0614; }
+.lux-closure-card { max-width: 760px; margin: 0 auto; padding: 26px 18px; border-radius: 28px; text-align: center; background: #150b24; border: 3px solid #FF10F0; box-shadow: 0 0 0 4px #00E5FF33, 0 0 40px #FF10F055; animation: luxClosurePulse 3.5s ease-in-out infinite; }
+.lux-closure-kicker { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #39FF14; color: #0b0614; font: 900 13px Montserrat, sans-serif; }
+.lux-closure-title { margin: 16px 0 10px; font: 900 clamp(34px, 10vw, 64px)/1.02 Montserrat, sans-serif; text-transform: uppercase; color: #fff; text-shadow: 3px 3px 0 #FF10F0, 6px 6px 0 #B026FF; }
+.lux-closure-title span { display: block; color: #00E5FF; text-shadow: 3px 3px 0 #B026FF, 6px 6px 0 #0b0614; }
+.lux-closure-notice { margin: 14px auto 18px; max-width: 520px; padding: 12px 16px; border-radius: 18px; background: #FF10F0; color: #0b0614; font: 900 clamp(17px, 4.8vw, 22px)/1.25 Montserrat, sans-serif; }
+.lux-closure-body p { margin: 0 auto 12px; max-width: 600px; color: #f4ecff; font: 700 clamp(15px, 4vw, 17px)/1.55 Montserrat, sans-serif; }
+.lux-closure-body .lux-closure-unity { margin: 18px auto; padding: 14px; border-radius: 18px; border: 3px dashed #39FF14; color: #39FF14; font: 900 clamp(20px, 6vw, 28px)/1.2 Montserrat, sans-serif; }
+.lux-closure-body .lux-closure-sign { color: #00E5FF; font-weight: 900; }
+.lux-closure-follow { margin-top: 18px; color: #fff; font: 900 14px Montserrat, sans-serif; text-transform: uppercase; }
+.lux-closure-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
+.lux-closure-btn { flex: 1 1 140px; max-width: 220px; padding: 14px 18px; border-radius: 999px; color: #0b0614; font: 900 16px Montserrat, sans-serif; text-decoration: none; transition: transform .15s; }
+.lux-closure-btn:hover { transform: translateY(-2px); }
+.lux-closure-fb { background: #00E5FF; }
+.lux-closure-ig { background: linear-gradient(90deg, #FF10F0, #B026FF); }
+.lux-closure-final { margin: 26px 0 4px; font: 900 clamp(28px, 8.5vw, 52px)/1.05 Montserrat, sans-serif; text-transform: uppercase; color: #fff; text-shadow: 3px 3px 0 #B026FF; }
+.lux-closure-final span { color: #FF10F0; text-shadow: 3px 3px 0 #0b0614, 0 0 24px #FF10F088; }
+.lux-closure-paused { margin: 12px auto; max-width: 560px; padding: 18px; border-radius: 20px; text-align: center; background: #150b24; border: 3px solid #FF10F0; color: #f4ecff; font: 700 15px/1.5 Montserrat, sans-serif; }
+.lux-closure-paused-title { color: #fff; font-weight: 900; font-size: 18px; margin-bottom: 6px; }
+@keyframes luxClosurePulse { 50% { box-shadow: 0 0 0 4px #00E5FF55, 0 0 48px #FF10F077; } }
+@media (prefers-reduced-motion: reduce) { .lux-closure-card { animation: none; } }

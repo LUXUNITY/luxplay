@@ -1,3 +1,4 @@
+import { BOOKINGS_PAUSED, BOOKINGS_PAUSED_MESSAGE } from "../_shared/booking-pause.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 
@@ -88,6 +89,8 @@ serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
+
+  if (BOOKINGS_PAUSED && req.method !== "OPTIONS") return new Response(JSON.stringify({ error: BOOKINGS_PAUSED_MESSAGE }), { status: 503, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
   try {
     const body = await req.json();
