@@ -21,6 +21,8 @@ export default function TemporaryClosureAnnouncement() {
           <p>Unfortunately, their little meltdown caused significant damage, so we’ll be closed for the coming week while investigations take place. 🚧</p>
           <p>Whilst we’re heartbroken, we’re certainly not intimidated. We were planning a refurbishment in the New Year anyway… although we wouldn’t recommend their services! 🛠️😅</p>
           <p className="lux-closure-naughty" aria-hidden="true">🚸 NEW: ADULTS’ NAUGHTY CORNER 🪑 (dummies provided 🍼)</p>
+          <p>Santa’s been informed, and these grown men have officially been moved to the <strong className="lux-closure-hl">Naughty List</strong> for 2026. 🎅📜 No presents. Just coal. 🪨</p>
+          <p>But here’s what really matters this Christmas: we have our own little LuxPlay family — a team who genuinely love working here, laugh together every day and fill this place with magic. ✨ No tantrum can break that. 🎄❤️</p>
           <p className="lux-closure-unity">We are Lux Unity, and we stand united. ❤️</p>
           <p>Built by the community, for the community. Your love, kindness and support mean more to us now than ever before — and our amazing team can’t wait to see your little ones again. 🎅✨</p>
           <p>We’re hoping to reopen next week and will keep everyone updated.</p>
