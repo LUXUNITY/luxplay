@@ -30,12 +30,18 @@ const originalPhotos: { src: string; cap: string; pos?: string }[] = [
   { src: pusher.url, cap: "Push for prizes! 🦆" },
   { src: games.url, cap: "Games in every corner 🎮" },
 ];
-const mainPlayPhotos = new Set([slide.url, softplay.url, climb.url, view.url]);
 const photos = MAIN_SOFT_PLAY_HIDDEN
   ? [
       { src: babyWide.url, cap: "Little people. BIG fun! 🍼" },
+      { src: floor.url, cap: "60+ arcade games 🕹️" },
       { src: baby.url, cap: "Baby soft play 🍼" },
-      ...originalPhotos.filter(p => !mainPlayPhotos.has(p.src) && p.src !== baby.url),
+      { src: games.url, cap: "Games in every corner 🎮" },
+      { src: choc.url, cap: "Cosy hot chocolate ☕" },
+      { src: carousel.url, cap: "Coin pusher fun 🪙" },
+      { src: shakes.url, cap: "Shake it up! 🥤" },
+      { src: prizes.url, cap: "Win amazing prizes 🎁" },
+      { src: pusher.url, cap: "Push for prizes! 🦆" },
+      { src: teddy.url, cap: "Win a GIANT teddy! 🧸" },
     ]
   : originalPhotos;
 
