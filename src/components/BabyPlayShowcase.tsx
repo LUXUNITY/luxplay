@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import babyWide from "@/assets/baby-play-focused.jpg.asset.json";
-import babyBallpit from "@/assets/baby-play-ballpit.jpg.asset.json";
+import babyOriginal from "@/assets/gallery-baby-softplay-area.jpg.asset.json";
 import babyVideo from "@/assets/baby-look-focused.mp4.asset.json";
 
 export default function BabyPlayShowcase({ bookingLink = true }: { bookingLink?: boolean }) {
@@ -14,9 +14,9 @@ export default function BabyPlayShowcase({ bookingLink = true }: { bookingLink?:
         <p className="mb-5 font-body text-base text-foreground">Tiny explorers, colourful climbs & ball-pit giggles. With space for grown-ups to sit nearby. 💚</p>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <img src={babyWide.url} alt="Baby soft play with colourful soft shapes and seating nearby" className="aspect-[4/3] w-full rounded-2xl object-cover sm:col-span-2" loading="lazy" />
-          <img src={babyBallpit.url} alt="A closer view of the colourful baby soft-play ball pit" className="aspect-[4/3] w-full rounded-2xl object-cover object-center" loading="lazy" />
+          <img src={babyOriginal.url} alt="Our original baby soft-play area" className="aspect-[4/3] w-full rounded-2xl object-cover object-center" loading="lazy" />
           <figure>
-            <video aria-label="Watch our baby soft-play area" controls playsInline preload="none" poster={babyBallpit.url} className="aspect-[4/3] w-full rounded-2xl bg-background object-cover object-center">
+            <video aria-label="Watch our baby soft-play area" controls playsInline preload="none" poster={babyOriginal.url} className="aspect-[4/3] w-full rounded-2xl bg-background object-cover object-center">
               <source src={babyVideo.url} type="video/mp4" />
             </video>
             <figcaption className="mt-2 font-body text-sm text-neon-green">A little peek inside 🎥</figcaption>

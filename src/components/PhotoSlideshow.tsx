@@ -13,7 +13,6 @@ import climb from "@/assets/gallery-softplay-climbing-frame.jpg.asset.json";
 import teddy from "@/assets/gallery-giant-teddy-prize.jpg.asset.json";
 import pusher from "@/assets/gallery-coin-pusher-prizes.jpg.asset.json";
 import babyWide from "@/assets/baby-play-focused.jpg.asset.json";
-import babyBallpit from "@/assets/baby-play-ballpit.jpg.asset.json";
 import { MAIN_SOFT_PLAY_HIDDEN } from "@/lib/bookingPause";
 
 const originalPhotos: { src: string; cap: string; pos?: string }[] = [
@@ -35,7 +34,7 @@ const mainPlayPhotos = new Set([slide.url, softplay.url, climb.url, view.url]);
 const photos = MAIN_SOFT_PLAY_HIDDEN
   ? [
       { src: babyWide.url, cap: "Little people. BIG fun! 🍼" },
-      { src: babyBallpit.url, cap: "Baby soft play · under 3s 💚", pos: "object-center" },
+      { src: baby.url, cap: "Baby soft play 🍼" },
       ...originalPhotos.filter(p => !mainPlayPhotos.has(p.src) && p.src !== baby.url),
     ]
   : originalPhotos;
