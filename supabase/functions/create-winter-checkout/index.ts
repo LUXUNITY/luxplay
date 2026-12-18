@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { WINTER_SALES_PAUSED, WINTER_SALES_PAUSED_MESSAGE } from "../_shared/booking-pause.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.100.1";
 
 import { corsHeaders as sdkCors } from "npm:@supabase/supabase-js@2.100.1/cors";
@@ -31,6 +32,7 @@ const ukTodayISO = () => {
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  if (WINTER_SALES_PAUSED) return new Response(JSON.stringify({ error: WINTER_SALES_PAUSED_MESSAGE }), { status: 503, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
   try {

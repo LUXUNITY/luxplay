@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import PhotoSlideshow from "@/components/PhotoSlideshow";
 import WinterGiveawayTeaser from "@/components/WinterGiveawayTeaser";
 import { WINTER_WONDERLAND_VISIBLE } from "@/lib/publicPromotions";
+import { MAIN_SOFT_PLAY_HIDDEN } from "@/lib/bookingPause";
 import { winterFamilyEvent } from "@/lib/winterFamilyPackages";
 import "@/components/WinterWonderland.css";
 import christmasScene from "@/assets/winter-christmas-scene.jpg";
@@ -31,7 +32,9 @@ import santaHat from "@/assets/christmas-soft-hat.png";
 import "@/pages/ArcadeHire.css";
 
 const tiles = [
-  { href: "/softplay", emoji: "🛝", title: "BOOK SOFT PLAY", detail: "Big kids & little ones", cls: "bg-neon-cyan hover:bg-neon-cyan/90" },
+  MAIN_SOFT_PLAY_HIDDEN
+    ? { href: "/softplay", emoji: "🍼", title: "BOOK BABY SOFT PLAY", detail: "For under 3s", cls: "bg-neon-cyan hover:bg-neon-cyan/90" }
+    : { href: "/softplay", emoji: "🛝", title: "BOOK SOFT PLAY", detail: "Big kids & little ones", cls: "bg-neon-cyan hover:bg-neon-cyan/90" },
   { href: "/arcade-credits", emoji: "🕹️", title: "ARCADE CREDITS", detail: "Let the games begin!", cls: "bg-neon-green hover:bg-neon-green/90" },
   { href: "/memberships", emoji: "⭐", title: "SOFT PLAY MEMBERSHIPS", detail: "Unlimited soft play · from 70p a day", cls: "bg-neon-purple hover:bg-neon-purple/90" },
   { href: "/parties", emoji: "🎂", title: "PARTY PACKAGES", detail: "Their biggest day. Our biggest fun.", cls: "bg-neon-pink hover:bg-neon-pink/90" },
@@ -51,7 +54,7 @@ export default function HeroSection() {
         <h1 className="home-cute-logo font-logo" aria-label="LUXPLAY">{"LUXPLAY".split("").map((letter, i) => <span key={i} aria-hidden="true" className={letters[i]} style={{ animationDelay: `${i * 0.12}s` }}>{letter}</span>)}</h1></div>
         <ul className="home-fun-list mx-auto mt-5 flex max-w-md flex-wrap justify-center gap-2.5 px-4 font-body text-sm" aria-label="What's inside LuxPlay">
           <li className="bg-neon-cyan text-ink" style={{ animationDelay: "0.0s" }}><span className="home-fun-emoji" aria-hidden="true">🕹️</span> 60+ arcade games</li>
-          <li className="bg-neon-pink text-ink" style={{ animationDelay: "0.3s" }}><span className="home-fun-emoji" aria-hidden="true">🏰</span> 3-level soft play</li>
+          {!MAIN_SOFT_PLAY_HIDDEN && <li className="bg-neon-pink text-ink" style={{ animationDelay: "0.3s" }}><span className="home-fun-emoji" aria-hidden="true">🏰</span> 3-level soft play</li>}
           <li className="bg-neon-green text-ink" style={{ animationDelay: "0.6s" }}><span className="home-fun-emoji" aria-hidden="true">🍼</span> Baby soft play</li>
           <li className="bg-neon-purple text-ink" style={{ animationDelay: "0.8999999999999999s" }}><span className="home-fun-emoji" aria-hidden="true">🎁</span> Prizes to win</li>
           <li className="bg-neon-cyan text-ink" style={{ animationDelay: "1.2s" }}><span className="home-fun-emoji" aria-hidden="true">🍔</span> Delicious hot food</li>

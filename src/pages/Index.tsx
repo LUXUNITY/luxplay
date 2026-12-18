@@ -4,7 +4,6 @@ import SteveMemorial from "@/components/SteveMemorial";
 import FooterSection from "@/components/FooterSection";
 import FuneralClosureBanner from "@/components/FuneralClosureBanner";
 import ChristmasLights from "@/components/ChristmasLights";
-import TemporaryClosureAnnouncement from "@/components/TemporaryClosureAnnouncement";
 import WinterStrip from "@/components/WinterStrip";
 import { WINTER_WONDERLAND_VISIBLE } from "@/lib/publicPromotions";
 
@@ -20,7 +19,6 @@ export default function Index() {
   if (destination) return <Navigate to={destination} replace />;
   return (
     <main className="min-h-screen bg-background">
-      <TemporaryClosureAnnouncement />
       <SteveMemorial />
       <FuneralClosureBanner />
       <ChristmasLights />

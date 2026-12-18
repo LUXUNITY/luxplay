@@ -1,6 +1,6 @@
 import BookingPausedNotice from "@/components/BookingPausedNotice";
 import "@/components/TemporaryClosure.css";
-import { BOOKINGS_PAUSED } from "@/lib/bookingPause";
+import { BOOKINGS_PAUSED, MAIN_SOFT_PLAY_HIDDEN } from "@/lib/bookingPause";
 import { motion, useInView } from "framer-motion";
 import { Baby, Users, Loader2, Check, Plus, Minus, Info } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -360,7 +360,7 @@ const BabySoftPlaySection = () => {
             <ul className="font-body text-foreground/70 text-xs space-y-1 list-disc list-inside">
               <li>Under 3s only</li>
               <li>Up to 2 adults free per baby</li>
-              <li>3+? Book main Soft Play</li>
+              {!MAIN_SOFT_PLAY_HIDDEN && <li>3+? Book main Soft Play</li>}
               <li>Supervisors must be 13+</li>
             </ul>
           </div>

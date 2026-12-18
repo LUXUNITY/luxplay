@@ -6,6 +6,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
+import { MAIN_SOFT_PLAY_HIDDEN } from "@/lib/bookingPause";
 import { readFnError } from "@/components/MembershipJoin";
 import { MEMBERSHIP_TIERS, membershipPricePence, formatMembershipPrice, type MembershipBillingPeriod } from "@/lib/membership";
 
@@ -91,7 +92,7 @@ export default function MyMembership() {
                   <p className="font-extrabold">Booked: {new Date(b.session_date).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })} · {label(b.session_time)}</p>
                   <button disabled={busy} className="mt-1 text-sm text-neon-pink underline" onClick={() => act({ action: "cancel_booking", membershipId: p.id, bookingCode: b.booking_code }, "Booking cancelled.")}>Cancel this booking</button>
                 </div>
-              )) : live && (
+              )) : live && (MAIN_SOFT_PLAY_HIDDEN ? <p className="mt-4 rounded-lg border border-border p-3 text-sm font-bold">Soft play session booking is paused for now. Your pass is safe — we’ll let you know when it’s back.</p> :
                 <div className="mt-4 rounded-lg border border-border p-3">
                   <p className="font-extrabold">Book a free session</p>
                   <select aria-label="Date" className="mt-2 w-full rounded-md border border-border bg-background p-2" value={sel.d} onChange={e => setPick({ ...pick, [p.id]: { d: e.target.value, t: "" } })}>

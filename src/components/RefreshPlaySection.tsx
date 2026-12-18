@@ -1,6 +1,6 @@
 import BookingPausedNotice from "@/components/BookingPausedNotice";
 import "@/components/TemporaryClosure.css";
-import { BOOKINGS_PAUSED } from "@/lib/bookingPause";
+import { BOOKINGS_PAUSED, MAIN_SOFT_PLAY_HIDDEN } from "@/lib/bookingPause";
 import { useEffect, useMemo, useState } from "react";
 import { Loader2, Snowflake, Gift, Clock, Users, Plus, Minus, Check } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -94,6 +94,7 @@ const RefreshPlaySection = () => {
     }
   };
 
+  if (MAIN_SOFT_PLAY_HIDDEN) return null;
   if (BOOKINGS_PAUSED) return <BookingPausedNotice />;
   return (
     <section id="refresh-play" className="relative overflow-hidden">

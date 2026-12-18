@@ -1,4 +1,4 @@
-import { BOOKINGS_PAUSED, BOOKINGS_PAUSED_MESSAGE } from "../_shared/booking-pause.ts";
+import { BOOKINGS_PAUSED, BOOKINGS_PAUSED_MESSAGE, MAIN_SOFT_PLAY_PAUSED, MAIN_SOFT_PLAY_PAUSED_MESSAGE } from "../_shared/booking-pause.ts";
 // Monthly or yearly soft play memberships billed by Square subscriptions.
 // Actions (signed-in parents only): join, mine, book, cancel.
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
@@ -170,6 +170,7 @@ Deno.serve(async (req) => {
 
     if (action === "book") {
       if (BOOKINGS_PAUSED) return json(503, { error: BOOKINGS_PAUSED_MESSAGE });
+      if (MAIN_SOFT_PLAY_PAUSED) return json(503, { error: MAIN_SOFT_PLAY_PAUSED_MESSAGE });
       const d = String(body.sessionDate ?? ""), t = String(body.sessionTime ?? "");
       if (!isBookable(d, t)) return json(400, { error: "That session isn't available — please pick another." });
       await refresh(m);
