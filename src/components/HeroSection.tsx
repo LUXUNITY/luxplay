@@ -61,6 +61,12 @@ export default function HeroSection() {
         </ul>
         <p className="mt-3 inline-flex items-center gap-1 font-body text-xs text-muted-foreground"><MapPin size={14} /> Sovereign Centre · Boscombe, Bournemouth</p>
       </header>
+      {MAIN_SOFT_PLAY_HIDDEN && <aside aria-label="Soft play refurbishment update" className="mx-auto mt-5 max-w-3xl px-5">
+        <div className="rounded-2xl border-2 border-neon-purple bg-gradient-to-r from-neon-purple/20 via-neon-pink/10 to-neon-cyan/20 px-4 py-4">
+          <p className="font-body text-lg font-black text-neon-cyan">Exciting changes are coming! 🎉</p>
+          <p className="mt-2 font-body text-sm leading-relaxed text-foreground">Our main soft play is taking a little break ahead of an exciting refurbishment. <span className="text-neon-green">All other attractions remain open for endless fun!</span></p>
+        </div>
+      </aside>}
       {WINTER_WONDERLAND_VISIBLE && <WinterGiveawayTeaser />}
       <nav aria-label="Plan your LuxPlay visit" className="mx-auto mt-6 grid max-w-3xl grid-cols-2 gap-4 px-5">
         {WINTER_WONDERLAND_VISIBLE && <Link id="home-winter" to="/christmas" className="home-xmas-feature scroll-mt-20 winter-deal col-span-2" aria-label="Winter Wonderland – book tickets">
