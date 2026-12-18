@@ -4,8 +4,6 @@ import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SoftPlaySection from "@/components/SoftPlaySection";
 import BabySoftPlaySection from "@/components/BabySoftPlaySection";
-import BabyPlayShowcase from "@/components/BabyPlayShowcase";
-import { MAIN_SOFT_PLAY_HIDDEN } from "@/lib/bookingPause";
 import PreSaleSection from "@/components/PreSaleSection";
 import WinterWonderland from "@/components/WinterWonderland";
 import VenueSection from "@/components/VenueSection";
@@ -23,7 +21,7 @@ export default function OfferPage({ offer }: { offer: "softplay" | "credits" | "
       <nav className="mx-auto max-w-6xl px-5 py-4" aria-label="Back to homepage">
         <Button asChild variant="link" className="px-0 text-neon-cyan"><Link to="/"><ArrowLeft /> Back to LuxPlay</Link></Button>
       </nav>
-      {offer === "softplay" && <>{MAIN_SOFT_PLAY_HIDDEN && <BabyPlayShowcase bookingLink={false} />}<SoftPlaySection /><BabySoftPlaySection /></>}
+      {offer === "softplay" && <><SoftPlaySection /><BabySoftPlaySection /></>}
       {offer === "credits" && <PreSaleSection />}
       {offer === "christmas" && <div className="mx-auto max-w-6xl"><WinterWonderland /></div>}
       {offer === "about" && <><VenueSection /><FeaturesSection /></>}
