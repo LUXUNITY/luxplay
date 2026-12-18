@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PhotoSlideshow from "@/components/PhotoSlideshow";
+import BabyPlayShowcase from "@/components/BabyPlayShowcase";
 import WinterGiveawayTeaser from "@/components/WinterGiveawayTeaser";
 import { WINTER_WONDERLAND_VISIBLE } from "@/lib/publicPromotions";
 import { MAIN_SOFT_PLAY_HIDDEN } from "@/lib/bookingPause";
@@ -61,6 +62,7 @@ export default function HeroSection() {
         </ul>
         <p className="mt-3 inline-flex items-center gap-1 font-body text-xs text-muted-foreground"><MapPin size={14} /> Sovereign Centre · Boscombe, Bournemouth</p>
       </header>
+      {MAIN_SOFT_PLAY_HIDDEN && <BabyPlayShowcase />}
       {WINTER_WONDERLAND_VISIBLE && <WinterGiveawayTeaser />}
       <nav aria-label="Plan your LuxPlay visit" className="mx-auto mt-6 grid max-w-3xl grid-cols-2 gap-4 px-5">
         {WINTER_WONDERLAND_VISIBLE && <Link id="home-winter" to="/christmas" className="home-xmas-feature scroll-mt-20 winter-deal col-span-2" aria-label="Winter Wonderland – book tickets">

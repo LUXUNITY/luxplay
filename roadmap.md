@@ -56,3 +56,5 @@
 - [ ] First real revised-family-package payment, email and door scan: owner must make a paid purchase; checkout handoff verified without charging.
 - [ ] Staff winner draw/email and valid winner-referral redemption: draw stays locked until 16 December, 3pm; staff-password access was not available for an authenticated check.
 - [x] Open baby soft play afternoons on 19–23 December (owner's answer, 18 Dec).
+- [x] Showcase baby soft play with subtly cleaned real media; hide main-play photos without deleting them and verify phone/desktop views.
+- [x] Keep the baby slideshow; exclude roof/scaffolding and remove the unrelated child from showcase media.

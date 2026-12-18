@@ -4,11 +4,13 @@ import softplayAsset from "@/assets/real-softplay-v2.png.asset.json";
 import babySoftplayAsset from "@/assets/real-baby-softplay.png.asset.json";
 import prizeAsset from "@/assets/real-prize-redemption.jpg.asset.json";
 import cafeAsset from "@/assets/real-cafe.png.asset.json";
+import babyWide from "@/assets/baby-play-focused.jpg.asset.json";
+import { MAIN_SOFT_PLAY_HIDDEN } from "@/lib/bookingPause";
 
 const venues = [
   { img: arcadeAsset.url, label: "ARCADE", altLabel: "ARCADE ZONE", bg: "bg-neon-green", shadow: "#5EA80F" },
-  { img: softplayAsset.url, label: "PLAY", altLabel: "SOFT PLAY", bg: "bg-neon-cyan", shadow: "#B37A00" },
-  { img: babySoftplayAsset.url, label: "BABIES", altLabel: "BABY SOFT PLAY", bg: "bg-neon-pink", shadow: "#B34A00" },
+  ...(!MAIN_SOFT_PLAY_HIDDEN ? [{ img: softplayAsset.url, label: "PLAY", altLabel: "SOFT PLAY", bg: "bg-neon-cyan", shadow: "#B37A00" }] : []),
+  { img: MAIN_SOFT_PLAY_HIDDEN ? babyWide.url : babySoftplayAsset.url, label: "BABIES", altLabel: "BABY SOFT PLAY", bg: "bg-neon-pink", shadow: "#B34A00" },
   { img: prizeAsset.url, label: "PRIZES", altLabel: "PRIZE REDEMPTION", bg: "bg-neon-pink", shadow: "#B34A00" },
   { img: cafeAsset.url, label: "CAFÉ", altLabel: "CAFÈ", bg: "bg-neon-cyan", shadow: "#B37A00" },
 ];

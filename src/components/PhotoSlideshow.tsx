@@ -12,8 +12,11 @@ import carousel from "@/assets/gallery-coin-carousel.jpg.asset.json";
 import climb from "@/assets/gallery-softplay-climbing-frame.jpg.asset.json";
 import teddy from "@/assets/gallery-giant-teddy-prize.jpg.asset.json";
 import pusher from "@/assets/gallery-coin-pusher-prizes.jpg.asset.json";
+import babyWide from "@/assets/baby-play-focused.jpg.asset.json";
+import babyBallpit from "@/assets/baby-ballpit-focused.jpg.asset.json";
+import { MAIN_SOFT_PLAY_HIDDEN } from "@/lib/bookingPause";
 
-const photos: { src: string; cap: string; pos?: string }[] = [
+const originalPhotos: { src: string; cap: string; pos?: string }[] = [
   { src: slide.url, cap: "Whoosh! 🛝 3-level soft play" },
   { src: floor.url, cap: "60+ arcade games 🕹️" },
   { src: baby.url, cap: "Baby soft play 🍼" },
@@ -28,6 +31,14 @@ const photos: { src: string; cap: string; pos?: string }[] = [
   { src: pusher.url, cap: "Push for prizes! 🦆" },
   { src: games.url, cap: "Games in every corner 🎮" },
 ];
+const mainPlayPhotos = new Set([slide.url, softplay.url, climb.url, view.url]);
+const photos = MAIN_SOFT_PLAY_HIDDEN
+  ? [
+      { src: babyWide.url, cap: "Little people. BIG fun! 🍼" },
+      { src: babyBallpit.url, cap: "Baby soft play · under 3s 💚", pos: "object-top" },
+      ...originalPhotos.filter(p => !mainPlayPhotos.has(p.src) && p.src !== baby.url),
+    ]
+  : originalPhotos;
 
 export default function PhotoSlideshow() {
   const [i, setI] = useState(0);
