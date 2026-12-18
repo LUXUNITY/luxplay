@@ -78,12 +78,8 @@ export const isSoftPlaySlotBlocked = (dateISO: string, time: string) =>
 
 // Private-party closures — baby (under 3s) soft play
 const BABY_BLOCKED_SLOTS: Record<string, string[]> = {
+  // 19–23 Dec afternoons reopened for baby soft play (18 Dec 2026): Winter Wonderland is off sale.
   "2026-11-25": ["16:00", "18:00"], // One-off evening session closure
-  "2026-12-19": ["14:00", "16:00", "18:00"], // Winter Wonderland evening — event tickets only
-  "2026-12-20": ["14:00", "16:00", "18:00"], // Winter Wonderland evening — event tickets only
-  "2026-12-21": ["14:00", "16:00", "18:00"], // Winter Wonderland evening — event tickets only
-  "2026-12-22": ["14:00", "16:00", "18:00"], // Winter Wonderland evening — event tickets only
-  "2026-12-23": ["14:00", "16:00", "18:00"], // Winter Wonderland evening — event tickets only
   "2026-08-15": ["14:00"], // private party
   "2026-09-01": ["14:00"], // private party
   "2026-09-05": ["10:00"], // private party
