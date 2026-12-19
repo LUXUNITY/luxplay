@@ -31,4 +31,4 @@
 - Use the existing server-validated staff password for Winter giveaway management; the draw is atomic, cannot run before the announcement time, and notification retries reuse email keys.
 - Export giveaway marketing contacts only with explicit consent and no suppression; escape spreadsheet cells to prevent formula execution.
 - Booking switches are mirrored and tested together in `src/lib/bookingPause.ts` and `supabase/functions/_shared/booking-pause.ts`: full closure, main-soft-play-only (baby stays open) and Winter sales; existing bookings and tickets are never touched.
-- Payment verifiers call `checkClaim` (`_shared/checkout-claim.ts`) first, so an order number alone never exposes or changes a purchase.
+- Payment verifiers call `checkClaim` (`_shared/checkout-claim.ts`) first, so an order number alone never exposes a purchase.
