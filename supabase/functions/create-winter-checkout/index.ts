@@ -1,3 +1,4 @@
+import { issueClaimToken, saveClaim, withClaim } from "../_shared/checkout-claim.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { WINTER_SALES_PAUSED, WINTER_SALES_PAUSED_MESSAGE } from "../_shared/booking-pause.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.100.1";
@@ -37,6 +38,7 @@ serve(async (req) => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
   try {
     const body = await req.json();
+    const claimToken = issueClaimToken(body);
     const { sessionDate, parentName, parentPhone } = body;
     const quantity = typeof body.ticketCount === "number" && Number.isFinite(body.ticketCount)
       ? body.ticketCount : 0;
@@ -115,7 +117,7 @@ serve(async (req) => {
           },
         },
         checkout_options: {
-          redirect_url: `${origin}/softplay-success`,
+          redirect_url: withClaim(`${origin}/softplay-success`, claimToken),
           ask_for_shipping_address: false,
         },
       }),
@@ -127,6 +129,7 @@ serve(async (req) => {
     }
     const url = result.payment_link?.url;
     if (!url || !result.payment_link?.order_id) return json({ error: "Checkout could not start." }, 502);
+    if (!(await saveClaim(result.payment_link.order_id, claimToken))) return json({ error: "Checkout could not start. Please try again." }, 502);
     if (friendCode) {
       const { error } = await supabase.from("winter_giveaway_state").update({ friend_order_id: result.payment_link.order_id, friend_payment_url: url }).eq("id", 1).eq("friend_code", friendCode);
       if (error) return json({ error: "Could not save friend checkout. Please retry." }, 503);

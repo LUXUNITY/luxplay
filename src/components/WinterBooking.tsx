@@ -59,7 +59,7 @@ const WinterBooking = ({ familyChildren }: { familyChildren?: number }) => {
     setLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke("create-winter-checkout", {
-        body: { sessionDate: night, ticketCount, parentName: parentName.trim(), parentPhone: parentPhone.trim(), parentEmail, familyPackage: !!familyPackage, friendCode: familyPackage ? friendCode.trim() : "" },
+        body: { sessionDate: night, ticketCount, parentName: parentName.trim(), parentPhone: parentPhone.trim(), parentEmail, familyPackage: !!familyPackage, friendCode: familyPackage ? friendCode.trim() : "", secureReturn: true },
       });
       if (error) {
         let msg = error.message;

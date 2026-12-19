@@ -50,7 +50,7 @@ const HalloweenBookingSection = () => {
     setLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke("create-halloween-checkout", {
-        body: { sessionDate: night, ticketCount: count, parentName: parentName.trim(), parentPhone: parentPhone.trim() },
+        body: { sessionDate: night, ticketCount: count, parentName: parentName.trim(), parentPhone: parentPhone.trim(), secureReturn: true },
       });
       if (error) {
         const ctx: any = (error as any).context;

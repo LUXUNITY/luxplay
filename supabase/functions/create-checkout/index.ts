@@ -1,3 +1,4 @@
+import { issueClaimToken, saveClaim, withClaim } from "../_shared/checkout-claim.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 
 const corsHeaders = {
@@ -24,7 +25,9 @@ serve(async (req) => {
   }
 
   try {
-    const { packageId } = await req.json();
+    const body = await req.json();
+    const { packageId } = body;
+    const claimToken = issueClaimToken(body);
     const pkg = typeof packageId === "string" ? PACKAGES[packageId] : undefined;
 
     if (!pkg) {
@@ -59,7 +62,7 @@ serve(async (req) => {
         },
       },
       checkout_options: {
-        redirect_url: `${siteUrl}/payment-success`,
+        redirect_url: withClaim(`${siteUrl}/payment-success`, claimToken),
         ask_for_shipping_address: false,
       },
     };
@@ -78,6 +81,8 @@ serve(async (req) => {
       console.error("Square credits checkout error:", JSON.stringify(result));
       throw new Error(result.errors?.[0]?.detail || "Square checkout failed");
     }
+
+    if (!(await saveClaim(result.payment_link?.order_id, claimToken))) throw new Error("Checkout could not start. Please try again.");
 
     return new Response(JSON.stringify({ url: result.payment_link?.url }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },

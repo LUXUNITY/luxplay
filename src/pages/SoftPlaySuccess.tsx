@@ -31,6 +31,8 @@ const SESSION_LABELS: Record<string, string> = {
 const SoftPlaySuccess = () => {
   const [searchParams] = useSearchParams();
   const sessionId = searchParams.get("orderId") || searchParams.get("session_id");
+  // One-time proof issued at checkout, so only the buyer can open this confirmation.
+  const claim = searchParams.get("claim") || undefined;
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -50,7 +52,7 @@ const SoftPlaySuccess = () => {
       for (let attempt = 0; attempt < 4; attempt++) {
         try {
           const { data, error: fnError } = await supabase.functions.invoke("verify-softplay-payment", {
-            body: { sessionId },
+            body: { sessionId, claim },
           });
           if (fnError) throw fnError;
           if (data?.bookings?.length) {
@@ -76,7 +78,7 @@ const SoftPlaySuccess = () => {
 
     fetchBooking();
 
-  }, [sessionId]);
+  }, [sessionId, claim]);
 
   const copyCode = () => {
     if (booking?.booking_code) {

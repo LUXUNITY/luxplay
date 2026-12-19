@@ -15,6 +15,8 @@ interface Order {
 const PaymentSuccess = () => {
   const [searchParams] = useSearchParams();
   const sessionId = searchParams.get("orderId") || searchParams.get("session_id");
+  // One-time proof issued at checkout, so only the buyer can open this confirmation.
+  const claim = searchParams.get("claim") || undefined;
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -33,7 +35,7 @@ const PaymentSuccess = () => {
       for (let attempt = 0; attempt < 4; attempt++) {
         try {
           const { data, error: fnError } = await supabase.functions.invoke("verify-payment", {
-            body: { sessionId },
+            body: { sessionId, claim },
           });
           if (fnError) throw fnError;
           if (data?.order) {
@@ -56,7 +58,7 @@ const PaymentSuccess = () => {
 
     fetchOrder();
 
-  }, [sessionId]);
+  }, [sessionId, claim]);
 
   const copyCode = () => {
     if (order?.redemption_code) {

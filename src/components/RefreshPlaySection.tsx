@@ -79,6 +79,7 @@ const RefreshPlaySection = () => {
           childCount,
           parentName: parentName.trim(),
           parentPhone: parentPhone.trim(),
+          secureReturn: true,
         },
       });
       if (error) throw error;

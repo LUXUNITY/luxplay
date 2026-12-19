@@ -1,3 +1,4 @@
+import { issueClaimToken, saveClaim, withClaim } from "../_shared/checkout-claim.ts";
 import { BOOKINGS_PAUSED, BOOKINGS_PAUSED_MESSAGE } from "../_shared/booking-pause.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
@@ -62,6 +63,7 @@ serve(async (req) => {
 
   try {
     const body = await req.json();
+    const claimToken = issueClaimToken(body);
     const { sessionTime, sessionDate, parentName, parentPhone } = body;
     const quantity = typeof body.babyCount === "number" && Number.isFinite(body.babyCount)
       ? Math.floor(body.babyCount)
@@ -130,7 +132,7 @@ serve(async (req) => {
         },
       },
       checkout_options: {
-        redirect_url: `${origin}/baby-softplay-success`,
+        redirect_url: withClaim(`${origin}/baby-softplay-success`, claimToken),
         ask_for_shipping_address: false,
       },
     };
@@ -149,6 +151,8 @@ serve(async (req) => {
       console.error("Square baby deal checkout error:", result);
       throw new Error(result.errors?.[0]?.detail || "Square checkout failed");
     }
+
+    if (!(await saveClaim(result.payment_link?.order_id, claimToken))) throw new Error("Checkout could not start. Please try again.");
 
     return new Response(JSON.stringify({ url: result.payment_link?.url }), {
       status: 200,

@@ -1,3 +1,4 @@
+import { issueClaimToken, saveClaim, withClaim } from "../_shared/checkout-claim.ts";
 import { BOOKINGS_PAUSED, BOOKINGS_PAUSED_MESSAGE, MAIN_SOFT_PLAY_PAUSED, MAIN_SOFT_PLAY_PAUSED_MESSAGE } from "../_shared/booking-pause.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
@@ -103,6 +104,7 @@ serve(async (req) => {
 
   try {
     const body = await req.json();
+    const claimToken = issueClaimToken(body);
     const { sessionTime, sessionDate, parentName, parentPhone } = body;
 
     const dealKey = typeof body.deal === "string" && DEALS[body.deal] ? body.deal : "play";
@@ -195,7 +197,7 @@ serve(async (req) => {
         },
       },
       checkout_options: {
-        redirect_url: `${origin}/softplay-success`,
+        redirect_url: withClaim(`${origin}/softplay-success`, claimToken),
         ask_for_shipping_address: false,
       },
     };
@@ -217,6 +219,12 @@ serve(async (req) => {
       const detail = err ? `${err.code || ""}: ${err.detail || ""} (field: ${err.field || "?"})` : "Square checkout failed";
       return new Response(JSON.stringify({ error: detail }), {
         status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    if (!(await saveClaim(json.payment_link?.order_id, claimToken))) {
+      return new Response(JSON.stringify({ error: "Checkout could not start. Please try again." }), {
+        status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 

@@ -1,3 +1,4 @@
+import { checkClaim, CLAIM_DENIED_MESSAGE } from "../_shared/checkout-claim.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 
@@ -96,7 +97,8 @@ async function squareRefund(accessToken: string, paymentId: string, amount: numb
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        idempotency_key: crypto.randomUUID(),
+        // Stable key: a retry can never refund the same payment twice.
+        idempotency_key: `full-${paymentId}`.slice(0, 45),
         payment_id: paymentId,
         amount_money: { amount, currency: "GBP" },
         reason: "Session full",
@@ -121,10 +123,18 @@ serve(async (req) => {
   }
 
   try {
-    const { sessionId } = await req.json();
+    const { sessionId, claim } = await req.json();
     if (!sessionId || typeof sessionId !== "string" || !VALID_ORDER_ID.test(sessionId)) {
       return new Response(JSON.stringify({ error: "Missing order ID" }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // Only the buyer (who holds the proof issued at checkout) may confirm this order.
+    // Checked before any booking, order or Square lookup.
+    if (!(await checkClaim(sessionId, claim))) {
+      return new Response(JSON.stringify({ error: CLAIM_DENIED_MESSAGE }), {
+        status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
@@ -281,7 +291,8 @@ serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200,
     });
   } catch (error) {
-    return new Response(JSON.stringify({ error: (error as Error).message }), {
+    console.error("Payment confirmation failed:", (error as Error).message);
+    return new Response(JSON.stringify({ error: "We couldn't confirm your payment just now. Please try again." }), {
       status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }

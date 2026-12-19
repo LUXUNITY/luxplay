@@ -88,6 +88,25 @@ export type Database = {
         }
         Relationships: []
       }
+      checkout_claims: {
+        Row: {
+          claim_hash: string | null
+          created_at: string
+          order_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          claim_hash?: string | null
+          created_at?: string
+          order_id: string
+        }
+        Update: {
+          claim_hash?: string | null
+          created_at?: string
+          order_id?: string
+        }
+        Relationships: []
+      }
       email_send_log: {
         Row: {
           created_at: string

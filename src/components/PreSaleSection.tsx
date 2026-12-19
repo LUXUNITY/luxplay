@@ -32,7 +32,7 @@ const PreSaleSection = () => {
     setLoading(id);
     try {
       const { data, error } = await supabase.functions.invoke("create-checkout", {
-        body: { packageId: id },
+        body: { packageId: id, secureReturn: true },
       });
       if (error) throw error;
       if (data?.url) window.location.href = data.url;

@@ -46,7 +46,7 @@ const BabyDealSection = () => {
     setLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke("create-baby-deal-checkout", {
-        body: { sessionDate: selectedDate, sessionTime: selectedSession, babyCount, parentName: parentName.trim(), parentPhone: parentPhone.trim() },
+        body: { sessionDate: selectedDate, sessionTime: selectedSession, babyCount, parentName: parentName.trim(), parentPhone: parentPhone.trim(), secureReturn: true },
       });
       if (error) throw error;
       if (!data?.url) throw new Error(data?.error || "Checkout could not be created");

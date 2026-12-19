@@ -1,3 +1,4 @@
+import { issueClaimToken, saveClaim, withClaim } from "../_shared/checkout-claim.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 
@@ -36,6 +37,7 @@ serve(async (req) => {
 
   try {
     const body = await req.json();
+    const claimToken = issueClaimToken(body);
     const { sessionDate, parentName, parentPhone } = body;
     const quantity = typeof body.ticketCount === "number" && Number.isFinite(body.ticketCount)
       ? Math.floor(body.ticketCount) : 0;
@@ -118,7 +120,7 @@ serve(async (req) => {
           },
         },
         checkout_options: {
-          redirect_url: `${origin}/softplay-success`,
+          redirect_url: withClaim(`${origin}/softplay-success`, claimToken),
           ask_for_shipping_address: false,
         },
       }),
@@ -128,6 +130,7 @@ serve(async (req) => {
       console.error("Square halloween checkout error:", JSON.stringify(result));
       return json({ error: result.errors?.[0]?.detail || "Checkout failed" }, 500);
     }
+    if (!(await saveClaim(result.payment_link?.order_id, claimToken))) return json({ error: "Checkout could not start. Please try again." }, 502);
     return json({ url: result.payment_link?.url });
   } catch (error) {
     return json({ error: (error as Error).message }, 500);

@@ -1,3 +1,4 @@
+import { checkClaim, CLAIM_DENIED_MESSAGE } from "../_shared/checkout-claim.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 
@@ -78,11 +79,19 @@ serve(async (req) => {
   }
 
   try {
-    const { sessionId } = await req.json();
+    const { sessionId, claim } = await req.json();
     if (!sessionId || typeof sessionId !== "string" || !VALID_ORDER_ID.test(sessionId)) {
       return new Response(JSON.stringify({ error: "Missing order ID" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // Only the buyer (who holds the proof issued at checkout) may confirm this order.
+    // Checked before any booking, order or Square lookup.
+    if (!(await checkClaim(sessionId, claim))) {
+      return new Response(JSON.stringify({ error: CLAIM_DENIED_MESSAGE }), {
+        status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
@@ -120,11 +129,8 @@ serve(async (req) => {
     });
     const orderJson = await orderResp.json();
     if (!orderResp.ok) {
-      console.error("Square order fetch failed:", JSON.stringify(orderJson));
-      const err = orderJson.errors?.[0];
-      return new Response(JSON.stringify({
-        error: `Could not verify payment: ${err?.code || ""} ${err?.detail || ""}`.trim(),
-      }), { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      console.error("Square order fetch failed:", orderJson.errors?.[0]?.code);
+      return new Response(JSON.stringify({ error: "Could not verify payment" }), { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
     const order = orderJson.order;
@@ -238,7 +244,8 @@ serve(async (req) => {
       status: 200,
     });
   } catch (error) {
-    return new Response(JSON.stringify({ error: (error as Error).message }), {
+    console.error("Payment confirmation failed:", (error as Error).message);
+    return new Response(JSON.stringify({ error: "We couldn't confirm your payment just now. Please try again." }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 500,
     });

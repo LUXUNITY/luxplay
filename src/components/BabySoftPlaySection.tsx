@@ -101,6 +101,7 @@ const BabySoftPlaySection = () => {
             babyCount,
             parentName: parentName.trim(),
             parentPhone: parentPhone.trim(),
+            secureReturn: true,
           },
         },
       );

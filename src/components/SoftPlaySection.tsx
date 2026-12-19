@@ -101,6 +101,7 @@ const SoftPlaySection = () => {
             childCount,
             parentName: parentName.trim(),
             parentPhone: parentPhone.trim(),
+            secureReturn: true,
           },
         },
       );
