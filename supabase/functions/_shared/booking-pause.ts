@@ -8,3 +8,6 @@ export const MAIN_SOFT_PLAY_PAUSED_MESSAGE = "Main soft play bookings are paused
 // Winter Wonderland is off the site: no new ticket sales or giveaway entries. Issued tickets stay valid for staff.
 export const WINTER_SALES_PAUSED = true;
 export const WINTER_SALES_PAUSED_MESSAGE = "Winter Wonderland tickets are not on sale right now.";
+
+// Dated Christmas closure; preserve existing paid tickets. Mirror public openingHours.ts.
+export const CHRISTMAS_CLOSED_DATES = ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27"];

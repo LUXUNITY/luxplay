@@ -58,3 +58,8 @@
 - [x] Open baby soft play afternoons on 19–23 December (owner's answer, 18 Dec).
 - [x] Showcase baby soft play with subtly cleaned real media; hide main-play photos without deleting them and verify phone/desktop views.
 - [x] Keep the baby slideshow; exclude roof/scaffolding and remove the unrelated child from showcase media.
+
+## Opening hours — 22 December
+- [x] Update daily hours to 10am–6pm and show Christmas closure (24–27 December; reopen 28th).
+- [x] Block holiday bookings across both play areas, deals, Rewards and membership, and check preview and live checkout rejection.
+- [x] Remove new 6–8pm baby soft-play bookings; last session is 4–6pm (owner confirmed).

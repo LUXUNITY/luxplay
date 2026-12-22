@@ -47,6 +47,10 @@ const HELD_SPOTS: Record<string, Record<string, number>> = {
 };
 const getHeldSpots = (d: string, t: string) => HELD_SPOTS[d]?.[t] ?? 0;
 const BLOCKED_SLOTS: Record<string, string[]> = {
+  "2026-12-24": ["10:00", "12:00", "14:00", "16:00", "18:00"], // Christmas closure — reopen 28 December
+  "2026-12-25": ["10:00", "12:00", "14:00", "16:00", "18:00"], // Christmas closure — reopen 28 December
+  "2026-12-26": ["10:00", "12:00", "14:00", "16:00", "18:00"], // Christmas closure — reopen 28 December
+  "2026-12-27": ["10:00", "12:00", "14:00", "16:00", "18:00"], // Christmas closure — reopen 28 December
   "2026-11-25": ["16:00", "18:00"], // One-off evening session closure
   "2026-12-19": ["14:00", "16:00", "18:00"], // Winter Wonderland evening — event tickets only
   "2026-12-20": ["14:00", "16:00", "18:00"], // Winter Wonderland evening — event tickets only

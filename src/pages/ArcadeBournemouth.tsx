@@ -25,7 +25,7 @@ const FAQS = [
   },
   {
     q: "Where is the arcade in Bournemouth?",
-    a: "LuxPlay is at Unit 7, Sovereign Centre, Boscombe, Bournemouth, BH1 4SX — indoors and air conditioned, open 9:30am–7:30pm Sunday to Thursday and 9:30am–9pm on Friday and Saturday.",
+    a: "LuxPlay is at Unit 7, Sovereign Centre, Boscombe, Bournemouth, BH1 4SX — indoors and air conditioned, normally open 10am–6pm every day. Closed 24–27 December 2026 for Christmas; reopening 28 December.",
   },
 ];
 
@@ -178,7 +178,7 @@ const ArcadeBournemouth = () => {
             {[
               { Icon: Gamepad2, label: "60+ MACHINES", sub: "Arcade + redemption" },
               { Icon: Trophy, label: "WIN PRIZES", sub: "Ticket prize counter" },
-              { Icon: Clock, label: "OPEN 7 DAYS", sub: "From 9:30am" },
+              { Icon: Clock, label: "OPEN 7 DAYS", sub: "10am–6pm" },
               { Icon: MapPin, label: "SOVEREIGN CENTRE", sub: "Boscombe, BH1 4SX" },
             ].map(({ Icon, label, sub }) => (
               <div

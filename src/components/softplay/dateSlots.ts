@@ -1,10 +1,12 @@
+import { CHRISTMAS_CLOSED_DATES } from "@/lib/openingHours";
+
 // Shared date + time-slot helpers for Soft Play & Baby Soft Play
 
 export const OPENING_DATE = "2026-06-13"; // Sat 13 Jun 2026 — soft play opens
 export const NEW_SCHEDULE_FROM = "2026-06-13"; // single schedule from opening
 export const BOOKING_WINDOW_DAYS = 14; // Max 2 weeks ahead
 export const STEVE_FUNERAL_CLOSURE_DATE = "2026-11-24";
-export const isVenueClosed = (dateISO: string) => dateISO === STEVE_FUNERAL_CLOSURE_DATE;
+export const isVenueClosed = (dateISO: string) => dateISO === STEVE_FUNERAL_CLOSURE_DATE || CHRISTMAS_CLOSED_DATES.includes(dateISO);
 
 // Daily 2-hour sessions, 10AM – 8PM
 const STANDARD_SLOTS = [
@@ -31,7 +33,9 @@ const getUKTDateISO = () => {
 };
 
 export const getSessionClosureLabel = (dateISO: string, time: string) =>
-  dateISO === "2026-11-25" && ["16:00", "18:00"].includes(time)
+  CHRISTMAS_CLOSED_DATES.includes(dateISO)
+    ? "🎄 CLOSED FOR CHRISTMAS — BACK 28 DEC"
+    : dateISO === "2026-11-25" && ["16:00", "18:00"].includes(time)
     ? "Closed this evening to support Steve’s family following his funeral."
     : isWinterWonderlandEvening(dateISO, time)
     ? "🎄 WINTER WONDERLAND"
@@ -42,6 +46,8 @@ export const isWinterWonderlandEvening = (dateISO: string, time: string) =>
   WINTER_WONDERLAND_DATES.includes(dateISO) && ["14:00", "16:00", "18:00"].includes(time);
 
 export const getSlotsForDate = (_dateISO: string) => STANDARD_SLOTS;
+export const getBabySlotsForDate = (dateISO: string) =>
+  dateISO >= "2026-12-22" ? STANDARD_SLOTS.filter((slot) => slot.time !== "18:00") : STANDARD_SLOTS;
 
 export const isSlotForcedFull = (dateISO: string, time: string) =>
   dateISO === getUKTDateISO() && FORCED_FULL_TODAY_SLOTS.includes(time);

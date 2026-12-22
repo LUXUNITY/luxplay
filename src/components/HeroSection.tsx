@@ -1,3 +1,4 @@
+import { CHRISTMAS_HOURS_NOTICE } from "@/lib/openingHours";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -61,6 +62,9 @@ export default function HeroSection() {
         </ul>
         <p className="mt-3 inline-flex items-center gap-1 font-body text-xs text-muted-foreground"><MapPin size={14} /> Sovereign Centre · Boscombe, Bournemouth</p>
       </header>
+      <aside aria-label="Christmas opening hours" className="mx-auto mt-4 max-w-3xl px-5">
+        <p className="rounded-2xl border-2 border-neon-green bg-neon-green/10 px-4 py-3 font-body text-sm text-foreground">🎄 {CHRISTMAS_HOURS_NOTICE}</p>
+      </aside>
       {MAIN_SOFT_PLAY_HIDDEN && <aside aria-label="Soft play refurbishment update" className="mx-auto mt-5 max-w-3xl px-5">
         <div className="rounded-2xl border-2 border-neon-purple bg-gradient-to-r from-neon-purple/20 via-neon-pink/10 to-neon-cyan/20 px-4 py-4">
           <p className="font-body text-lg font-black text-neon-cyan">Exciting changes are coming! 🎉</p>

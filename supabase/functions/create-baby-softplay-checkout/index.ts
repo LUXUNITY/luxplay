@@ -11,7 +11,7 @@ const corsHeaders = {
 
 const FULL_PRICE_PENCE = 400;
 
-const STANDARD_SESSIONS = ["10:00", "12:00", "14:00", "16:00", "18:00"];
+const STANDARD_SESSIONS = ["10:00", "12:00", "14:00", "16:00"]; // Last baby session finishes at 6pm.
 const REMOVED_TODAY_SESSIONS: string[] = [];
 const MAX_CAPACITY = 15;
 const MAX_BABIES_PER_BOOKING = 4;
@@ -29,6 +29,10 @@ const getUKTDateISO = () => {
 };
 
 const BLOCKED_SLOTS: Record<string, string[]> = {
+  "2026-12-24": ["10:00", "12:00", "14:00", "16:00", "18:00"], // Christmas closure — reopen 28 December
+  "2026-12-25": ["10:00", "12:00", "14:00", "16:00", "18:00"], // Christmas closure — reopen 28 December
+  "2026-12-26": ["10:00", "12:00", "14:00", "16:00", "18:00"], // Christmas closure — reopen 28 December
+  "2026-12-27": ["10:00", "12:00", "14:00", "16:00", "18:00"], // Christmas closure — reopen 28 December
   // 19–23 Dec afternoons reopened for baby soft play (18 Dec 2026): Winter Wonderland is off sale.
   "2026-11-25": ["16:00", "18:00"], // One-off evening session closure
   "2026-11-24": ["10:00", "12:00", "14:00", "16:00", "18:00"], // Closed all day for Steve’s funeral

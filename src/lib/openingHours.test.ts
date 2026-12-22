@@ -3,22 +3,13 @@ import { readFileSync } from "node:fs";
 import { openingHoursSpecification } from "./openingHours";
 
 describe("venue opening hours", () => {
-  it("opens Sunday to Thursday at 09:30 and closes at 19:30", () => {
-    expect(openingHoursSpecification[0]).toEqual({
+  it("opens every day at 10am and closes at 6pm", () => {
+    expect(openingHoursSpecification).toEqual([{
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
-      opens: "09:30",
-      closes: "19:30",
-    });
-  });
-
-  it("opens Friday and Saturday at 09:30 and closes at 21:00", () => {
-    expect(openingHoursSpecification[1]).toEqual({
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Friday", "Saturday"],
-      opens: "09:30",
-      closes: "21:00",
-    });
+      dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "10:00",
+      closes: "18:00",
+    }]);
   });
 
   it("keeps the static search listing hours aligned with the shared hours", () => {

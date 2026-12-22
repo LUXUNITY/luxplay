@@ -87,6 +87,6 @@ describe("Winter Wonderland evenings", () => {
         expect(isBabySlotBlocked(d, t)).toBe(false);
       }
     }
-    expect(isSoftPlaySlotBlocked("2026-12-24", "16:00")).toBe(false);
+    expect(isSoftPlaySlotBlocked("2026-12-28", "16:00")).toBe(false);
   });
 });

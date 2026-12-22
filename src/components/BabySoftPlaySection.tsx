@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import DateStrip from "./softplay/DateStrip";
-import { getAvailableDates, getSlotsForDate, getBabyPrice, getBabyFullPrice, isOpeningWeekend, isSlotForcedFull, isBabySlotBlocked, getHeldSpots, isVenueClosed, getSessionClosureLabel } from "./softplay/dateSlots";
+import { getAvailableDates, getBabySlotsForDate, getBabyPrice, getBabyFullPrice, isOpeningWeekend, isSlotForcedFull, isBabySlotBlocked, getHeldSpots, isVenueClosed, getSessionClosureLabel } from "./softplay/dateSlots";
 
 const MAX_CAPACITY = 15;
 // Price is now date-dependent — see getBabyPrice in dateSlots.ts
@@ -25,7 +25,7 @@ const BabySoftPlaySection = () => {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true });
 
-  const SESSIONS = useMemo(() => getSlotsForDate(selectedDate), [selectedDate]);
+  const SESSIONS = useMemo(() => getBabySlotsForDate(selectedDate), [selectedDate]);
 
   useEffect(() => {
     setSelectedSession(null);
@@ -40,7 +40,7 @@ const BabySoftPlaySection = () => {
       (data ?? []).forEach((b) => {
         counts[b.session_time] = Number(b.booked_count) || 0;
       });
-      getSlotsForDate(selectedDate).forEach((s) => {
+      getBabySlotsForDate(selectedDate).forEach((s) => {
         const held = getHeldSpots(selectedDate, s.time);
         if (held > 0) counts[s.time] = (counts[s.time] || 0) + held;
       });

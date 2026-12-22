@@ -102,7 +102,7 @@ const FAQS = [
   },
   {
     q: "What is there to do in Bournemouth in the evening?",
-    a: "Westover Road is the main bar and club strip, with restaurants across the town centre and along the seafront. The arcade at LuxPlay is open until 7:30pm Sunday to Thursday and 9pm on Friday and Saturday.",
+    a: "Westover Road is the main bar and club strip, with restaurants across the town centre and along the seafront. The arcade at LuxPlay is normally open 10am–6pm every day. Closed 24–27 December 2026 for Christmas; reopening 28 December.",
   },
   {
     q: "Is Bournemouth worth visiting for a day trip?",

@@ -1,4 +1,4 @@
-import { VENUE_OPENING_HOURS } from "@/lib/openingHours";
+import { CHRISTMAS_HOURS_NOTICE, VENUE_OPENING_HOURS } from "@/lib/openingHours";
 import { MapPin, Clock } from "lucide-react";
 
 const FooterSection = () => {
@@ -32,6 +32,7 @@ const FooterSection = () => {
                 </span>
               ))}
             </p>
+          <p className="mt-2 font-body text-sm text-neon-green">🎄 {CHRISTMAS_HOURS_NOTICE}</p>
           </div>
         </div>
 

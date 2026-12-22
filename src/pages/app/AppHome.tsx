@@ -1,4 +1,4 @@
-import { VENUE_OPENING_HOURS } from "@/lib/openingHours";
+import { CHRISTMAS_HOURS_NOTICE, VENUE_OPENING_HOURS } from "@/lib/openingHours";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { CalendarDays, Coins, Gift, PartyPopper, Clock, MapPin } from "lucide-react";
@@ -100,6 +100,7 @@ const AppHome = () => {
                 </span>
               ))}
           </p>
+          <p className="mt-2 font-body text-sm text-neon-green">🎄 {CHRISTMAS_HOURS_NOTICE}</p>
         </div>
         <a
           href="https://www.google.com/maps/dir/?api=1&destination=Sovereign+Centre,+Boscombe,+Bournemouth,+BH1+4SX"
