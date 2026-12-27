@@ -63,3 +63,7 @@
 - [x] Update daily hours to 10am–6pm and show Christmas closure (24–27 December; reopen 28th).
 - [x] Block holiday bookings across both play areas, deals, Rewards and membership, and check preview and live checkout rejection.
 - [x] Remove new 6–8pm baby soft-play bookings; last session is 4–6pm (owner confirmed).
+
+## Reopening — 27 December
+- [x] Remove Christmas opening notices and reopen today’s date without enabling main soft play.
+- [x] Deploy updated booking checks and verify today’s baby checkout, main-play refusal, and phone/desktop notices.

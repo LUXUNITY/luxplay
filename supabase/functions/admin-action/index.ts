@@ -133,7 +133,7 @@ Deno.serve(async (req) => {
     if (!v.can_enter) return json(403, { error: `Pass is ${v.status.toUpperCase()} — payment needed before entry.` });
     if (!v.current_session) return json(400, { error: "No soft play session is running right now." });
     const now = ukNow();
-    if (CHRISTMAS_CLOSED_DATES.includes(now.date)) return json(403, { error: "Closed for Christmas — reopening 28 December." });
+    if (CHRISTMAS_CLOSED_DATES.includes(now.date)) return json(403, { error: "Closed for Christmas — reopening 27 December." });
     if (isTicketOnlyEventSession(now.date, v.current_session)) return json(403, { error: "Winter Wonderland is on tonight — a Winter Wonderland ticket is needed for entry." });
     const { error } = await supabase.from("membership_checkins").insert({ membership_id: m.id, session_date: now.date, session_time: v.current_session });
     if (error) return json(409, { error: `${m.child_name} is already checked in for this session.` });

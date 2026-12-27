@@ -1,5 +1,4 @@
-export const CHRISTMAS_CLOSED_DATES = ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27"];
-export const CHRISTMAS_HOURS_NOTICE = "Closed 24–27 December for Christmas. Reopening 28 December, 10am–6pm.";
+export const CHRISTMAS_CLOSED_DATES = ["2026-12-24", "2026-12-25", "2026-12-26"];
 
 export const VENUE_OPENING_HOURS = [
   {

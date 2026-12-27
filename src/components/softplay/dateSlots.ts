@@ -34,7 +34,7 @@ const getUKTDateISO = () => {
 
 export const getSessionClosureLabel = (dateISO: string, time: string) =>
   CHRISTMAS_CLOSED_DATES.includes(dateISO)
-    ? "🎄 CLOSED FOR CHRISTMAS — BACK 28 DEC"
+    ? "🎄 CLOSED FOR CHRISTMAS — BACK 27 DEC"
     : dateISO === "2026-11-25" && ["16:00", "18:00"].includes(time)
     ? "Closed this evening to support Steve’s family following his funeral."
     : isWinterWonderlandEvening(dateISO, time)
