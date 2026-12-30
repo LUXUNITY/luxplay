@@ -1,6 +1,6 @@
 // Shared Square sync for memberships: links the Square subscription created by the
 // payment link, then derives pass status from Square. Used by member and staff functions.
-import { MEMBERSHIP_PLANS, decideStatus, canEnter, membershipPlanKey, membershipPricePence } from "./membership-rules.ts";
+import { MEMBERSHIP_PLANS, decideStatus, canEnter, isCancelScheduled, membershipPlanKey, membershipPricePence } from "./membership-rules.ts";
 
 const SQUARE_BASE = "https://connect.squareup.com";
 export async function square(path: string, init: { method?: string; body?: unknown } = {}) {
@@ -37,7 +37,7 @@ export async function syncMembership(db: any, m: any) {
       }
     }
     if (!subId) return m;
-    const { subscription: sub } = await square(`subscriptions/${subId}`);
+    const { subscription: sub } = await square(`subscriptions/${subId}?include=actions`);
     let unpaidSince: string | null = null;
     for (const invId of (sub.invoice_ids ?? []).slice(0, 3)) {
       const { invoice } = await square(`invoices/${invId}`);
@@ -50,8 +50,9 @@ export async function syncMembership(db: any, m: any) {
     const paidUntil = sub.charged_through_date ?? sub.canceled_date ?? null;
     const status = decideStatus({ subscriptionStatus: sub.status, paidUntil, unpaidSince });
     const wasActive = ["active", "grace", "suspended"].includes(m.status);
-    const patch = { square_subscription_id: subId, square_customer_id: m.square_customer_id ?? sub.customer_id, status, paid_until: paidUntil, payment_issue_since: unpaidSince, card_on_file: !!sub.card_id, updated_at: new Date().toISOString() };
-    await db.from("memberships").update(patch).eq("id", m.id);
+    const patch = { square_subscription_id: subId, square_customer_id: m.square_customer_id ?? sub.customer_id, status, paid_until: paidUntil, payment_issue_since: unpaidSince, card_on_file: !!sub.card_id, cancel_requested: !!m.cancel_requested || isCancelScheduled(sub), updated_at: new Date().toISOString() };
+    const { error: saveError } = await db.from("memberships").update(patch).eq("id", m.id);
+    if (saveError) throw new Error(`save failed: ${saveError.message}`);
     Object.assign(m, patch);
     if (!wasActive && canEnter(status)) {
       const plan = MEMBERSHIP_PLANS[m.tier];

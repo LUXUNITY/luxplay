@@ -200,9 +200,12 @@ Deno.serve(async (req) => {
     }
 
     if (action === "cancel") {
-      if (!m.square_subscription_id) await refresh(m);
-      if (m.square_subscription_id) await square(`subscriptions/${m.square_subscription_id}/cancel`, { method: "POST" });
-      await db.from("memberships").update({ cancel_requested: true }).eq("id", m.id);
+      // Sync first: a cancellation already held by Square (made here or in Square) must not be sent twice.
+      await refresh(m);
+      if (!m.square_subscription_id) return json(409, { error: "We couldn't find this pass's payment plan to cancel. Please contact us and we'll stop it for you." });
+      if (!m.cancel_requested) await square(`subscriptions/${m.square_subscription_id}/cancel`, { method: "POST" });
+      const { error: saveError } = await db.from("memberships").update({ cancel_requested: true }).eq("id", m.id);
+      if (saveError) console.error("cancel not recorded", m.id, saveError.message);
       await refresh(m);
       return json(200, { ok: true });
     }

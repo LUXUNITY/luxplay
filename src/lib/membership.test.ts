@@ -37,7 +37,7 @@ describe("approved membership tiers", () => {
     });
   }
 });
-import { decideStatus, canEnter, canBookMore, canBookOnDay, creditsLeft, MEMBERSHIP_PLANS, membershipPricePence, membershipPlanKey, membershipBilling, isMembershipBillingPeriod, MEMBERSHIP_YEARLY_DISCOUNT_PERCENT, isTicketOnlyEventSession } from "../../supabase/functions/_shared/membership-rules";
+import { decideStatus, canEnter, canBookMore, canBookOnDay, creditsLeft, MEMBERSHIP_PLANS, membershipPricePence, membershipPlanKey, membershipBilling, isMembershipBillingPeriod, MEMBERSHIP_YEARLY_DISCOUNT_PERCENT, isTicketOnlyEventSession, isCancelScheduled } from "../../supabase/functions/_shared/membership-rules";
 
 describe("live membership rules", () => {
   const now = new Date("2026-12-10T12:00:00Z");
@@ -110,5 +110,17 @@ describe("Winter Wonderland nights are ticket-only for members", () => {
   it("allows daytime sessions and other dates", () => {
     expect(isTicketOnlyEventSession("2026-12-19", "12:00")).toBe(false);
     expect(isTicketOnlyEventSession("2026-12-24", "16:00")).toBe(false);
+  });
+});
+
+describe("cancellations held by Square", () => {
+  it("recognises a cancellation scheduled in Square while the pass is still in its paid month", () => {
+    expect(isCancelScheduled({ status: "ACTIVE", canceled_date: "2027-01-20", actions: [{ type: "CANCEL" }] })).toBe(true);
+    expect(isCancelScheduled({ status: "ACTIVE", actions: [{ type: "CANCEL" }] })).toBe(true);
+    expect(isCancelScheduled({ status: "CANCELED" })).toBe(true);
+  });
+  it("does not treat a renewing pass as cancelled", () => {
+    expect(isCancelScheduled({ status: "ACTIVE", canceled_date: null, actions: [{ type: "PAUSE" }] })).toBe(false);
+    expect(isCancelScheduled({ status: "ACTIVE" })).toBe(false);
   });
 });

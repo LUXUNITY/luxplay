@@ -42,6 +42,10 @@ export function decideStatus(opts: {
   return s === "PENDING" ? "pending" : "active";
 }
 
+/** True when Square already holds a cancellation for this subscription, wherever it was made (website, Square receipt link or Square dashboard). */
+export const isCancelScheduled = (sub: { status?: string | null; canceled_date?: string | null; actions?: { type?: string }[] | null }) =>
+  !!sub.canceled_date || (sub.actions ?? []).some((a) => a.type === "CANCEL") || ["CANCELED", "DEACTIVATED"].includes((sub.status ?? "").toUpperCase());
+
 export const canEnter = (s: MemberStatus) => s === "active" || s === "grace";
 export const canBookMore = (upcomingCount: number) => upcomingCount < MAX_UPCOMING_MEMBER_BOOKINGS;
 /** Members get one soft play session per calendar day (bookings + walk-in scans). */
