@@ -57,7 +57,7 @@ export default function MembersList({ callAdmin }: { callAdmin: (a: string, p?: 
               <div key={m.pass_code} className="border border-border p-3 text-sm space-y-1">
                 <div className="flex justify-between gap-2">
                   <b>{m.child_name} <span className="text-muted-foreground font-normal">· {m.tier}</span></b>
-                  <span className={`font-display text-[10px] tracking-widest px-2 py-0.5 ${statusStyle[m.status] ?? ""}`}>{m.status.toUpperCase()}{m.cancel_requested ? " · CANCELLING" : ""}</span>
+                  <span className={`font-display text-[10px] tracking-widest px-2 py-0.5 ${statusStyle[m.status] ?? ""}`}>{m.status.toUpperCase()}{m.cancel_requested && m.status !== "cancelled" ? " · CANCELLING" : ""}</span>
                 </div>
                 <p>{m.parent_name} · {m.parent_email}{m.parent_phone ? ` · ${m.parent_phone}` : ""}</p>
                 <p className="text-muted-foreground">

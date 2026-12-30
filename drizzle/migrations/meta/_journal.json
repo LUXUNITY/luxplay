@@ -64,6 +64,13 @@
       "when": 1797677508765,
       "tag": "0008_create_checkout_claims",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798647192923,
+      "tag": "0009_membership_immediate_cancellation",
+      "breakpoints": true
     }
   ]
 }

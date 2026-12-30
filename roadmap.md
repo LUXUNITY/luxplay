@@ -67,3 +67,9 @@
 ## Reopening — 27 December
 - [x] Remove Christmas opening notices and reopen today’s date without enabling main soft play.
 - [x] Deploy updated booking checks and verify today’s baby checkout, main-play refusal, and phone/desktop notices.
+
+## Membership cancellations — 30 December
+- [x] Submit the £24.99 refund and end Monty’s pass without reactivation; Square refund is PENDING.
+- [ ] Refund completion: waiting on Square processing.
+- [x] Cancel unpaid renewal invoices when a parent cancels; keep fully paid passes until their paid period ends.
+- [x] Test cancellation, retry safety and paid access; deploy and verify parent page and live staff rejection.

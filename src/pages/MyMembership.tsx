@@ -50,8 +50,8 @@ export default function MyMembership() {
 
   const act = async (body: Record<string, unknown>, ok: string) => {
     setBusy(true); setMsg(null);
-    const { error } = await supabase.functions.invoke("membership", { body });
-    setMsg(error ? await readFnError(error) : ok);
+    const { data, error } = await supabase.functions.invoke("membership", { body });
+    setMsg(error ? await readFnError(error) : body.action === "cancel" && data?.immediate ? "Membership ended — the unpaid renewal was cancelled and card retries stopped." : ok);
     asked.current.clear(); setSpaces({});
     await load(); setBusy(false);
   };
@@ -85,7 +85,7 @@ export default function MyMembership() {
                 </div>
               )}
               {p.paid_until && <p className="mt-3 text-sm">{p.cancel_requested ? "Ends" : "Paid until"}: {new Date(p.paid_until).toLocaleDateString("en-GB")}</p>}
-              {p.billing_period === "yearly" && <p className="mt-2 text-xs text-muted-foreground">{p.cancel_requested ? "Yearly renewal is off. Your pass stays active until the end of your paid year." : "Renews automatically every 12 months. You can switch off renewal below and keep your paid year."}</p>}
+              {p.billing_period === "yearly" && p.status !== "cancelled" && <p className="mt-2 text-xs text-muted-foreground">{p.cancel_requested ? "Yearly renewal is off. Your pass stays active until the end of your paid year." : "Renews automatically every 12 months. You can switch off renewal below and keep your paid year."}</p>}
               {(tier?.monthlyArcadeCredits ?? 0) > 0 && <p className="text-sm">Arcade credits left this month: <b>{p.credits_left}</b> (collect at the counter)</p>}
               {p.upcoming.length > 0 ? p.upcoming.map(b => (
                 <div key={b.booking_code} className="mt-4 rounded-lg border border-neon-cyan p-3">
@@ -117,9 +117,9 @@ export default function MyMembership() {
                   <p className="mt-2 text-center text-[11px] text-muted-foreground">Only 1 session per day · one upcoming booking at a time</p>
                 </div>
               )}
-              {p.status !== "cancelled" && !p.cancel_requested && p.status !== "pending" && (
+              {p.status !== "cancelled" && (!p.cancel_requested || p.status === "grace" || p.status === "suspended") && p.status !== "pending" && (
                 <Button variant="link" disabled={busy} className="mt-4 h-auto whitespace-normal p-0 text-xs text-muted-foreground underline"
-                  onClick={() => window.confirm(`${p.billing_period === "yearly" ? "Switch off renewal for" : "Cancel"} ${p.child_name}'s membership? It stays active until the end of the paid ${p.billing_period === "yearly" ? "year" : "month"}.`) && act({ action: "cancel", membershipId: p.id }, `Renewal stopped — your pass stays active until the end of your paid ${p.billing_period === "yearly" ? "year" : "month"}.`)}>{p.billing_period === "yearly" ? "Switch off yearly renewal" : "Cancel membership"}</Button>
+                  onClick={() => window.confirm(`${p.billing_period === "yearly" ? "Switch off renewal for" : "Cancel"} ${p.child_name}'s membership? If a renewal is unpaid, we’ll cancel that invoice and end the pass immediately. Otherwise it stays active until the end of the paid ${p.billing_period === "yearly" ? "year" : "month"}.`) && act({ action: "cancel", membershipId: p.id }, `Renewal stopped — your pass stays active until the end of your paid ${p.billing_period === "yearly" ? "year" : "month"}.`)}>{p.billing_period === "yearly" ? "Switch off yearly renewal" : "Cancel membership"}</Button>
               )}
             </section>
           );

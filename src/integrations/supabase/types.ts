@@ -358,6 +358,7 @@ export type Database = {
           created_at: string
           credits_given: number
           credits_month: string | null
+          ended_at: string | null
           id: string
           paid_until: string | null
           parent_email: string
@@ -383,6 +384,7 @@ export type Database = {
           created_at?: string
           credits_given?: number
           credits_month?: string | null
+          ended_at?: string | null
           id?: string
           paid_until?: string | null
           parent_email: string
@@ -407,6 +409,7 @@ export type Database = {
           created_at?: string
           credits_given?: number
           credits_month?: string | null
+          ended_at?: string | null
           id?: string
           paid_until?: string | null
           parent_email?: string

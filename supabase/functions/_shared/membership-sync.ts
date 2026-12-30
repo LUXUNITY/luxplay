@@ -2,6 +2,9 @@
 // payment link, then derives pass status from Square. Used by member and staff functions.
 import { MEMBERSHIP_PLANS, decideStatus, canEnter, isCancelScheduled, membershipPlanKey, membershipPricePence } from "./membership-rules.ts";
 
+// Type-only declaration for shared tests compiled outside the Deno runtime.
+declare const Deno: { env: { get(name: string): string | undefined } };
+
 const SQUARE_BASE = "https://connect.squareup.com";
 export async function square(path: string, init: { method?: string; body?: unknown } = {}) {
   const r = await fetch(`${SQUARE_BASE}/v2/${path}`, {
@@ -16,6 +19,11 @@ export async function square(path: string, init: { method?: string; body?: unkno
 
 // deno-lint-ignore no-explicit-any
 export async function syncMembership(db: any, m: any) {
+  // Refunded or explicitly ended passes never regain entry when Square still reports ACTIVE.
+  if (m.ended_at) {
+    Object.assign(m, { status: "cancelled", cancel_requested: true, paid_until: m.ended_at.slice(0, 10), payment_issue_since: null });
+    return m;
+  }
   try {
     let subId = m.square_subscription_id as string | null;
     if (!subId && m.square_order_id) {
@@ -69,4 +77,13 @@ export async function syncMembership(db: any, m: any) {
     }
   } catch (e) { console.error("membership sync failed", m.id, (e as Error).message); }
   return m;
+}
+
+// Reserved-session tickets must honour the same paid-pass rule as a membership QR scan.
+export async function canCheckInMembershipBooking(db: any, booking: { stripe_session_id?: string | null }) {
+  if (!booking.stripe_session_id?.startsWith("membership:")) return true;
+  const { data: m, error } = await db.from("memberships").select("*").eq("id", booking.stripe_session_id.slice("membership:".length)).maybeSingle();
+  if (error || !m) return false;
+  await syncMembership(db, m);
+  return canEnter(m.status);
 }

@@ -73,7 +73,7 @@ export default function Memberships() {
           <h2 className="font-display text-3xl">ONE PASS. ONE CHILD.</h2>
           <p className="mx-auto max-w-lg mt-2 text-sm text-muted-foreground">Memberships aren’t transferable. Only 1 session per day, with one upcoming booking at a time. Other children need their own membership or a separate paid booking.</p>
           <p className="inline-flex items-center gap-2 mt-7 text-neon-green font-semibold"><Heart size={18} /> Monthly flexibility or yearly savings 💚</p>
-          <p className="mx-auto mt-3 max-w-lg text-xs text-muted-foreground">Yearly passes are paid upfront and renew automatically every 12 months. Switch off renewal any time in My Membership; your pass stays active until the end of your paid year. Savings compared with 12 monthly payments.</p>
+          <p className="mx-auto mt-3 max-w-lg text-xs text-muted-foreground">Yearly passes are paid upfront and renew automatically every 12 months. Switch off renewal any time in My Membership; your fully paid pass stays active until the end of your paid year. If a renewal is unpaid, cancellation stops the invoice and ends the pass immediately. Savings compared with 12 monthly payments.</p>
           <div className="mt-5">
             <Button asChild variant="secondary" size="lg" className="bg-neon-cyan text-ink hover:bg-neon-cyan/90">
               <Link to="/my-membership">Go to My Membership <ArrowRight /></Link>

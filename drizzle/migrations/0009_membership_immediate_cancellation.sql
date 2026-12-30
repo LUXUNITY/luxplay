@@ -1,0 +1,1 @@
+ALTER TABLE public.memberships ADD COLUMN IF NOT EXISTS ended_at timestamptz; COMMENT ON COLUMN public.memberships.ended_at IS 'Explicit immediate end after refund or cancellation of an unpaid renewal; Square sync must never reactivate this pass.';

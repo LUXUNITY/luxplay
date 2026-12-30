@@ -62,6 +62,7 @@ export default function MembershipJoin() {
     <form id="join" onSubmit={join} className="mx-auto mt-8 max-w-xl scroll-mt-24 rounded-lg border-2 border-neon-green bg-card p-5 text-left">
       <h2 className="font-display text-3xl text-neon-green">Join now 💚</h2>
       <p className="mt-1 font-body text-sm text-muted-foreground">One pass per named child · only 1 session per day. {billingPeriod === "yearly" ? "Paid upfront by card through Square. Renews automatically every 12 months; switch off renewal any time and keep the rest of your paid year. Plus and VIP arcade credits are released monthly." : "Paid monthly by card through Square — cancel any time."}</p>
+      <p className="mt-2 text-xs text-muted-foreground">Cancel in My Membership. Fully paid passes last until the paid period ends. If a renewal is unpaid, cancellation stops the invoice and ends the pass immediately.</p>
       {chosen && <p className={`mt-3 font-body font-extrabold ${chosen.colour}`}>{chosen.emoji} {chosen.name} · {formatMembershipPrice(membershipPricePence(chosen.pricePence, billingPeriod))} / {billingPeriod === "yearly" ? "year, paid upfront" : "month"}</p>}
       {user ? (
         <div className="mt-4 grid gap-3">

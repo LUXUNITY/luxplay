@@ -3,7 +3,7 @@ import { CHRISTMAS_CLOSED_DATES } from "../_shared/booking-pause.ts";
 // Gated by ADMIN_PASSWORD secret sent in the `x-admin-password` header.
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 import { winterBookingLabel } from "../_shared/winter-rules.ts";
-import { syncMembership } from "../_shared/membership-sync.ts";
+import { syncMembership, canCheckInMembershipBooking } from "../_shared/membership-sync.ts";
 import { MEMBERSHIP_PLANS, decideStatus, canEnter, creditsLeft, isTicketOnlyEventSession } from "../_shared/membership-rules.ts";
 
 const corsHeaders = {
@@ -145,6 +145,7 @@ Deno.serve(async (req) => {
   if (action === "membership_give_credits") {
     const { data: m } = await supabase.from("memberships").select("*").eq("id", String(body.id ?? "")).maybeSingle();
     if (!m) return json(404, { error: "Membership not found" });
+    await syncMembership(supabase, m);
     if (!canEnter(m.status)) return json(403, { error: "Pass is not active." });
     const amount = Math.floor(Number(body.amount ?? 0));
     const left = creditsLeft(m.tier, m.credits_month, m.credits_given);
@@ -308,6 +309,9 @@ Deno.serve(async (req) => {
     if (table !== "soft_play_bookings" && table !== "baby_soft_play_bookings") {
       return json(400, { error: "invalid table" });
     }
+    const { data: booking, error: lookupError } = await supabase.from(table).select("stripe_session_id").eq("id", id).maybeSingle();
+    if (lookupError || !booking) return json(404, { error: "Booking not found." });
+    if (!await canCheckInMembershipBooking(supabase, booking)) return json(403, { error: "This membership has ended or is not active. Entry is not allowed." });
     const { error } = await supabase
       .from(table)
       .update({ checked_in: true, checked_in_at: new Date().toISOString() })

@@ -2,6 +2,7 @@ import { BOOKINGS_PAUSED, BOOKINGS_PAUSED_MESSAGE, MAIN_SOFT_PLAY_PAUSED, MAIN_S
 // Monthly or yearly soft play memberships billed by Square subscriptions.
 // Actions (signed-in parents only): join, mine, book, cancel.
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { cancelMembership } from "../_shared/membership-cancel.ts";
 import { syncMembership } from "../_shared/membership-sync.ts";
 import { MEMBERSHIP_PLANS, decideStatus, canEnter, canBookMore, canBookOnDay, creditsLeft, membershipBilling, isMembershipBillingPeriod, type MembershipBillingPeriod } from "../_shared/membership-rules.ts";
 
@@ -203,11 +204,14 @@ Deno.serve(async (req) => {
       // Sync first: a cancellation already held by Square (made here or in Square) must not be sent twice.
       await refresh(m);
       if (!m.square_subscription_id) return json(409, { error: "We couldn't find this pass's payment plan to cancel. Please contact us and we'll stop it for you." });
-      if (!m.cancel_requested) await square(`subscriptions/${m.square_subscription_id}/cancel`, { method: "POST" });
-      const { error: saveError } = await db.from("memberships").update({ cancel_requested: true }).eq("id", m.id);
-      if (saveError) console.error("cancel not recorded", m.id, saveError.message);
+      if (m.ended_at) return json(200, { ok: true, immediate: true });
+      const { immediate } = await cancelMembership(square, m.square_subscription_id, ukToday());
+      const patch = { cancel_requested: true, ...(immediate ? { ended_at: new Date().toISOString(), status: "cancelled", paid_until: ukToday(), payment_issue_since: null } : {}), updated_at: new Date().toISOString() };
+      const { error: saveError } = await db.from("memberships").update(patch).eq("id", m.id);
+      if (saveError) return json(500, { error: "Square stopped renewal, but the pass could not be updated. Please try again or contact LuxPlay." });
+      Object.assign(m, patch);
       await refresh(m);
-      return json(200, { ok: true });
+      return json(200, { ok: true, immediate });
     }
     return json(400, { error: "Unknown action" });
   } catch (e) {
