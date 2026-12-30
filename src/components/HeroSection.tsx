@@ -29,7 +29,6 @@ const xmasShowcase = [
 ];
 import logoAsset from "@/assets/logo-luxplay.png";
 import santaHat from "@/assets/christmas-soft-hat.png";
-import "@/pages/ArcadeHire.css";
 
 const tiles = [
   MAIN_SOFT_PLAY_HIDDEN
@@ -92,7 +91,6 @@ export default function HeroSection() {
             <span className="font-body text-[11px] font-bold leading-relaxed">{t.detail}</span>
           </Link>
         </Button>)}
-        <Button asChild variant="secondary" className="home-offer-button home-arcade-hire col-span-2 flex h-auto min-h-32 flex-col gap-2 whitespace-normal border-2 border-neon-green bg-neon-cyan px-5 py-5 text-ink hover:bg-neon-cyan/90"><Link to="/arcade-hire"><span aria-hidden="true" className="home-hire-symbols text-3xl">🕹️ 🎮 👾</span><span className="font-display">ARCADE MACHINE HIRE <ArrowUpRight className="inline-block" size={20} /></span><span className="font-body text-xs">Build Your Party Arcade · Host a Machine</span></Link></Button>
         <Button asChild variant="outline" className="col-span-2 min-h-12 whitespace-normal border-neon-purple font-body font-bold text-foreground"><Link to="/about">Explore LuxPlay & meet the team <ArrowUpRight /></Link></Button>
       </nav>
     </section>
