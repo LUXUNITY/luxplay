@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import ChristmasLights from "@/components/ChristmasLights";
+import NewYearCelebration from "@/components/NewYearCelebration";
 
 const familyPages = new Set([
   "/", "/memberships", "/softplay", "/arcade-credits", "/christmas",
@@ -23,12 +23,7 @@ export default function FamilyWebsiteStyle({ children }: { children: ReactNode }
   const family = familyPages.has(pathname);
   return (
     <div className={family ? "family-website" : undefined}>
-      {family && (
-        <div className="xmas-scene" aria-hidden="true">
-          {Array.from({ length: 60 }, (_, i) => <span key={i} className="xmas-flake" style={{ left: `${(i * 37 + 3) % 100}%`, width: `${3 + (i % 4) * 2}px`, height: `${3 + (i % 4) * 2}px`, animationDuration: `${9 + (i % 6) * 2}s`, animationDelay: `${-((i * 7) % 18)}s` }} />)}
-        </div>
-      )}
-      {family && pathname !== "/" && <ChristmasLights />}
+      {family && pathname !== "/" && <NewYearCelebration />}
       {children}
     </div>
   );

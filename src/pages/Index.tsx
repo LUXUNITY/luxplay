@@ -3,7 +3,7 @@ import HeroSection from "@/components/HeroSection";
 import SteveMemorial from "@/components/SteveMemorial";
 import FooterSection from "@/components/FooterSection";
 import FuneralClosureBanner from "@/components/FuneralClosureBanner";
-import ChristmasLights from "@/components/ChristmasLights";
+import NewYearCelebration from "@/components/NewYearCelebration";
 import WinterStrip from "@/components/WinterStrip";
 import { WINTER_WONDERLAND_VISIBLE } from "@/lib/publicPromotions";
 
@@ -21,7 +21,7 @@ export default function Index() {
     <main className="min-h-screen bg-background">
       <SteveMemorial />
       <FuneralClosureBanner />
-      <ChristmasLights />
+      <NewYearCelebration />
       {WINTER_WONDERLAND_VISIBLE && <WinterStrip />}
       <HeroSection />
       <FooterSection />

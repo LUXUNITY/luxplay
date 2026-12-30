@@ -73,3 +73,7 @@
 - [ ] Refund completion: waiting on Square processing.
 - [x] Cancel unpaid renewal invoices when a parent cancels; keep fully paid passes until their paid period ends.
 - [x] Test cancellation, retry safety and paid access; deploy and verify parent page and live staff rejection.
+
+## New Year design — 30 December
+- [x] Replace visible Christmas decorations with a compact neon 2027 greeting and confetti; preserve hidden offers and booking rules.
+- [x] Verify phone, desktop, reduced motion and separate app styling; do not publish.
