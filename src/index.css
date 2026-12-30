@@ -1391,18 +1391,27 @@
 .steve-memorial, .funeral-closure-banner { position: relative; z-index: 2; }
 
 /* New Year: bold party lettering and fireworks, isolated from memorials and bookings. */
-.family-website .new-year-celebration { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 28px 16px 24px; border-block: 3px solid hsl(var(--neon-pink)); background: radial-gradient(ellipse at 15% 25%, hsl(var(--neon-pink) / .3), transparent 55%), radial-gradient(ellipse at 85% 65%, hsl(var(--neon-cyan) / .22), transparent 55%), radial-gradient(ellipse at center, hsl(var(--neon-purple) / .4), transparent 80%), hsl(var(--background)); text-align: center; }
+.family-website .new-year-celebration { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 14px 16px 16px; border-block: 3px solid hsl(var(--neon-pink)); background: radial-gradient(ellipse at 15% 25%, hsl(var(--neon-pink) / .3), transparent 55%), radial-gradient(ellipse at 85% 65%, hsl(var(--neon-cyan) / .22), transparent 55%), radial-gradient(ellipse at center, hsl(var(--neon-purple) / .4), transparent 80%), hsl(var(--background)); text-align: center; }
 .new-year-message { position: relative; z-index: 1; width: 100%; max-width: 800px; }
 .family-website .new-year-kicker { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(11px, 2.8vw, 16px); letter-spacing: .06em; color: hsl(var(--neon-green)); }
-.family-website .new-year-title { margin: 14px 0 0; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(38px, 10.5vw, 76px); line-height: 1.08; letter-spacing: -.045em; color: hsl(var(--neon-cyan)); text-shadow: 0 3px 0 hsl(var(--ink)), 0 6px 0 hsl(var(--neon-purple)); transform: rotate(-3deg); }
+.family-website .new-year-title { margin: 8px 0 0; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(26px, 7.2vw, 54px); line-height: 1.08; letter-spacing: -.045em; color: hsl(var(--neon-cyan)); text-shadow: 0 3px 0 hsl(var(--ink)), 0 6px 0 hsl(var(--neon-purple)); transform: rotate(-3deg); }
 .new-year-title > span { color: hsl(var(--neon-pink)); }
 .family-website .new-year-year { display: flex; align-items: center; justify-content: center; gap: 2px; margin: 8px 0 10px; font-family: 'Montserrat', sans-serif; font-weight: 900; line-height: 1.05; }
 .new-year-year b { display: inline-block; font-size: clamp(88px, 24vw, 164px); letter-spacing: -.04em; color: hsl(var(--neon-pink)); text-shadow: 0 4px 0 hsl(var(--ink)), 0 8px 0 hsl(var(--neon-purple)), 0 12px 24px hsl(var(--neon-pink) / .25); transform: rotate(-6deg); }
 .new-year-year b:nth-of-type(2) { color: hsl(var(--neon-cyan)); transform: rotate(6deg) translateY(4px); }
 .new-year-year b:nth-of-type(3) { color: hsl(var(--neon-green)); }
 .new-year-year b:nth-of-type(4) { color: hsl(var(--neon-pink)); transform: rotate(6deg) translateY(4px); }
-.new-year-party-row { margin: 6px 0 10px; font-size: 34px; letter-spacing: .18em; }
+.new-year-party-row { position: absolute; right: 0; top: 44px; font-size: 22px; writing-mode: vertical-rl; letter-spacing: .12em; pointer-events: none; }
 .family-website .new-year-wish { max-width: 330px; margin: auto; color: hsl(var(--foreground)); font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 14px; line-height: 1.5; }
+@media (min-width: 768px) {
+  .new-year-message { display: grid; grid-template-columns: 1fr 1fr; align-items: center; column-gap: 22px; }
+  .family-website .new-year-kicker, .family-website .new-year-wish { grid-column: 1 / -1; }
+  .family-website .new-year-title { font-size: 48px; }
+  .family-website .new-year-year { margin: 0 0 10px; }
+  .new-year-year b { font-size: 132px; }
+  .new-year-party-row { top: auto; bottom: 0; writing-mode: horizontal-tb; }
+  .family-website .new-year-wish { max-width: none; }
+}
 .new-year-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: .75; }
 .new-year-confetti i { position: absolute; top: -15px; width: 7px; height: 13px; background: hsl(var(--neon-pink)); animation: new-year-confetti-fall 8s linear infinite; }
 .new-year-confetti i:nth-child(4n + 2) { background: hsl(var(--neon-cyan)); border-radius: 50%; height: 7px; }
